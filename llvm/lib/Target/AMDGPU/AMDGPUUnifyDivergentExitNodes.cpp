@@ -61,10 +61,6 @@ public:
   AMDGPUUnifyDivergentExitNodesImpl(const TargetTransformInfo *TTI)
       : TTI(TTI) {}
 
-  // We can preserve non-critical-edgeness when we unify function exit nodes
-  BasicBlock *unifyReturnBlockSet(Function &F,
-                                  ArrayRef<BasicBlock *> ReturningBlocks,
-                                  StringRef Name);
   bool run(Function &F, const PostDominatorTree &PDT, const UniformityInfo &UA);
 };
 
@@ -123,8 +119,11 @@ static bool isUniformlyReached(const UniformityInfo &UA, BasicBlock &BB) {
   return true;
 }
 
-BasicBlock *AMDGPUUnifyDivergentExitNodesImpl::unifyReturnBlockSet(
-    Function &F, ArrayRef<BasicBlock *> ReturningBlocks, StringRef Name) {
+// We can preserve non-critical-edgeness when we unify function exit nodes
+BasicBlock *llvm::unifyReturnBlockSet(Function &F,
+                                      ArrayRef<BasicBlock *> ReturningBlocks,
+                                      StringRef Name,
+                                      const TargetTransformInfo &TTI) {
   // Otherwise, we need to insert a new basic block into the function, add a PHI
   // nodes (if the function returns values), and convert all of the return
   // instructions into unconditional branches.
@@ -156,7 +155,7 @@ BasicBlock *AMDGPUUnifyDivergentExitNodesImpl::unifyReturnBlockSet(
 
   for (BasicBlock *BB : ReturningBlocks) {
     // Cleanup possible branch to unconditional branch to the return.
-    simplifyCFG(BB, *TTI, SimplifyCFGOptions().bonusInstThreshold(2));
+    simplifyCFG(BB, TTI, SimplifyCFGOptions().bonusInstThreshold(2));
   }
 
   return NewRetBlock;
@@ -299,7 +298,7 @@ bool AMDGPUUnifyDivergentExitNodesImpl::run(Function &F,
   if (ReturningBlocks.size() == 1)
     return Changed; // Already has a single return block
 
-  unifyReturnBlockSet(F, ReturningBlocks, "UnifiedReturnBlock");
+  unifyReturnBlockSet(F, ReturningBlocks, "UnifiedReturnBlock", *TTI);
   return true;
 }
 
