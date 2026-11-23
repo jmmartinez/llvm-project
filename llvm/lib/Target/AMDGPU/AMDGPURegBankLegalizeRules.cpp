@@ -1869,7 +1869,7 @@ RegBankLegalizeRules::RegBankLegalizeRules(const GCNSubtarget &ST) {
   addRulesForIOpcs({amdgcn_s_ttracedata}).Any({{}, {{}, {IntrId, SgprB32_M0}}});
 
   addRulesForIOpcs({amdgcn_sqtt_event})
-      .Any({{}, {{}, {IntrId, None, Sgpr32, Imm}}});
+      .Any({{}, {{}, {IntrId, None, Sgpr32, Sgpr32}}});
 
   addRulesForIOpcs({amdgcn_s_sleep_var})
       .Any({{}, {{}, {IntrId, SgprB32_ReadFirstLane}}});
