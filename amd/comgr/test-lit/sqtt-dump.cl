@@ -1,14 +1,19 @@
 // RUN: %clang --target=amdgcn-amd-amdhsa -mcpu=gfx900 -nogpulib -O1 \
-// RUN:   -fsqtt-instrument %s -o %t.so
+// RUN:   -fsqtt-instrument \
+// RUN:   -mllvm -amdgpu-sqtt-function-instrument-small-function-limit=0 \
+// RUN:   %s -o %t.so
 // RUN: sqtt-dump %t.so --all | %FileCheck %s --check-prefixes=CHECK,NODEBUG
 
 // RUN: %clang --target=amdgcn-amd-amdhsa -mcpu=gfx900 -nogpulib -O1 \
-// RUN:   -gline-tables-only -fsqtt-instrument %s -o %t.g.so
+// RUN:   -gline-tables-only -fsqtt-instrument \
+// RUN:   -mllvm -amdgpu-sqtt-function-instrument-small-function-limit=0 \
+// RUN:   %s -o %t.g.so
 // RUN: sqtt-dump %t.g.so --all | %FileCheck %s --check-prefixes=CHECK,DEBUG
 
 // RUN: %clang --target=amdgcn-amd-amdhsa -mcpu=gfx900 -nogpulib -O1 \
-// RUN:   -fsqtt-instrument -mllvm -amdgpu-enable-object-linking %s \
-// RUN:   -o %t.link.so
+// RUN:   -fsqtt-instrument -mllvm -amdgpu-enable-object-linking \
+// RUN:   -mllvm -amdgpu-sqtt-function-instrument-small-function-limit=0 \
+// RUN:   %s -o %t.link.so
 // RUN: sqtt-dump %t.link.so --all | %FileCheck %s --check-prefix=LINK
 
 // RUN: not sqtt-dump %t.so --record-id 6 --event-id 0 \
