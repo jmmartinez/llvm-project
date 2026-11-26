@@ -56,10 +56,10 @@
 // LINK-NEXT:   FunctionExit __clang_ocl_kern_imp_foo
 // LINK-NEXT:   location: __clang_ocl_kern_imp_foo at ??:0:0
 // LINK: record 1: pc={{[0-9]+}}
-// LINK-NEXT:   SetEventTableBase 0
 // LINK-NEXT:   UserExit region
 // LINK-NEXT:   FunctionExit __clang_ocl_kern_imp_foo
 // LINK-NEXT:   FunctionExit foo
+// LINK-NEXT:   SetEventTableBase 0
 // LINK-NEXT:   location: foo at ??:0:0
 // LINK: record 2: pc={{[0-9]+}}
 // LINK-NEXT:   FunctionEntry __clang_ocl_kern_imp_foo
@@ -69,8 +69,8 @@
 // LINK-NEXT:   SetEventTableBase 0
 // LINK-NEXT:   location: foo at ??:0:0
 // LINK: record 4: pc={{[0-9]+}}
-// LINK-NEXT:   SetEventTableBase 0
 // LINK-NEXT:   FunctionEntry helper
+// LINK-NEXT:   SetEventTableBase 0
 // LINK-NEXT:   location: helper at ??:0:0
 // LINK: record 5: pc={{[0-9]+}}
 // LINK-NEXT:   FunctionEntry foo
