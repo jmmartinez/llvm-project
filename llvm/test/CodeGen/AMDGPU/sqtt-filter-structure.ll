@@ -12,7 +12,7 @@ define i32 @one_event(i32 %a) {
 ; CHECK-NEXT:    [[X:%.*]] = add i32 [[A]], 1
 ; CHECK-NEXT:    br i1 [[SQTT_ENABLED]], label %[[BB4:.*]], label %[[BB5:.*]]
 ; CHECK:       [[BB4]]:
-; CHECK-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META0:![0-9]+]], i32 0, i32 0, i1 true) #[[ATTR3:[0-9]+]]
+; CHECK-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META0:![0-9]+]], i32 0, i32 0, i1 [[SQTT_ENABLED]]) #[[ATTR3:[0-9]+]]
 ; CHECK-NEXT:    br label %[[BB5]]
 ; CHECK:       [[BB5]]:
 ; CHECK-NEXT:    [[Y:%.*]] = mul i32 [[X]], 3
@@ -39,9 +39,9 @@ define i32 @two_events(i32 %a) {
 ; CHECK-NEXT:    [[X_UNTRACED:%.*]] = add i32 [[A]], 1
 ; CHECK-NEXT:    br label %[[SQTT_CONT:.*]]
 ; CHECK:       [[SQTT_TRACED]]:
-; CHECK-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META1:![0-9]+]], i32 1, i32 0, i1 true) #[[ATTR3]]
+; CHECK-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META1:![0-9]+]], i32 1, i32 0, i1 [[SQTT_ENABLED]]) #[[ATTR3]]
 ; CHECK-NEXT:    [[X:%.*]] = add i32 [[A]], 1
-; CHECK-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META2:![0-9]+]], i32 2, i32 0, i1 true) #[[ATTR3]]
+; CHECK-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META2:![0-9]+]], i32 2, i32 0, i1 [[SQTT_ENABLED]]) #[[ATTR3]]
 ; CHECK-NEXT:    br label %[[SQTT_CONT]]
 ; CHECK:       [[SQTT_CONT]]:
 ; CHECK-NEXT:    [[X1:%.*]] = phi i32 [ [[X]], %[[SQTT_TRACED]] ], [ [[X_UNTRACED]], %[[SQTT_TRACED_UNTRACED]] ]
