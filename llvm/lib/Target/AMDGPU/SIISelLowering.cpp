@@ -12983,10 +12983,13 @@ SDValue SITargetLowering::LowerINTRINSIC_VOID(SDValue Op,
                                    {BarrierMask, M0Chain}),
                 0);
     unsigned Opc = UseImm ? AMDGPU::SQTT_EVENT_IMM : AMDGPU::SQTT_EVENT;
-    SmallVector<SDValue, 3> EventOps = {EventIDTgt};
+    // The event is traced when bit 0 of the enabled operand is set.
+    SDValue Enabled = DAG.getZExtOrTrunc(Op.getOperand(5), DL, MVT::i32);
+    SmallVector<SDValue, 4> EventOps = {EventIDTgt};
     if (UseImm)
       EventOps.push_back(DAG.getTargetConstant(
           EventID->getZExtValue() - BaseNode->getZExtValue(), DL, MVT::i32));
+    EventOps.push_back(Enabled);
     EventOps.push_back(EventChain);
     EventChain = SDValue(DAG.getMachineNode(Opc, DL, MVT::Other, EventOps), 0);
     return SDValue(DAG.getMachineNode(AMDGPU::SCHED_BARRIER, DL, MVT::Other,

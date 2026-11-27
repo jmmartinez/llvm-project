@@ -1831,6 +1831,10 @@ bool AMDGPUInstructionSelector::selectSQTTEvent(MachineInstr &I) const {
   MachineInstrBuilder Event = BuildMI(BB, &I, DL, TII.get(Opc)).addImm(Id);
   if (UseImm)
     Event.addImm(Id - BaseVal->Value.getZExtValue());
+
+  // The event is traced when bit 0 of the enabled operand is set.
+  Event.addReg(I.getOperand(4).getReg());
+  constrainSelectedInstRegOperands(*Event, TII, TRI, RBI);
   BuildMI(BB, &I, DL, TII.get(AMDGPU::SCHED_BARRIER)).addImm(0);
 
   I.eraseFromParent();
