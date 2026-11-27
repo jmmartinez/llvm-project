@@ -407,8 +407,10 @@ void guardEventsWithFilter(const TargetMachine &TM, Function &Intrinsic) {
     for (BasicBlock *BB : Blocks) {
       SmallVector<Instruction *> Events;
       for (Instruction &I : *BB)
-        if (isEvent(I))
+        if (isEvent(I)) {
           Events.push_back(&I);
+          I.setOperand(3, Condition);
+        }
 
       assert(!Events.empty());
 
