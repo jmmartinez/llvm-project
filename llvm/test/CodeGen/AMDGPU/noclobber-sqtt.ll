@@ -10,7 +10,7 @@ define amdgpu_kernel void @sqtt_event(ptr addrspace(1) %arg) {
 ; CHECK-SAME: ptr addrspace(1) [[ARG:%.*]]) {
 ; CHECK-NEXT:  [[BB:.*:]]
 ; CHECK-NEXT:    [[I:%.*]] = load i32, ptr addrspace(1) [[ARG]], align 4, !amdgpu.noclobber [[META0:![0-9]+]]
-; CHECK-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META1:![0-9]+]], i32 poison, i32 0)
+; CHECK-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META1:![0-9]+]], i32 poison, i32 0, i1 true)
 ; CHECK-NEXT:    [[I1:%.*]] = getelementptr inbounds i32, ptr addrspace(1) [[ARG]], i64 1, !amdgpu.uniform [[META0]]
 ; CHECK-NEXT:    [[I2:%.*]] = load i32, ptr addrspace(1) [[I1]], align 4, !amdgpu.noclobber [[META0]]
 ; CHECK-NEXT:    [[I3:%.*]] = add i32 [[I2]], [[I]]
@@ -20,7 +20,7 @@ define amdgpu_kernel void @sqtt_event(ptr addrspace(1) %arg) {
 ;
 bb:
   %i = load i32, ptr addrspace(1) %arg, align 4
-  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 poison, i32 0)
+  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 poison, i32 0, i1 true)
   %i1 = getelementptr inbounds i32, ptr addrspace(1) %arg, i64 1
   %i2 = load i32, ptr addrspace(1) %i1, align 4
   %i3 = add i32 %i2, %i

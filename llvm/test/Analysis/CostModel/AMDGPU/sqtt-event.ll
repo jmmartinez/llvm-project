@@ -4,14 +4,14 @@
 
 define void @sqtt_event() {
 ; ALL-LABEL: 'sqtt_event'
-; ALL-NEXT:  Cost Model: Found an estimated cost of 0 for instruction: call void @llvm.amdgcn.sqtt.event(metadata !1, i32 poison, i32 0)
+; ALL-NEXT:  Cost Model: Found an estimated cost of 0 for instruction: call void @llvm.amdgcn.sqtt.event(metadata !1, i32 poison, i32 0, i1 true)
 ; ALL-NEXT:  Cost Model: Found an estimated cost of 10 for instruction: ret void
 ;
 ; ALL-SIZE-LABEL: 'sqtt_event'
-; ALL-SIZE-NEXT:  Cost Model: Found an estimated cost of 0 for instruction: call void @llvm.amdgcn.sqtt.event(metadata !1, i32 poison, i32 0)
+; ALL-SIZE-NEXT:  Cost Model: Found an estimated cost of 0 for instruction: call void @llvm.amdgcn.sqtt.event(metadata !1, i32 poison, i32 0, i1 true)
 ; ALL-SIZE-NEXT:  Cost Model: Found an estimated cost of 1 for instruction: ret void
 ;
-  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 poison, i32 0)
+  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 poison, i32 0, i1 true)
   ret void
 }
 

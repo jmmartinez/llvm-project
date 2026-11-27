@@ -2125,7 +2125,7 @@ def int_amdgcn_s_ttracedata_imm :
 // merged, or reordered with other events, but accesses to other memory can
 // move across it.
 def int_amdgcn_sqtt_event :
-  DefaultAttrsIntrinsic<[], [llvm_metadata_ty, llvm_i32_ty, llvm_i32_ty],
+  DefaultAttrsIntrinsic<[], [llvm_metadata_ty, llvm_i32_ty, llvm_i32_ty, llvm_i1_ty],
                         [IntrInaccessibleMemOnly, IntrConvergent]>;
 
 // This is IntrHasSideEffects so it can be used to read cycle counters.
