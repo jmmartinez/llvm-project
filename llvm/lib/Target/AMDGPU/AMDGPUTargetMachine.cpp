@@ -540,6 +540,7 @@ extern "C" LLVM_ABI LLVM_EXTERNAL_VISIBILITY void LLVMInitializeAMDGPUTarget() {
   initializeAMDGPULowerVGPREncodingLegacyPass(*PR);
   initializeSIInsertHardClausesLegacyPass(*PR);
   initializeSIInsertAsyncBarrierArriveWorkaroundLegacyPass(*PR);
+  initializeSIExpandSQTTEventsLegacyPass(*PR);
   initializeSIInsertWaitcntsLegacyPass(*PR);
   initializeSIModeRegisterLegacyPass(*PR);
   initializeSIWholeQuadModeLegacyPass(*PR);
@@ -1880,6 +1881,7 @@ static bool mayNeedAsyncBarrierArriveWorkaround(const Triple &TT) {
 }
 
 void GCNPassConfig::addPreEmitPass() {
+  addPass(createSIExpandSQTTEventsPass());
   if (isPassEnabled(CLOpts.enable_vopd, CodeGenOptLevel::Less))
     addPass(&GCNCreateVOPDID);
   addPass(createSIMemoryLegalizerPass());
@@ -2640,6 +2642,8 @@ void AMDGPUCodeGenPassBuilder::addPostBBSections(PassManagerWrapper &PMW) {
 }
 
 void AMDGPUCodeGenPassBuilder::addPreEmitPass(PassManagerWrapper &PMW) {
+  addMachineFunctionPass(SIExpandSQTTEventsPass(), PMW);
+
   if (isPassEnabled(CLOpts.enable_vopd, CodeGenOptLevel::Less)) {
     addMachineFunctionPass(GCNCreateVOPDPass(), PMW);
   }

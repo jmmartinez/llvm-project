@@ -108,6 +108,7 @@ FunctionPass *createSILowerI1CopiesLegacyPass();
 FunctionPass *createSIShrinkInstructionsLegacyPass();
 FunctionPass *createSIMemoryLegalizerPass();
 FunctionPass *createSIInsertAsyncBarrierArriveWorkaroundPass();
+FunctionPass *createSIExpandSQTTEventsPass();
 FunctionPass *createSIInsertWaitcntsPass();
 
 FunctionPass *createAMDGPUImageIntrinsicOptimizerPass(const TargetMachine *);
@@ -520,6 +521,13 @@ public:
                         MachineFunctionAnalysisManager &MFAM);
 };
 
+class SIExpandSQTTEventsPass
+    : public RequiredPassInfoMixin<SIExpandSQTTEventsPass> {
+public:
+  PreservedAnalyses run(MachineFunction &MF,
+                        MachineFunctionAnalysisManager &MFAM);
+};
+
 class SIInsertWaitcntsPass
     : public RequiredPassInfoMixin<SIInsertWaitcntsPass> {
 public:
@@ -634,6 +642,8 @@ void initializeSIInsertHardClausesLegacyPass(PassRegistry &);
 extern char &SIInsertHardClausesID;
 
 void initializeSIInsertAsyncBarrierArriveWorkaroundLegacyPass(PassRegistry &);
+
+void initializeSIExpandSQTTEventsLegacyPass(PassRegistry &);
 
 void initializeSIInsertWaitcntsLegacyPass(PassRegistry &);
 extern char &SIInsertWaitcntsID;

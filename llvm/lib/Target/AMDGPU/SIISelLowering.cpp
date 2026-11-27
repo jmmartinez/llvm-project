@@ -7510,28 +7510,6 @@ SITargetLowering::EmitInstrWithCustomInserter(MachineInstr &MI,
     MI.eraseFromParent();
     return SplitBB;
   }
-  case AMDGPU::SQTT_EVENT:
-  case AMDGPU::SQTT_EVENT_IMM: {
-    MachineOperand &EventID = MI.getOperand(0);
-    assert(EventID.isImm());
-
-    // m0 is implicitely used by s_ttracedata. s_ttracedata_imm encodes the
-    // logged value instead.
-    MachineInstr *TraceData;
-    if (MI.getOpcode() == AMDGPU::SQTT_EVENT_IMM) {
-      TraceData = BuildMI(*BB, MI, DL, TII->get(AMDGPU::S_TTRACEDATA_IMM))
-                      .addImm(MI.getOperand(1).getImm());
-    } else {
-      TraceData = BuildMI(*BB, MI, DL, TII->get(AMDGPU::S_TTRACEDATA));
-    }
-
-    MCSymbol *Label = MF->getContext().createBlockSymbol(
-        "sqtt_event." + Twine(EventID.getImm()), /*AlwaysEmit=*/true);
-    TraceData->setPreInstrSymbol(*MF, Label);
-
-    MI.eraseFromParent();
-    return BB;
-  }
   case AMDGPU::SIMULATED_TRAP: {
     assert(Subtarget->hasPrivEnabledTrap2NopBug());
     MachineBasicBlock *SplitBB =
@@ -12983,14 +12961,15 @@ SDValue SITargetLowering::LowerINTRINSIC_VOID(SDValue Op,
                                    {BarrierMask, M0Chain}),
                 0);
     unsigned Opc = UseImm ? AMDGPU::SQTT_EVENT_IMM : AMDGPU::SQTT_EVENT;
-    // The event is traced when bit 0 of the enabled operand is set.
-    SDValue Enabled = DAG.getZExtOrTrunc(Op.getOperand(5), DL, MVT::i32);
+    // The event is traced when the enabled operand is set. It is passed in SCC.
     SmallVector<SDValue, 4> EventOps = {EventIDTgt};
     if (UseImm)
       EventOps.push_back(DAG.getTargetConstant(
           EventID->getZExtValue() - BaseNode->getZExtValue(), DL, MVT::i32));
-    EventOps.push_back(Enabled);
-    EventOps.push_back(EventChain);
+    SDValue CopyToSCC = DAG.getCopyToReg(EventChain, DL, AMDGPU::SCC,
+                                         Op.getOperand(5), SDValue());
+    EventOps.push_back(CopyToSCC.getValue(0));
+    EventOps.push_back(CopyToSCC.getValue(1));
     EventChain = SDValue(DAG.getMachineNode(Opc, DL, MVT::Other, EventOps), 0);
     return SDValue(DAG.getMachineNode(AMDGPU::SCHED_BARRIER, DL, MVT::Other,
                                       {BarrierMask, EventChain}),

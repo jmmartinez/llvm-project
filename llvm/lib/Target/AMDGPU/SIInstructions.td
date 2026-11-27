@@ -109,27 +109,28 @@ def SIMULATED_TRAP : SPseudoInstSI<(outs), (ins), [(AMDGPUsimulated_trap)],
   let usesCustomInserter = 1;
 }
 
-// Expanded into an s_ttracedata pointed by a block label "sqtt_event.{event_id}",
-// so that the address of the s_ttracedata can be recovered.
+// Expanded after register allocation (SIExpandSQTTEvents) into an s_ttracedata
+// pointed by a block label "sqtt_event.{event_id}", so that the address of the
+// s_ttracedata can be recovered.
 // The m0 write is emitted separately during instruction selection,
 // so that it can be optimized on its own.
-// Bit 0 of $enabled tells if the event is traced.
-def SQTT_EVENT : SPseudoInstSI<(outs), (ins i32imm:$event_id, SSrc_b32:$enabled),
-                               [], "SQTT_EVENT $event_id, $enabled"> {
+// The event is traced only if SCC is set: the expansion branches over the
+// s_ttracedata otherwise. The instruction does not modify SCC, so the same value
+// can be shared by consecutive events.
+def SQTT_EVENT : SPseudoInstSI<(outs), (ins i32imm:$event_id),
+                               [], "SQTT_EVENT $event_id"> {
   let hasSideEffects = 1;
-  let usesCustomInserter = 1;
-  let Uses = [M0];
+  let Uses = [M0, SCC];
 }
 
 // Same as SQTT_EVENT, but expanded into an s_ttracedata_imm. The logged value
 // is encoded in the instruction, so no m0 write is needed. It can differ from
 // the event id, which is only used for the label.
 def SQTT_EVENT_IMM : SPseudoInstSI<(outs), (ins i32imm:$event_id,
-                                                i32imm:$logged_value,
-                                                SSrc_b32:$enabled), [],
-                                   "SQTT_EVENT_IMM $event_id, $logged_value, $enabled"> {
+                                                i32imm:$logged_value), [],
+                                   "SQTT_EVENT_IMM $event_id, $logged_value"> {
   let hasSideEffects = 1;
-  let usesCustomInserter = 1;
+  let Uses = [SCC];
   let SubtargetPredicate = isGFX10Plus;
 }
 

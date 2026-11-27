@@ -14,11 +14,7 @@ define void @if_then_else(i1 %cond, ptr addrspace(1) %p) {
 ; SIMD-NEXT:    [[SQTT_ENABLED:%.*]] = icmp ne i32 [[TMP3]], 0
 ; SIMD-NEXT:    br i1 [[COND]], label %[[THEN:.*]], label %[[ELSE:.*]]
 ; SIMD:       [[THEN]]:
-; SIMD-NEXT:    br i1 [[SQTT_ENABLED]], label %[[BB4:.*]], label %[[BB5:.*]]
-; SIMD:       [[BB4]]:
 ; SIMD-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META0:![0-9]+]], i32 0, i32 0, i1 [[SQTT_ENABLED]]) #[[ATTR3:[0-9]+]]
-; SIMD-NEXT:    br label %[[BB5]]
-; SIMD:       [[BB5]]:
 ; SIMD-NEXT:    store i32 1, ptr addrspace(1) [[P]], align 4
 ; SIMD-NEXT:    br label %[[END:.*]]
 ; SIMD:       [[ELSE]]:
@@ -35,11 +31,7 @@ define void @if_then_else(i1 %cond, ptr addrspace(1) %p) {
 ; WAVE-NEXT:    [[SQTT_ENABLED:%.*]] = icmp ne i32 [[TMP3]], 0
 ; WAVE-NEXT:    br i1 [[COND]], label %[[THEN:.*]], label %[[ELSE:.*]]
 ; WAVE:       [[THEN]]:
-; WAVE-NEXT:    br i1 [[SQTT_ENABLED]], label %[[BB4:.*]], label %[[BB5:.*]]
-; WAVE:       [[BB4]]:
 ; WAVE-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META0:![0-9]+]], i32 0, i32 0, i1 [[SQTT_ENABLED]]) #[[ATTR3:[0-9]+]]
-; WAVE-NEXT:    br label %[[BB5]]
-; WAVE:       [[BB5]]:
 ; WAVE-NEXT:    store i32 1, ptr addrspace(1) [[P]], align 4
 ; WAVE-NEXT:    br label %[[END:.*]]
 ; WAVE:       [[ELSE]]:
@@ -56,11 +48,7 @@ define void @if_then_else(i1 %cond, ptr addrspace(1) %p) {
 ; CU-NEXT:    [[SQTT_ENABLED:%.*]] = icmp ne i32 [[TMP3]], 0
 ; CU-NEXT:    br i1 [[COND]], label %[[THEN:.*]], label %[[ELSE:.*]]
 ; CU:       [[THEN]]:
-; CU-NEXT:    br i1 [[SQTT_ENABLED]], label %[[BB4:.*]], label %[[BB5:.*]]
-; CU:       [[BB4]]:
 ; CU-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META0:![0-9]+]], i32 0, i32 0, i1 [[SQTT_ENABLED]]) #[[ATTR3:[0-9]+]]
-; CU-NEXT:    br label %[[BB5]]
-; CU:       [[BB5]]:
 ; CU-NEXT:    store i32 1, ptr addrspace(1) [[P]], align 4
 ; CU-NEXT:    br label %[[END:.*]]
 ; CU:       [[ELSE]]:
@@ -77,11 +65,7 @@ define void @if_then_else(i1 %cond, ptr addrspace(1) %p) {
 ; WG-NEXT:    [[SQTT_ENABLED:%.*]] = icmp ne i32 [[TMP3]], 0
 ; WG-NEXT:    br i1 [[COND]], label %[[THEN:.*]], label %[[ELSE:.*]]
 ; WG:       [[THEN]]:
-; WG-NEXT:    br i1 [[SQTT_ENABLED]], label %[[BB4:.*]], label %[[BB5:.*]]
-; WG:       [[BB4]]:
 ; WG-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META0:![0-9]+]], i32 0, i32 0, i1 [[SQTT_ENABLED]]) #[[ATTR3:[0-9]+]]
-; WG-NEXT:    br label %[[BB5]]
-; WG:       [[BB5]]:
 ; WG-NEXT:    store i32 1, ptr addrspace(1) [[P]], align 4
 ; WG-NEXT:    br label %[[END:.*]]
 ; WG:       [[ELSE]]:
@@ -107,11 +91,7 @@ define void @if_then_else(i1 %cond, ptr addrspace(1) %p) {
 ; ALL-NEXT:    [[SQTT_ENABLED:%.*]] = icmp ne i32 [[TMP12]], 0
 ; ALL-NEXT:    br i1 [[COND]], label %[[THEN:.*]], label %[[ELSE:.*]]
 ; ALL:       [[THEN]]:
-; ALL-NEXT:    br i1 [[SQTT_ENABLED]], label %[[BB7:.*]], label %[[BB8:.*]]
-; ALL:       [[BB7]]:
 ; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META0:![0-9]+]], i32 0, i32 0, i1 [[SQTT_ENABLED]]) #[[ATTR3:[0-9]+]]
-; ALL-NEXT:    br label %[[BB8]]
-; ALL:       [[BB8]]:
 ; ALL-NEXT:    store i32 1, ptr addrspace(1) [[P]], align 4
 ; ALL-NEXT:    br label %[[END:.*]]
 ; ALL:       [[ELSE]]:
