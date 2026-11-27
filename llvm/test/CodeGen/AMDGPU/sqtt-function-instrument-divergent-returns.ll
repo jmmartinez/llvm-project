@@ -11,32 +11,38 @@ define void @divergent_returns(ptr addrspace(1) %p) #0 {
 ; CHECK-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
 ; CHECK-NEXT:    s_mov_b32 m0, 0
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
-; CHECK-NEXT:    s_nop 0
+; CHECK-NEXT:    s_and_b64 s[0:1], -1, exec
+; CHECK-NEXT:    s_cbranch_scc0 .LBB0_2
+; CHECK-NEXT:  ; %bb.1: ; %entry
 ; CHECK-NEXT:  .Lsqtt_event.0:
 ; CHECK-NEXT:    s_ttracedata
+; CHECK-NEXT:  .LBB0_2: ; %entry
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
 ; CHECK-NEXT:    v_and_b32_e32 v2, 0x3ff, v31
 ; CHECK-NEXT:    v_cmp_lt_u32_e32 vcc, 31, v2
 ; CHECK-NEXT:    s_and_saveexec_b64 s[0:1], vcc
 ; CHECK-NEXT:    s_xor_b64 s[0:1], exec, s[0:1]
-; CHECK-NEXT:    s_cbranch_execz .LBB0_2
-; CHECK-NEXT:  ; %bb.1: ; %b
+; CHECK-NEXT:    s_cbranch_execz .LBB0_4
+; CHECK-NEXT:  ; %bb.3: ; %b
 ; CHECK-NEXT:    v_mov_b32_e32 v2, 2
 ; CHECK-NEXT:    global_store_dword v[0:1], v2, off
 ; CHECK-NEXT:    ; implicit-def: $vgpr0_vgpr1
-; CHECK-NEXT:  .LBB0_2: ; %Flow
+; CHECK-NEXT:  .LBB0_4: ; %Flow
 ; CHECK-NEXT:    s_andn2_saveexec_b64 s[0:1], s[0:1]
-; CHECK-NEXT:    s_cbranch_execz .LBB0_4
-; CHECK-NEXT:  ; %bb.3: ; %a
+; CHECK-NEXT:    s_cbranch_execz .LBB0_6
+; CHECK-NEXT:  ; %bb.5: ; %a
 ; CHECK-NEXT:    v_mov_b32_e32 v2, 1
 ; CHECK-NEXT:    global_store_dword v[0:1], v2, off
-; CHECK-NEXT:  .LBB0_4: ; %UnifiedReturnBlock
+; CHECK-NEXT:  .LBB0_6: ; %UnifiedReturnBlock
 ; CHECK-NEXT:    s_or_b64 exec, exec, s[0:1]
 ; CHECK-NEXT:    s_mov_b32 m0, 1
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
-; CHECK-NEXT:    s_nop 0
+; CHECK-NEXT:    s_and_b64 s[0:1], -1, exec
+; CHECK-NEXT:    s_cbranch_scc0 .LBB0_8
+; CHECK-NEXT:  ; %bb.7: ; %UnifiedReturnBlock
 ; CHECK-NEXT:  .Lsqtt_event.1:
 ; CHECK-NEXT:    s_ttracedata
+; CHECK-NEXT:  .LBB0_8: ; %UnifiedReturnBlock
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
 ; CHECK-NEXT:    s_waitcnt vmcnt(0)
 ; CHECK-NEXT:    s_setpc_b64 s[30:31]
@@ -61,34 +67,43 @@ define void @uniform_returns(ptr addrspace(1) %p) #0 {
 ; CHECK-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
 ; CHECK-NEXT:    s_mov_b32 m0, 2
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
-; CHECK-NEXT:    s_nop 0
+; CHECK-NEXT:    s_and_b64 s[0:1], -1, exec
+; CHECK-NEXT:    s_cbranch_scc0 .LBB1_2
+; CHECK-NEXT:  ; %bb.1: ; %entry
 ; CHECK-NEXT:  .Lsqtt_event.2:
 ; CHECK-NEXT:    s_ttracedata
+; CHECK-NEXT:  .LBB1_2: ; %entry
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
 ; CHECK-NEXT:    v_and_b32_e32 v2, 0x3ff, v31
 ; CHECK-NEXT:    s_nop 0
 ; CHECK-NEXT:    v_readfirstlane_b32 s0, v2
 ; CHECK-NEXT:    s_cmp_gt_u32 s0, 31
-; CHECK-NEXT:    s_cbranch_scc1 .LBB1_2
-; CHECK-NEXT:  ; %bb.1: ; %a
+; CHECK-NEXT:    s_cbranch_scc1 .LBB1_6
+; CHECK-NEXT:  ; %bb.3: ; %a
 ; CHECK-NEXT:    v_mov_b32_e32 v2, 1
 ; CHECK-NEXT:    global_store_dword v[0:1], v2, off
 ; CHECK-NEXT:    s_mov_b32 m0, 3
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
-; CHECK-NEXT:    s_nop 0
+; CHECK-NEXT:    s_and_b64 s[0:1], -1, exec
+; CHECK-NEXT:    s_cbranch_scc0 .LBB1_5
+; CHECK-NEXT:  ; %bb.4: ; %a
 ; CHECK-NEXT:  .Lsqtt_event.3:
 ; CHECK-NEXT:    s_ttracedata
+; CHECK-NEXT:  .LBB1_5: ; %a
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
 ; CHECK-NEXT:    s_waitcnt vmcnt(0)
 ; CHECK-NEXT:    s_setpc_b64 s[30:31]
-; CHECK-NEXT:  .LBB1_2: ; %b
+; CHECK-NEXT:  .LBB1_6: ; %b
 ; CHECK-NEXT:    v_mov_b32_e32 v2, 2
 ; CHECK-NEXT:    global_store_dword v[0:1], v2, off
 ; CHECK-NEXT:    s_mov_b32 m0, 4
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
-; CHECK-NEXT:    s_nop 0
+; CHECK-NEXT:    s_and_b64 s[0:1], -1, exec
+; CHECK-NEXT:    s_cbranch_scc0 .LBB1_8
+; CHECK-NEXT:  ; %bb.7: ; %b
 ; CHECK-NEXT:  .Lsqtt_event.4:
 ; CHECK-NEXT:    s_ttracedata
+; CHECK-NEXT:  .LBB1_8: ; %b
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
 ; CHECK-NEXT:    s_waitcnt vmcnt(0)
 ; CHECK-NEXT:    s_setpc_b64 s[30:31]
@@ -115,35 +130,41 @@ define void @divergent_unreachable(ptr addrspace(1) %p) #0 {
 ; CHECK-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
 ; CHECK-NEXT:    s_mov_b32 m0, 5
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
-; CHECK-NEXT:    s_nop 0
+; CHECK-NEXT:    s_and_b64 s[0:1], -1, exec
+; CHECK-NEXT:    s_cbranch_scc0 .LBB2_2
+; CHECK-NEXT:  ; %bb.1: ; %entry
 ; CHECK-NEXT:  .Lsqtt_event.5:
 ; CHECK-NEXT:    s_ttracedata
+; CHECK-NEXT:  .LBB2_2: ; %entry
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
 ; CHECK-NEXT:    v_and_b32_e32 v2, 0x3ff, v31
 ; CHECK-NEXT:    v_cmp_lt_u32_e32 vcc, 31, v2
 ; CHECK-NEXT:    s_and_saveexec_b64 s[0:1], vcc
 ; CHECK-NEXT:    s_xor_b64 s[0:1], exec, s[0:1]
-; CHECK-NEXT:    s_cbranch_execnz .LBB2_3
-; CHECK-NEXT:  ; %bb.1: ; %Flow
+; CHECK-NEXT:    s_cbranch_execnz .LBB2_5
+; CHECK-NEXT:  ; %bb.3: ; %Flow
 ; CHECK-NEXT:    s_andn2_saveexec_b64 s[0:1], s[0:1]
-; CHECK-NEXT:    s_cbranch_execnz .LBB2_4
-; CHECK-NEXT:  .LBB2_2: ; %UnifiedReturnBlock
+; CHECK-NEXT:    s_cbranch_execnz .LBB2_6
+; CHECK-NEXT:  .LBB2_4: ; %UnifiedReturnBlock
 ; CHECK-NEXT:    s_or_b64 exec, exec, s[0:1]
 ; CHECK-NEXT:    s_setpc_b64 s[30:31]
-; CHECK-NEXT:  .LBB2_3: ; %trap
+; CHECK-NEXT:  .LBB2_5: ; %trap
 ; CHECK-NEXT:    s_trap 2
 ; CHECK-NEXT:    ; divergent unreachable
 ; CHECK-NEXT:    ; implicit-def: $vgpr0
 ; CHECK-NEXT:    s_andn2_saveexec_b64 s[0:1], s[0:1]
-; CHECK-NEXT:    s_cbranch_execz .LBB2_2
-; CHECK-NEXT:  .LBB2_4: ; %ret
+; CHECK-NEXT:    s_cbranch_execz .LBB2_4
+; CHECK-NEXT:  .LBB2_6: ; %ret
 ; CHECK-NEXT:    v_mov_b32_e32 v2, 1
 ; CHECK-NEXT:    global_store_dword v[0:1], v2, off
 ; CHECK-NEXT:    s_mov_b32 m0, 6
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
-; CHECK-NEXT:    s_nop 0
+; CHECK-NEXT:    s_and_b64 s[2:3], -1, exec
+; CHECK-NEXT:    s_cbranch_scc0 .LBB2_8
+; CHECK-NEXT:  ; %bb.7: ; %ret
 ; CHECK-NEXT:  .Lsqtt_event.6:
 ; CHECK-NEXT:    s_ttracedata
+; CHECK-NEXT:  .LBB2_8: ; %ret
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
 ; CHECK-NEXT:    s_or_b64 exec, exec, s[0:1]
 ; CHECK-NEXT:    s_waitcnt vmcnt(0)

@@ -1827,14 +1827,16 @@ bool AMDGPUInstructionSelector::selectSQTTEvent(MachineInstr &I) const {
         .addReg(BaseAdjId);
   }
   BuildMI(BB, &I, DL, TII.get(AMDGPU::SCHED_BARRIER)).addImm(0);
+  // The event is traced when the enabled operand is set. It is passed in SCC.
+  Register EnabledReg = I.getOperand(4).getReg();
+  if (!MRI->getRegClassOrNull(EnabledReg))
+    MRI->setRegClass(EnabledReg, &AMDGPU::SReg_32RegClass);
+  BuildMI(BB, &I, DL, TII.get(AMDGPU::COPY), AMDGPU::SCC).addReg(EnabledReg);
+
   unsigned Opc = UseImm ? AMDGPU::SQTT_EVENT_IMM : AMDGPU::SQTT_EVENT;
   MachineInstrBuilder Event = BuildMI(BB, &I, DL, TII.get(Opc)).addImm(Id);
   if (UseImm)
     Event.addImm(Id - BaseVal->Value.getZExtValue());
-
-  // The event is traced when bit 0 of the enabled operand is set.
-  Event.addReg(I.getOperand(4).getReg());
-  constrainSelectedInstRegOperands(*Event, TII, TRI, RBI);
   BuildMI(BB, &I, DL, TII.get(AMDGPU::SCHED_BARRIER)).addImm(0);
 
   I.eraseFromParent();
