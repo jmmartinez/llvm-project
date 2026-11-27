@@ -58,13 +58,13 @@ define amdgpu_kernel void @sqtt_event_table_base() {
 ; GFX10-NEXT:    s_ttracedata_imm 0x1
 ; GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GFX10-NEXT:    s_endpgm
-  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 0, i32 undef)
-  call void @llvm.amdgcn.sqtt.event(metadata !1, i32 1, i32 0)
-  call void @llvm.amdgcn.sqtt.event(metadata !2, i32 2, i32 1)
+  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 0, i32 undef, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !1, i32 1, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !2, i32 2, i32 1, i1 true)
   ret void
 }
 
-declare void @llvm.amdgcn.sqtt.event(metadata, i32, i32)
+declare void @llvm.amdgcn.sqtt.event(metadata, i32, i32, i1)
 
 !llvm.sqtt.events = !{!0, !1, !2}
 

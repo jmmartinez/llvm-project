@@ -85,7 +85,8 @@ static void insertEvent(Function &F, sqtt::Event Event, Instruction *InsertPt,
   Builder.CreateIntrinsic(Intrinsic::amdgcn_sqtt_event,
                           {MetadataAsValue::get(C, Event.toMetadata(C)),
                            PoisonValue::get(Builder.getInt32Ty()),
-                           /*Base=*/Builder.getInt32(0)});
+                           /*Base=*/Builder.getInt32(0),
+                           /*Enabled=*/Builder.getTrue()});
 }
 
 static DebugLoc getEntryDebugLoc(const Function &F) {

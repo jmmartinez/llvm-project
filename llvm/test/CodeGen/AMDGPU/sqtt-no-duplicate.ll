@@ -11,7 +11,7 @@ define void @unroll(ptr addrspace(1) %p) {
 ; CHECK-NEXT:    br label %[[LOOP:.*]]
 ; CHECK:       [[LOOP]]:
 ; CHECK-NEXT:    [[I:%.*]] = phi i32 [ 0, %[[ENTRY]] ], [ [[I_NEXT:%.*]], %[[LOOP]] ]
-; CHECK-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META0:![0-9]+]], i32 0, i32 0) #[[ATTR2:[0-9]+]]
+; CHECK-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META0:![0-9]+]], i32 0, i32 0, i1 true) #[[ATTR2:[0-9]+]]
 ; CHECK-NEXT:    [[GEP:%.*]] = getelementptr i32, ptr addrspace(1) [[P]], i32 [[I]]
 ; CHECK-NEXT:    store i32 [[I]], ptr addrspace(1) [[GEP]], align 4
 ; CHECK-NEXT:    [[I_NEXT]] = add nuw i32 [[I]], 1
@@ -25,7 +25,7 @@ entry:
 
 loop:
   %i = phi i32 [ 0, %entry ], [ %i.next, %loop ]
-  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 poison, i32 0)
+  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 poison, i32 0, i1 true)
   %gep = getelementptr i32, ptr addrspace(1) %p, i32 %i
   store i32 %i, ptr addrspace(1) %gep
   %i.next = add nuw i32 %i, 1
@@ -36,7 +36,7 @@ exit:
   ret void
 }
 
-declare void @llvm.amdgcn.sqtt.event(metadata, i32, i32)
+declare void @llvm.amdgcn.sqtt.event(metadata, i32, i32, i1)
 
 !0 = !{i32 0, !"unroll"}
 ;.
