@@ -12,9 +12,9 @@ define void @divergent_returns(ptr addrspace(1) %p) #0 {
 ; CHECK-NEXT:    s_mov_b32 m0, 0
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
 ; CHECK-NEXT:    s_and_b64 s[0:1], -1, exec
+; CHECK-NEXT:  .Lsqtt_event.0:
 ; CHECK-NEXT:    s_cbranch_scc0 .LBB0_2
 ; CHECK-NEXT:  ; %bb.1: ; %entry
-; CHECK-NEXT:  .Lsqtt_event.0:
 ; CHECK-NEXT:    s_ttracedata
 ; CHECK-NEXT:  .LBB0_2: ; %entry
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
@@ -38,9 +38,9 @@ define void @divergent_returns(ptr addrspace(1) %p) #0 {
 ; CHECK-NEXT:    s_mov_b32 m0, 1
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
 ; CHECK-NEXT:    s_and_b64 s[0:1], -1, exec
+; CHECK-NEXT:  .Lsqtt_event.1:
 ; CHECK-NEXT:    s_cbranch_scc0 .LBB0_8
 ; CHECK-NEXT:  ; %bb.7: ; %UnifiedReturnBlock
-; CHECK-NEXT:  .Lsqtt_event.1:
 ; CHECK-NEXT:    s_ttracedata
 ; CHECK-NEXT:  .LBB0_8: ; %UnifiedReturnBlock
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
@@ -68,9 +68,9 @@ define void @uniform_returns(ptr addrspace(1) %p) #0 {
 ; CHECK-NEXT:    s_mov_b32 m0, 2
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
 ; CHECK-NEXT:    s_and_b64 s[0:1], -1, exec
+; CHECK-NEXT:  .Lsqtt_event.2:
 ; CHECK-NEXT:    s_cbranch_scc0 .LBB1_2
 ; CHECK-NEXT:  ; %bb.1: ; %entry
-; CHECK-NEXT:  .Lsqtt_event.2:
 ; CHECK-NEXT:    s_ttracedata
 ; CHECK-NEXT:  .LBB1_2: ; %entry
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
@@ -85,9 +85,9 @@ define void @uniform_returns(ptr addrspace(1) %p) #0 {
 ; CHECK-NEXT:    s_mov_b32 m0, 3
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
 ; CHECK-NEXT:    s_and_b64 s[0:1], -1, exec
+; CHECK-NEXT:  .Lsqtt_event.3:
 ; CHECK-NEXT:    s_cbranch_scc0 .LBB1_5
 ; CHECK-NEXT:  ; %bb.4: ; %a
-; CHECK-NEXT:  .Lsqtt_event.3:
 ; CHECK-NEXT:    s_ttracedata
 ; CHECK-NEXT:  .LBB1_5: ; %a
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
@@ -99,9 +99,9 @@ define void @uniform_returns(ptr addrspace(1) %p) #0 {
 ; CHECK-NEXT:    s_mov_b32 m0, 4
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
 ; CHECK-NEXT:    s_and_b64 s[0:1], -1, exec
+; CHECK-NEXT:  .Lsqtt_event.4:
 ; CHECK-NEXT:    s_cbranch_scc0 .LBB1_8
 ; CHECK-NEXT:  ; %bb.7: ; %b
-; CHECK-NEXT:  .Lsqtt_event.4:
 ; CHECK-NEXT:    s_ttracedata
 ; CHECK-NEXT:  .LBB1_8: ; %b
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
@@ -131,9 +131,9 @@ define void @divergent_unreachable(ptr addrspace(1) %p) #0 {
 ; CHECK-NEXT:    s_mov_b32 m0, 5
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
 ; CHECK-NEXT:    s_and_b64 s[0:1], -1, exec
+; CHECK-NEXT:  .Lsqtt_event.5:
 ; CHECK-NEXT:    s_cbranch_scc0 .LBB2_2
 ; CHECK-NEXT:  ; %bb.1: ; %entry
-; CHECK-NEXT:  .Lsqtt_event.5:
 ; CHECK-NEXT:    s_ttracedata
 ; CHECK-NEXT:  .LBB2_2: ; %entry
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
@@ -160,9 +160,9 @@ define void @divergent_unreachable(ptr addrspace(1) %p) #0 {
 ; CHECK-NEXT:    s_mov_b32 m0, 6
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)
 ; CHECK-NEXT:    s_and_b64 s[2:3], -1, exec
+; CHECK-NEXT:  .Lsqtt_event.6:
 ; CHECK-NEXT:    s_cbranch_scc0 .LBB2_8
 ; CHECK-NEXT:  ; %bb.7: ; %ret
-; CHECK-NEXT:  .Lsqtt_event.6:
 ; CHECK-NEXT:    s_ttracedata
 ; CHECK-NEXT:  .LBB2_8: ; %ret
 ; CHECK-NEXT:    ; sched_barrier mask(0x00000000)

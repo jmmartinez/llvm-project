@@ -109,9 +109,9 @@ def SIMULATED_TRAP : SPseudoInstSI<(outs), (ins), [(AMDGPUsimulated_trap)],
   let usesCustomInserter = 1;
 }
 
-// Expanded after register allocation (SIExpandSQTTEvents) into an s_ttracedata
-// pointed by a block label "sqtt_event.{event_id}", so that the address of the
-// s_ttracedata can be recovered.
+// Expanded after register allocation (SIExpandSQTTEvents) into a branch over an
+// s_ttracedata. The branch is pointed by a label "sqtt_event.{event_id}", so
+// that the address of the event can be recovered.
 // The m0 write is emitted separately during instruction selection,
 // so that it can be optimized on its own.
 // The event is traced only if SCC is set: the expansion branches over the

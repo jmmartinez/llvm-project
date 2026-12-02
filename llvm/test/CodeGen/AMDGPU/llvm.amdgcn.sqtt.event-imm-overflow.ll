@@ -11,1803 +11,1803 @@ define void @sqtt_events() {
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
 ; SDAG-GFX10-NEXT:    s_and_b32 s4, -1, exec_lo
+; SDAG-GFX10-NEXT:  .Lsqtt_event.0:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_2
 ; SDAG-GFX10-NEXT:  ; %bb.1:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.0:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x0
 ; SDAG-GFX10-NEXT:  .LBB0_2:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.1:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_4
 ; SDAG-GFX10-NEXT:  ; %bb.3:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.1:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x1
 ; SDAG-GFX10-NEXT:  .LBB0_4:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.2:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_6
 ; SDAG-GFX10-NEXT:  ; %bb.5:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.2:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x2
 ; SDAG-GFX10-NEXT:  .LBB0_6:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.3:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_8
 ; SDAG-GFX10-NEXT:  ; %bb.7:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.3:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x3
 ; SDAG-GFX10-NEXT:  .LBB0_8:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.4:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_10
 ; SDAG-GFX10-NEXT:  ; %bb.9:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.4:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x4
 ; SDAG-GFX10-NEXT:  .LBB0_10:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.5:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_12
 ; SDAG-GFX10-NEXT:  ; %bb.11:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.5:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x5
 ; SDAG-GFX10-NEXT:  .LBB0_12:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.6:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_14
 ; SDAG-GFX10-NEXT:  ; %bb.13:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.6:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x6
 ; SDAG-GFX10-NEXT:  .LBB0_14:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.7:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_16
 ; SDAG-GFX10-NEXT:  ; %bb.15:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.7:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x7
 ; SDAG-GFX10-NEXT:  .LBB0_16:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.8:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_18
 ; SDAG-GFX10-NEXT:  ; %bb.17:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.8:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x8
 ; SDAG-GFX10-NEXT:  .LBB0_18:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.9:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_20
 ; SDAG-GFX10-NEXT:  ; %bb.19:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.9:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x9
 ; SDAG-GFX10-NEXT:  .LBB0_20:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.10:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_22
 ; SDAG-GFX10-NEXT:  ; %bb.21:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.10:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xa
 ; SDAG-GFX10-NEXT:  .LBB0_22:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.11:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_24
 ; SDAG-GFX10-NEXT:  ; %bb.23:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.11:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xb
 ; SDAG-GFX10-NEXT:  .LBB0_24:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.12:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_26
 ; SDAG-GFX10-NEXT:  ; %bb.25:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.12:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xc
 ; SDAG-GFX10-NEXT:  .LBB0_26:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.13:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_28
 ; SDAG-GFX10-NEXT:  ; %bb.27:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.13:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xd
 ; SDAG-GFX10-NEXT:  .LBB0_28:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.14:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_30
 ; SDAG-GFX10-NEXT:  ; %bb.29:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.14:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xe
 ; SDAG-GFX10-NEXT:  .LBB0_30:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.15:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_32
 ; SDAG-GFX10-NEXT:  ; %bb.31:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.15:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xf
 ; SDAG-GFX10-NEXT:  .LBB0_32:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.16:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_34
 ; SDAG-GFX10-NEXT:  ; %bb.33:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.16:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x10
 ; SDAG-GFX10-NEXT:  .LBB0_34:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.17:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_36
 ; SDAG-GFX10-NEXT:  ; %bb.35:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.17:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x11
 ; SDAG-GFX10-NEXT:  .LBB0_36:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.18:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_38
 ; SDAG-GFX10-NEXT:  ; %bb.37:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.18:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x12
 ; SDAG-GFX10-NEXT:  .LBB0_38:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.19:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_40
 ; SDAG-GFX10-NEXT:  ; %bb.39:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.19:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x13
 ; SDAG-GFX10-NEXT:  .LBB0_40:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.20:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_42
 ; SDAG-GFX10-NEXT:  ; %bb.41:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.20:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x14
 ; SDAG-GFX10-NEXT:  .LBB0_42:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.21:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_44
 ; SDAG-GFX10-NEXT:  ; %bb.43:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.21:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x15
 ; SDAG-GFX10-NEXT:  .LBB0_44:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.22:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_46
 ; SDAG-GFX10-NEXT:  ; %bb.45:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.22:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x16
 ; SDAG-GFX10-NEXT:  .LBB0_46:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.23:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_48
 ; SDAG-GFX10-NEXT:  ; %bb.47:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.23:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x17
 ; SDAG-GFX10-NEXT:  .LBB0_48:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.24:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_50
 ; SDAG-GFX10-NEXT:  ; %bb.49:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.24:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x18
 ; SDAG-GFX10-NEXT:  .LBB0_50:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.25:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_52
 ; SDAG-GFX10-NEXT:  ; %bb.51:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.25:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x19
 ; SDAG-GFX10-NEXT:  .LBB0_52:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.26:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_54
 ; SDAG-GFX10-NEXT:  ; %bb.53:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.26:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x1a
 ; SDAG-GFX10-NEXT:  .LBB0_54:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.27:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_56
 ; SDAG-GFX10-NEXT:  ; %bb.55:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.27:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x1b
 ; SDAG-GFX10-NEXT:  .LBB0_56:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.28:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_58
 ; SDAG-GFX10-NEXT:  ; %bb.57:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.28:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x1c
 ; SDAG-GFX10-NEXT:  .LBB0_58:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.29:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_60
 ; SDAG-GFX10-NEXT:  ; %bb.59:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.29:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x1d
 ; SDAG-GFX10-NEXT:  .LBB0_60:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.30:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_62
 ; SDAG-GFX10-NEXT:  ; %bb.61:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.30:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x1e
 ; SDAG-GFX10-NEXT:  .LBB0_62:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.31:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_64
 ; SDAG-GFX10-NEXT:  ; %bb.63:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.31:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x1f
 ; SDAG-GFX10-NEXT:  .LBB0_64:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.32:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_66
 ; SDAG-GFX10-NEXT:  ; %bb.65:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.32:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x20
 ; SDAG-GFX10-NEXT:  .LBB0_66:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.33:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_68
 ; SDAG-GFX10-NEXT:  ; %bb.67:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.33:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x21
 ; SDAG-GFX10-NEXT:  .LBB0_68:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.34:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_70
 ; SDAG-GFX10-NEXT:  ; %bb.69:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.34:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x22
 ; SDAG-GFX10-NEXT:  .LBB0_70:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.35:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_72
 ; SDAG-GFX10-NEXT:  ; %bb.71:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.35:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x23
 ; SDAG-GFX10-NEXT:  .LBB0_72:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.36:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_74
 ; SDAG-GFX10-NEXT:  ; %bb.73:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.36:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x24
 ; SDAG-GFX10-NEXT:  .LBB0_74:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.37:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_76
 ; SDAG-GFX10-NEXT:  ; %bb.75:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.37:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x25
 ; SDAG-GFX10-NEXT:  .LBB0_76:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.38:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_78
 ; SDAG-GFX10-NEXT:  ; %bb.77:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.38:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x26
 ; SDAG-GFX10-NEXT:  .LBB0_78:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.39:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_80
 ; SDAG-GFX10-NEXT:  ; %bb.79:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.39:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x27
 ; SDAG-GFX10-NEXT:  .LBB0_80:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.40:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_82
 ; SDAG-GFX10-NEXT:  ; %bb.81:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.40:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x28
 ; SDAG-GFX10-NEXT:  .LBB0_82:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.41:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_84
 ; SDAG-GFX10-NEXT:  ; %bb.83:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.41:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x29
 ; SDAG-GFX10-NEXT:  .LBB0_84:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.42:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_86
 ; SDAG-GFX10-NEXT:  ; %bb.85:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.42:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x2a
 ; SDAG-GFX10-NEXT:  .LBB0_86:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.43:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_88
 ; SDAG-GFX10-NEXT:  ; %bb.87:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.43:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x2b
 ; SDAG-GFX10-NEXT:  .LBB0_88:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.44:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_90
 ; SDAG-GFX10-NEXT:  ; %bb.89:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.44:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x2c
 ; SDAG-GFX10-NEXT:  .LBB0_90:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.45:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_92
 ; SDAG-GFX10-NEXT:  ; %bb.91:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.45:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x2d
 ; SDAG-GFX10-NEXT:  .LBB0_92:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.46:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_94
 ; SDAG-GFX10-NEXT:  ; %bb.93:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.46:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x2e
 ; SDAG-GFX10-NEXT:  .LBB0_94:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.47:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_96
 ; SDAG-GFX10-NEXT:  ; %bb.95:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.47:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x2f
 ; SDAG-GFX10-NEXT:  .LBB0_96:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.48:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_98
 ; SDAG-GFX10-NEXT:  ; %bb.97:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.48:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x30
 ; SDAG-GFX10-NEXT:  .LBB0_98:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.49:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_100
 ; SDAG-GFX10-NEXT:  ; %bb.99:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.49:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x31
 ; SDAG-GFX10-NEXT:  .LBB0_100:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.50:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_102
 ; SDAG-GFX10-NEXT:  ; %bb.101:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.50:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x32
 ; SDAG-GFX10-NEXT:  .LBB0_102:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.51:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_104
 ; SDAG-GFX10-NEXT:  ; %bb.103:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.51:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x33
 ; SDAG-GFX10-NEXT:  .LBB0_104:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.52:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_106
 ; SDAG-GFX10-NEXT:  ; %bb.105:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.52:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x34
 ; SDAG-GFX10-NEXT:  .LBB0_106:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.53:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_108
 ; SDAG-GFX10-NEXT:  ; %bb.107:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.53:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x35
 ; SDAG-GFX10-NEXT:  .LBB0_108:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.54:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_110
 ; SDAG-GFX10-NEXT:  ; %bb.109:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.54:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x36
 ; SDAG-GFX10-NEXT:  .LBB0_110:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.55:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_112
 ; SDAG-GFX10-NEXT:  ; %bb.111:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.55:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x37
 ; SDAG-GFX10-NEXT:  .LBB0_112:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.56:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_114
 ; SDAG-GFX10-NEXT:  ; %bb.113:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.56:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x38
 ; SDAG-GFX10-NEXT:  .LBB0_114:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.57:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_116
 ; SDAG-GFX10-NEXT:  ; %bb.115:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.57:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x39
 ; SDAG-GFX10-NEXT:  .LBB0_116:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.58:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_118
 ; SDAG-GFX10-NEXT:  ; %bb.117:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.58:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x3a
 ; SDAG-GFX10-NEXT:  .LBB0_118:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.59:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_120
 ; SDAG-GFX10-NEXT:  ; %bb.119:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.59:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x3b
 ; SDAG-GFX10-NEXT:  .LBB0_120:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.60:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_122
 ; SDAG-GFX10-NEXT:  ; %bb.121:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.60:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x3c
 ; SDAG-GFX10-NEXT:  .LBB0_122:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.61:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_124
 ; SDAG-GFX10-NEXT:  ; %bb.123:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.61:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x3d
 ; SDAG-GFX10-NEXT:  .LBB0_124:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.62:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_126
 ; SDAG-GFX10-NEXT:  ; %bb.125:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.62:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x3e
 ; SDAG-GFX10-NEXT:  .LBB0_126:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.63:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_128
 ; SDAG-GFX10-NEXT:  ; %bb.127:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.63:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x3f
 ; SDAG-GFX10-NEXT:  .LBB0_128:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.64:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_130
 ; SDAG-GFX10-NEXT:  ; %bb.129:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.64:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x40
 ; SDAG-GFX10-NEXT:  .LBB0_130:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.65:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_132
 ; SDAG-GFX10-NEXT:  ; %bb.131:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.65:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x41
 ; SDAG-GFX10-NEXT:  .LBB0_132:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.66:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_134
 ; SDAG-GFX10-NEXT:  ; %bb.133:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.66:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x42
 ; SDAG-GFX10-NEXT:  .LBB0_134:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.67:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_136
 ; SDAG-GFX10-NEXT:  ; %bb.135:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.67:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x43
 ; SDAG-GFX10-NEXT:  .LBB0_136:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.68:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_138
 ; SDAG-GFX10-NEXT:  ; %bb.137:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.68:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x44
 ; SDAG-GFX10-NEXT:  .LBB0_138:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.69:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_140
 ; SDAG-GFX10-NEXT:  ; %bb.139:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.69:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x45
 ; SDAG-GFX10-NEXT:  .LBB0_140:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.70:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_142
 ; SDAG-GFX10-NEXT:  ; %bb.141:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.70:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x46
 ; SDAG-GFX10-NEXT:  .LBB0_142:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.71:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_144
 ; SDAG-GFX10-NEXT:  ; %bb.143:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.71:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x47
 ; SDAG-GFX10-NEXT:  .LBB0_144:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.72:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_146
 ; SDAG-GFX10-NEXT:  ; %bb.145:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.72:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x48
 ; SDAG-GFX10-NEXT:  .LBB0_146:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.73:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_148
 ; SDAG-GFX10-NEXT:  ; %bb.147:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.73:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x49
 ; SDAG-GFX10-NEXT:  .LBB0_148:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.74:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_150
 ; SDAG-GFX10-NEXT:  ; %bb.149:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.74:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x4a
 ; SDAG-GFX10-NEXT:  .LBB0_150:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.75:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_152
 ; SDAG-GFX10-NEXT:  ; %bb.151:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.75:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x4b
 ; SDAG-GFX10-NEXT:  .LBB0_152:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.76:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_154
 ; SDAG-GFX10-NEXT:  ; %bb.153:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.76:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x4c
 ; SDAG-GFX10-NEXT:  .LBB0_154:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.77:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_156
 ; SDAG-GFX10-NEXT:  ; %bb.155:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.77:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x4d
 ; SDAG-GFX10-NEXT:  .LBB0_156:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.78:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_158
 ; SDAG-GFX10-NEXT:  ; %bb.157:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.78:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x4e
 ; SDAG-GFX10-NEXT:  .LBB0_158:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.79:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_160
 ; SDAG-GFX10-NEXT:  ; %bb.159:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.79:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x4f
 ; SDAG-GFX10-NEXT:  .LBB0_160:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.80:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_162
 ; SDAG-GFX10-NEXT:  ; %bb.161:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.80:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x50
 ; SDAG-GFX10-NEXT:  .LBB0_162:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.81:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_164
 ; SDAG-GFX10-NEXT:  ; %bb.163:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.81:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x51
 ; SDAG-GFX10-NEXT:  .LBB0_164:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.82:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_166
 ; SDAG-GFX10-NEXT:  ; %bb.165:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.82:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x52
 ; SDAG-GFX10-NEXT:  .LBB0_166:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.83:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_168
 ; SDAG-GFX10-NEXT:  ; %bb.167:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.83:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x53
 ; SDAG-GFX10-NEXT:  .LBB0_168:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.84:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_170
 ; SDAG-GFX10-NEXT:  ; %bb.169:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.84:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x54
 ; SDAG-GFX10-NEXT:  .LBB0_170:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.85:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_172
 ; SDAG-GFX10-NEXT:  ; %bb.171:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.85:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x55
 ; SDAG-GFX10-NEXT:  .LBB0_172:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.86:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_174
 ; SDAG-GFX10-NEXT:  ; %bb.173:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.86:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x56
 ; SDAG-GFX10-NEXT:  .LBB0_174:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.87:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_176
 ; SDAG-GFX10-NEXT:  ; %bb.175:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.87:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x57
 ; SDAG-GFX10-NEXT:  .LBB0_176:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.88:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_178
 ; SDAG-GFX10-NEXT:  ; %bb.177:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.88:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x58
 ; SDAG-GFX10-NEXT:  .LBB0_178:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.89:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_180
 ; SDAG-GFX10-NEXT:  ; %bb.179:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.89:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x59
 ; SDAG-GFX10-NEXT:  .LBB0_180:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.90:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_182
 ; SDAG-GFX10-NEXT:  ; %bb.181:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.90:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x5a
 ; SDAG-GFX10-NEXT:  .LBB0_182:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.91:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_184
 ; SDAG-GFX10-NEXT:  ; %bb.183:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.91:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x5b
 ; SDAG-GFX10-NEXT:  .LBB0_184:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.92:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_186
 ; SDAG-GFX10-NEXT:  ; %bb.185:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.92:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x5c
 ; SDAG-GFX10-NEXT:  .LBB0_186:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.93:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_188
 ; SDAG-GFX10-NEXT:  ; %bb.187:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.93:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x5d
 ; SDAG-GFX10-NEXT:  .LBB0_188:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.94:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_190
 ; SDAG-GFX10-NEXT:  ; %bb.189:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.94:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x5e
 ; SDAG-GFX10-NEXT:  .LBB0_190:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.95:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_192
 ; SDAG-GFX10-NEXT:  ; %bb.191:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.95:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x5f
 ; SDAG-GFX10-NEXT:  .LBB0_192:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.96:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_194
 ; SDAG-GFX10-NEXT:  ; %bb.193:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.96:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x60
 ; SDAG-GFX10-NEXT:  .LBB0_194:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.97:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_196
 ; SDAG-GFX10-NEXT:  ; %bb.195:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.97:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x61
 ; SDAG-GFX10-NEXT:  .LBB0_196:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.98:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_198
 ; SDAG-GFX10-NEXT:  ; %bb.197:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.98:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x62
 ; SDAG-GFX10-NEXT:  .LBB0_198:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.99:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_200
 ; SDAG-GFX10-NEXT:  ; %bb.199:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.99:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x63
 ; SDAG-GFX10-NEXT:  .LBB0_200:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.100:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_202
 ; SDAG-GFX10-NEXT:  ; %bb.201:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.100:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x64
 ; SDAG-GFX10-NEXT:  .LBB0_202:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.101:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_204
 ; SDAG-GFX10-NEXT:  ; %bb.203:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.101:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x65
 ; SDAG-GFX10-NEXT:  .LBB0_204:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.102:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_206
 ; SDAG-GFX10-NEXT:  ; %bb.205:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.102:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x66
 ; SDAG-GFX10-NEXT:  .LBB0_206:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.103:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_208
 ; SDAG-GFX10-NEXT:  ; %bb.207:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.103:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x67
 ; SDAG-GFX10-NEXT:  .LBB0_208:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.104:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_210
 ; SDAG-GFX10-NEXT:  ; %bb.209:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.104:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x68
 ; SDAG-GFX10-NEXT:  .LBB0_210:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.105:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_212
 ; SDAG-GFX10-NEXT:  ; %bb.211:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.105:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x69
 ; SDAG-GFX10-NEXT:  .LBB0_212:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.106:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_214
 ; SDAG-GFX10-NEXT:  ; %bb.213:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.106:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x6a
 ; SDAG-GFX10-NEXT:  .LBB0_214:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.107:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_216
 ; SDAG-GFX10-NEXT:  ; %bb.215:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.107:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x6b
 ; SDAG-GFX10-NEXT:  .LBB0_216:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.108:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_218
 ; SDAG-GFX10-NEXT:  ; %bb.217:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.108:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x6c
 ; SDAG-GFX10-NEXT:  .LBB0_218:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.109:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_220
 ; SDAG-GFX10-NEXT:  ; %bb.219:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.109:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x6d
 ; SDAG-GFX10-NEXT:  .LBB0_220:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.110:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_222
 ; SDAG-GFX10-NEXT:  ; %bb.221:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.110:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x6e
 ; SDAG-GFX10-NEXT:  .LBB0_222:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.111:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_224
 ; SDAG-GFX10-NEXT:  ; %bb.223:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.111:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x6f
 ; SDAG-GFX10-NEXT:  .LBB0_224:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.112:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_226
 ; SDAG-GFX10-NEXT:  ; %bb.225:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.112:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x70
 ; SDAG-GFX10-NEXT:  .LBB0_226:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.113:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_228
 ; SDAG-GFX10-NEXT:  ; %bb.227:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.113:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x71
 ; SDAG-GFX10-NEXT:  .LBB0_228:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.114:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_230
 ; SDAG-GFX10-NEXT:  ; %bb.229:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.114:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x72
 ; SDAG-GFX10-NEXT:  .LBB0_230:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.115:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_232
 ; SDAG-GFX10-NEXT:  ; %bb.231:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.115:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x73
 ; SDAG-GFX10-NEXT:  .LBB0_232:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.116:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_234
 ; SDAG-GFX10-NEXT:  ; %bb.233:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.116:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x74
 ; SDAG-GFX10-NEXT:  .LBB0_234:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.117:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_236
 ; SDAG-GFX10-NEXT:  ; %bb.235:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.117:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x75
 ; SDAG-GFX10-NEXT:  .LBB0_236:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.118:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_238
 ; SDAG-GFX10-NEXT:  ; %bb.237:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.118:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x76
 ; SDAG-GFX10-NEXT:  .LBB0_238:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.119:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_240
 ; SDAG-GFX10-NEXT:  ; %bb.239:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.119:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x77
 ; SDAG-GFX10-NEXT:  .LBB0_240:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.120:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_242
 ; SDAG-GFX10-NEXT:  ; %bb.241:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.120:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x78
 ; SDAG-GFX10-NEXT:  .LBB0_242:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.121:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_244
 ; SDAG-GFX10-NEXT:  ; %bb.243:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.121:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x79
 ; SDAG-GFX10-NEXT:  .LBB0_244:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.122:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_246
 ; SDAG-GFX10-NEXT:  ; %bb.245:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.122:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x7a
 ; SDAG-GFX10-NEXT:  .LBB0_246:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.123:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_248
 ; SDAG-GFX10-NEXT:  ; %bb.247:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.123:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x7b
 ; SDAG-GFX10-NEXT:  .LBB0_248:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.124:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_250
 ; SDAG-GFX10-NEXT:  ; %bb.249:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.124:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x7c
 ; SDAG-GFX10-NEXT:  .LBB0_250:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.125:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_252
 ; SDAG-GFX10-NEXT:  ; %bb.251:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.125:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x7d
 ; SDAG-GFX10-NEXT:  .LBB0_252:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.126:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_254
 ; SDAG-GFX10-NEXT:  ; %bb.253:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.126:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x7e
 ; SDAG-GFX10-NEXT:  .LBB0_254:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.127:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_256
 ; SDAG-GFX10-NEXT:  ; %bb.255:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.127:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x7f
 ; SDAG-GFX10-NEXT:  .LBB0_256:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.128:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_258
 ; SDAG-GFX10-NEXT:  ; %bb.257:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.128:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x80
 ; SDAG-GFX10-NEXT:  .LBB0_258:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.129:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_260
 ; SDAG-GFX10-NEXT:  ; %bb.259:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.129:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x81
 ; SDAG-GFX10-NEXT:  .LBB0_260:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.130:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_262
 ; SDAG-GFX10-NEXT:  ; %bb.261:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.130:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x82
 ; SDAG-GFX10-NEXT:  .LBB0_262:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.131:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_264
 ; SDAG-GFX10-NEXT:  ; %bb.263:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.131:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x83
 ; SDAG-GFX10-NEXT:  .LBB0_264:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.132:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_266
 ; SDAG-GFX10-NEXT:  ; %bb.265:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.132:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x84
 ; SDAG-GFX10-NEXT:  .LBB0_266:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.133:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_268
 ; SDAG-GFX10-NEXT:  ; %bb.267:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.133:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x85
 ; SDAG-GFX10-NEXT:  .LBB0_268:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.134:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_270
 ; SDAG-GFX10-NEXT:  ; %bb.269:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.134:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x86
 ; SDAG-GFX10-NEXT:  .LBB0_270:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.135:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_272
 ; SDAG-GFX10-NEXT:  ; %bb.271:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.135:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x87
 ; SDAG-GFX10-NEXT:  .LBB0_272:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.136:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_274
 ; SDAG-GFX10-NEXT:  ; %bb.273:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.136:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x88
 ; SDAG-GFX10-NEXT:  .LBB0_274:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.137:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_276
 ; SDAG-GFX10-NEXT:  ; %bb.275:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.137:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x89
 ; SDAG-GFX10-NEXT:  .LBB0_276:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.138:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_278
 ; SDAG-GFX10-NEXT:  ; %bb.277:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.138:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x8a
 ; SDAG-GFX10-NEXT:  .LBB0_278:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.139:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_280
 ; SDAG-GFX10-NEXT:  ; %bb.279:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.139:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x8b
 ; SDAG-GFX10-NEXT:  .LBB0_280:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.140:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_282
 ; SDAG-GFX10-NEXT:  ; %bb.281:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.140:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x8c
 ; SDAG-GFX10-NEXT:  .LBB0_282:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.141:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_284
 ; SDAG-GFX10-NEXT:  ; %bb.283:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.141:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x8d
 ; SDAG-GFX10-NEXT:  .LBB0_284:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.142:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_286
 ; SDAG-GFX10-NEXT:  ; %bb.285:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.142:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x8e
 ; SDAG-GFX10-NEXT:  .LBB0_286:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.143:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_288
 ; SDAG-GFX10-NEXT:  ; %bb.287:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.143:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x8f
 ; SDAG-GFX10-NEXT:  .LBB0_288:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.144:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_290
 ; SDAG-GFX10-NEXT:  ; %bb.289:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.144:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x90
 ; SDAG-GFX10-NEXT:  .LBB0_290:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.145:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_292
 ; SDAG-GFX10-NEXT:  ; %bb.291:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.145:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x91
 ; SDAG-GFX10-NEXT:  .LBB0_292:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.146:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_294
 ; SDAG-GFX10-NEXT:  ; %bb.293:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.146:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x92
 ; SDAG-GFX10-NEXT:  .LBB0_294:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.147:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_296
 ; SDAG-GFX10-NEXT:  ; %bb.295:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.147:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x93
 ; SDAG-GFX10-NEXT:  .LBB0_296:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.148:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_298
 ; SDAG-GFX10-NEXT:  ; %bb.297:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.148:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x94
 ; SDAG-GFX10-NEXT:  .LBB0_298:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.149:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_300
 ; SDAG-GFX10-NEXT:  ; %bb.299:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.149:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x95
 ; SDAG-GFX10-NEXT:  .LBB0_300:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.150:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_302
 ; SDAG-GFX10-NEXT:  ; %bb.301:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.150:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x96
 ; SDAG-GFX10-NEXT:  .LBB0_302:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.151:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_304
 ; SDAG-GFX10-NEXT:  ; %bb.303:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.151:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x97
 ; SDAG-GFX10-NEXT:  .LBB0_304:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.152:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_306
 ; SDAG-GFX10-NEXT:  ; %bb.305:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.152:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x98
 ; SDAG-GFX10-NEXT:  .LBB0_306:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.153:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_308
 ; SDAG-GFX10-NEXT:  ; %bb.307:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.153:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x99
 ; SDAG-GFX10-NEXT:  .LBB0_308:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.154:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_310
 ; SDAG-GFX10-NEXT:  ; %bb.309:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.154:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x9a
 ; SDAG-GFX10-NEXT:  .LBB0_310:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.155:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_312
 ; SDAG-GFX10-NEXT:  ; %bb.311:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.155:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x9b
 ; SDAG-GFX10-NEXT:  .LBB0_312:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.156:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_314
 ; SDAG-GFX10-NEXT:  ; %bb.313:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.156:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x9c
 ; SDAG-GFX10-NEXT:  .LBB0_314:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.157:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_316
 ; SDAG-GFX10-NEXT:  ; %bb.315:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.157:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x9d
 ; SDAG-GFX10-NEXT:  .LBB0_316:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.158:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_318
 ; SDAG-GFX10-NEXT:  ; %bb.317:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.158:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x9e
 ; SDAG-GFX10-NEXT:  .LBB0_318:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.159:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_320
 ; SDAG-GFX10-NEXT:  ; %bb.319:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.159:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x9f
 ; SDAG-GFX10-NEXT:  .LBB0_320:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.160:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_322
 ; SDAG-GFX10-NEXT:  ; %bb.321:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.160:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xa0
 ; SDAG-GFX10-NEXT:  .LBB0_322:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.161:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_324
 ; SDAG-GFX10-NEXT:  ; %bb.323:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.161:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xa1
 ; SDAG-GFX10-NEXT:  .LBB0_324:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.162:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_326
 ; SDAG-GFX10-NEXT:  ; %bb.325:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.162:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xa2
 ; SDAG-GFX10-NEXT:  .LBB0_326:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.163:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_328
 ; SDAG-GFX10-NEXT:  ; %bb.327:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.163:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xa3
 ; SDAG-GFX10-NEXT:  .LBB0_328:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.164:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_330
 ; SDAG-GFX10-NEXT:  ; %bb.329:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.164:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xa4
 ; SDAG-GFX10-NEXT:  .LBB0_330:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.165:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_332
 ; SDAG-GFX10-NEXT:  ; %bb.331:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.165:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xa5
 ; SDAG-GFX10-NEXT:  .LBB0_332:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.166:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_334
 ; SDAG-GFX10-NEXT:  ; %bb.333:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.166:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xa6
 ; SDAG-GFX10-NEXT:  .LBB0_334:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    s_and_b32 s4, -1, exec_lo
+; SDAG-GFX10-NEXT:  .Lsqtt_event.167:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_336
 ; SDAG-GFX10-NEXT:  ; %bb.335:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.167:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xa7
 ; SDAG-GFX10-NEXT:  .LBB0_336:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.168:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_338
 ; SDAG-GFX10-NEXT:  ; %bb.337:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.168:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xa8
 ; SDAG-GFX10-NEXT:  .LBB0_338:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.169:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_340
 ; SDAG-GFX10-NEXT:  ; %bb.339:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.169:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xa9
 ; SDAG-GFX10-NEXT:  .LBB0_340:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.170:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_342
 ; SDAG-GFX10-NEXT:  ; %bb.341:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.170:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xaa
 ; SDAG-GFX10-NEXT:  .LBB0_342:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.171:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_344
 ; SDAG-GFX10-NEXT:  ; %bb.343:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.171:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xab
 ; SDAG-GFX10-NEXT:  .LBB0_344:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.172:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_346
 ; SDAG-GFX10-NEXT:  ; %bb.345:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.172:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xac
 ; SDAG-GFX10-NEXT:  .LBB0_346:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.173:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_348
 ; SDAG-GFX10-NEXT:  ; %bb.347:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.173:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xad
 ; SDAG-GFX10-NEXT:  .LBB0_348:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.174:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_350
 ; SDAG-GFX10-NEXT:  ; %bb.349:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.174:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xae
 ; SDAG-GFX10-NEXT:  .LBB0_350:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.175:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_352
 ; SDAG-GFX10-NEXT:  ; %bb.351:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.175:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xaf
 ; SDAG-GFX10-NEXT:  .LBB0_352:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.176:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_354
 ; SDAG-GFX10-NEXT:  ; %bb.353:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.176:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xb0
 ; SDAG-GFX10-NEXT:  .LBB0_354:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.177:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_356
 ; SDAG-GFX10-NEXT:  ; %bb.355:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.177:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xb1
 ; SDAG-GFX10-NEXT:  .LBB0_356:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.178:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_358
 ; SDAG-GFX10-NEXT:  ; %bb.357:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.178:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xb2
 ; SDAG-GFX10-NEXT:  .LBB0_358:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.179:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_360
 ; SDAG-GFX10-NEXT:  ; %bb.359:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.179:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xb3
 ; SDAG-GFX10-NEXT:  .LBB0_360:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.180:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_362
 ; SDAG-GFX10-NEXT:  ; %bb.361:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.180:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xb4
 ; SDAG-GFX10-NEXT:  .LBB0_362:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.181:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_364
 ; SDAG-GFX10-NEXT:  ; %bb.363:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.181:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xb5
 ; SDAG-GFX10-NEXT:  .LBB0_364:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.182:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_366
 ; SDAG-GFX10-NEXT:  ; %bb.365:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.182:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xb6
 ; SDAG-GFX10-NEXT:  .LBB0_366:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.183:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_368
 ; SDAG-GFX10-NEXT:  ; %bb.367:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.183:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xb7
 ; SDAG-GFX10-NEXT:  .LBB0_368:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.184:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_370
 ; SDAG-GFX10-NEXT:  ; %bb.369:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.184:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xb8
 ; SDAG-GFX10-NEXT:  .LBB0_370:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.185:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_372
 ; SDAG-GFX10-NEXT:  ; %bb.371:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.185:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xb9
 ; SDAG-GFX10-NEXT:  .LBB0_372:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.186:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_374
 ; SDAG-GFX10-NEXT:  ; %bb.373:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.186:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xba
 ; SDAG-GFX10-NEXT:  .LBB0_374:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.187:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_376
 ; SDAG-GFX10-NEXT:  ; %bb.375:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.187:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xbb
 ; SDAG-GFX10-NEXT:  .LBB0_376:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.188:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_378
 ; SDAG-GFX10-NEXT:  ; %bb.377:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.188:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xbc
 ; SDAG-GFX10-NEXT:  .LBB0_378:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.189:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_380
 ; SDAG-GFX10-NEXT:  ; %bb.379:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.189:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xbd
 ; SDAG-GFX10-NEXT:  .LBB0_380:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.190:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_382
 ; SDAG-GFX10-NEXT:  ; %bb.381:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.190:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xbe
 ; SDAG-GFX10-NEXT:  .LBB0_382:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.191:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_384
 ; SDAG-GFX10-NEXT:  ; %bb.383:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.191:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xbf
 ; SDAG-GFX10-NEXT:  .LBB0_384:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.192:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_386
 ; SDAG-GFX10-NEXT:  ; %bb.385:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.192:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xc0
 ; SDAG-GFX10-NEXT:  .LBB0_386:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.193:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_388
 ; SDAG-GFX10-NEXT:  ; %bb.387:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.193:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xc1
 ; SDAG-GFX10-NEXT:  .LBB0_388:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.194:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_390
 ; SDAG-GFX10-NEXT:  ; %bb.389:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.194:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xc2
 ; SDAG-GFX10-NEXT:  .LBB0_390:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.195:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_392
 ; SDAG-GFX10-NEXT:  ; %bb.391:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.195:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xc3
 ; SDAG-GFX10-NEXT:  .LBB0_392:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.196:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_394
 ; SDAG-GFX10-NEXT:  ; %bb.393:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.196:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xc4
 ; SDAG-GFX10-NEXT:  .LBB0_394:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.197:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_396
 ; SDAG-GFX10-NEXT:  ; %bb.395:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.197:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xc5
 ; SDAG-GFX10-NEXT:  .LBB0_396:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.198:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_398
 ; SDAG-GFX10-NEXT:  ; %bb.397:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.198:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xc6
 ; SDAG-GFX10-NEXT:  .LBB0_398:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.199:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_400
 ; SDAG-GFX10-NEXT:  ; %bb.399:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.199:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xc7
 ; SDAG-GFX10-NEXT:  .LBB0_400:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.200:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_402
 ; SDAG-GFX10-NEXT:  ; %bb.401:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.200:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xc8
 ; SDAG-GFX10-NEXT:  .LBB0_402:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.201:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_404
 ; SDAG-GFX10-NEXT:  ; %bb.403:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.201:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xc9
 ; SDAG-GFX10-NEXT:  .LBB0_404:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.202:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_406
 ; SDAG-GFX10-NEXT:  ; %bb.405:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.202:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xca
 ; SDAG-GFX10-NEXT:  .LBB0_406:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.203:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_408
 ; SDAG-GFX10-NEXT:  ; %bb.407:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.203:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xcb
 ; SDAG-GFX10-NEXT:  .LBB0_408:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.204:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_410
 ; SDAG-GFX10-NEXT:  ; %bb.409:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.204:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xcc
 ; SDAG-GFX10-NEXT:  .LBB0_410:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.205:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_412
 ; SDAG-GFX10-NEXT:  ; %bb.411:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.205:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xcd
 ; SDAG-GFX10-NEXT:  .LBB0_412:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.206:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_414
 ; SDAG-GFX10-NEXT:  ; %bb.413:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.206:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xce
 ; SDAG-GFX10-NEXT:  .LBB0_414:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.207:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_416
 ; SDAG-GFX10-NEXT:  ; %bb.415:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.207:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xcf
 ; SDAG-GFX10-NEXT:  .LBB0_416:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.208:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_418
 ; SDAG-GFX10-NEXT:  ; %bb.417:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.208:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xd0
 ; SDAG-GFX10-NEXT:  .LBB0_418:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.209:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_420
 ; SDAG-GFX10-NEXT:  ; %bb.419:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.209:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xd1
 ; SDAG-GFX10-NEXT:  .LBB0_420:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.210:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_422
 ; SDAG-GFX10-NEXT:  ; %bb.421:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.210:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xd2
 ; SDAG-GFX10-NEXT:  .LBB0_422:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.211:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_424
 ; SDAG-GFX10-NEXT:  ; %bb.423:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.211:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xd3
 ; SDAG-GFX10-NEXT:  .LBB0_424:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.212:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_426
 ; SDAG-GFX10-NEXT:  ; %bb.425:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.212:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xd4
 ; SDAG-GFX10-NEXT:  .LBB0_426:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.213:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_428
 ; SDAG-GFX10-NEXT:  ; %bb.427:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.213:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xd5
 ; SDAG-GFX10-NEXT:  .LBB0_428:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.214:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_430
 ; SDAG-GFX10-NEXT:  ; %bb.429:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.214:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xd6
 ; SDAG-GFX10-NEXT:  .LBB0_430:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.215:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_432
 ; SDAG-GFX10-NEXT:  ; %bb.431:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.215:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xd7
 ; SDAG-GFX10-NEXT:  .LBB0_432:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.216:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_434
 ; SDAG-GFX10-NEXT:  ; %bb.433:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.216:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xd8
 ; SDAG-GFX10-NEXT:  .LBB0_434:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.217:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_436
 ; SDAG-GFX10-NEXT:  ; %bb.435:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.217:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xd9
 ; SDAG-GFX10-NEXT:  .LBB0_436:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.218:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_438
 ; SDAG-GFX10-NEXT:  ; %bb.437:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.218:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xda
 ; SDAG-GFX10-NEXT:  .LBB0_438:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.219:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_440
 ; SDAG-GFX10-NEXT:  ; %bb.439:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.219:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xdb
 ; SDAG-GFX10-NEXT:  .LBB0_440:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.220:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_442
 ; SDAG-GFX10-NEXT:  ; %bb.441:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.220:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xdc
 ; SDAG-GFX10-NEXT:  .LBB0_442:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.221:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_444
 ; SDAG-GFX10-NEXT:  ; %bb.443:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.221:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xdd
 ; SDAG-GFX10-NEXT:  .LBB0_444:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.222:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_446
 ; SDAG-GFX10-NEXT:  ; %bb.445:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.222:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xde
 ; SDAG-GFX10-NEXT:  .LBB0_446:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.223:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_448
 ; SDAG-GFX10-NEXT:  ; %bb.447:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.223:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xdf
 ; SDAG-GFX10-NEXT:  .LBB0_448:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.224:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_450
 ; SDAG-GFX10-NEXT:  ; %bb.449:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.224:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xe0
 ; SDAG-GFX10-NEXT:  .LBB0_450:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.225:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_452
 ; SDAG-GFX10-NEXT:  ; %bb.451:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.225:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xe1
 ; SDAG-GFX10-NEXT:  .LBB0_452:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.226:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_454
 ; SDAG-GFX10-NEXT:  ; %bb.453:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.226:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xe2
 ; SDAG-GFX10-NEXT:  .LBB0_454:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.227:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_456
 ; SDAG-GFX10-NEXT:  ; %bb.455:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.227:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xe3
 ; SDAG-GFX10-NEXT:  .LBB0_456:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.228:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_458
 ; SDAG-GFX10-NEXT:  ; %bb.457:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.228:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xe4
 ; SDAG-GFX10-NEXT:  .LBB0_458:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.229:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_460
 ; SDAG-GFX10-NEXT:  ; %bb.459:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.229:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xe5
 ; SDAG-GFX10-NEXT:  .LBB0_460:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.230:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_462
 ; SDAG-GFX10-NEXT:  ; %bb.461:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.230:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xe6
 ; SDAG-GFX10-NEXT:  .LBB0_462:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.231:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_464
 ; SDAG-GFX10-NEXT:  ; %bb.463:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.231:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xe7
 ; SDAG-GFX10-NEXT:  .LBB0_464:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.232:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_466
 ; SDAG-GFX10-NEXT:  ; %bb.465:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.232:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xe8
 ; SDAG-GFX10-NEXT:  .LBB0_466:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.233:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_468
 ; SDAG-GFX10-NEXT:  ; %bb.467:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.233:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xe9
 ; SDAG-GFX10-NEXT:  .LBB0_468:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.234:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_470
 ; SDAG-GFX10-NEXT:  ; %bb.469:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.234:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xea
 ; SDAG-GFX10-NEXT:  .LBB0_470:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.235:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_472
 ; SDAG-GFX10-NEXT:  ; %bb.471:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.235:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xeb
 ; SDAG-GFX10-NEXT:  .LBB0_472:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.236:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_474
 ; SDAG-GFX10-NEXT:  ; %bb.473:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.236:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xec
 ; SDAG-GFX10-NEXT:  .LBB0_474:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.237:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_476
 ; SDAG-GFX10-NEXT:  ; %bb.475:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.237:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xed
 ; SDAG-GFX10-NEXT:  .LBB0_476:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.238:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_478
 ; SDAG-GFX10-NEXT:  ; %bb.477:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.238:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xee
 ; SDAG-GFX10-NEXT:  .LBB0_478:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.239:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_480
 ; SDAG-GFX10-NEXT:  ; %bb.479:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.239:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xef
 ; SDAG-GFX10-NEXT:  .LBB0_480:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.240:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_482
 ; SDAG-GFX10-NEXT:  ; %bb.481:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.240:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xf0
 ; SDAG-GFX10-NEXT:  .LBB0_482:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.241:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_484
 ; SDAG-GFX10-NEXT:  ; %bb.483:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.241:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xf1
 ; SDAG-GFX10-NEXT:  .LBB0_484:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.242:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_486
 ; SDAG-GFX10-NEXT:  ; %bb.485:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.242:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xf2
 ; SDAG-GFX10-NEXT:  .LBB0_486:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.243:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_488
 ; SDAG-GFX10-NEXT:  ; %bb.487:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.243:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xf3
 ; SDAG-GFX10-NEXT:  .LBB0_488:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.244:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_490
 ; SDAG-GFX10-NEXT:  ; %bb.489:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.244:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xf4
 ; SDAG-GFX10-NEXT:  .LBB0_490:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.245:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_492
 ; SDAG-GFX10-NEXT:  ; %bb.491:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.245:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xf5
 ; SDAG-GFX10-NEXT:  .LBB0_492:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.246:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_494
 ; SDAG-GFX10-NEXT:  ; %bb.493:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.246:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xf6
 ; SDAG-GFX10-NEXT:  .LBB0_494:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.247:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_496
 ; SDAG-GFX10-NEXT:  ; %bb.495:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.247:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xf7
 ; SDAG-GFX10-NEXT:  .LBB0_496:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.248:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_498
 ; SDAG-GFX10-NEXT:  ; %bb.497:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.248:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xf8
 ; SDAG-GFX10-NEXT:  .LBB0_498:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.249:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_500
 ; SDAG-GFX10-NEXT:  ; %bb.499:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.249:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xf9
 ; SDAG-GFX10-NEXT:  .LBB0_500:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.250:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_502
 ; SDAG-GFX10-NEXT:  ; %bb.501:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.250:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xfa
 ; SDAG-GFX10-NEXT:  .LBB0_502:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.251:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_504
 ; SDAG-GFX10-NEXT:  ; %bb.503:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.251:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xfb
 ; SDAG-GFX10-NEXT:  .LBB0_504:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.252:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_506
 ; SDAG-GFX10-NEXT:  ; %bb.505:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.252:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xfc
 ; SDAG-GFX10-NEXT:  .LBB0_506:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.253:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_508
 ; SDAG-GFX10-NEXT:  ; %bb.507:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.253:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xfd
 ; SDAG-GFX10-NEXT:  .LBB0_508:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.254:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_510
 ; SDAG-GFX10-NEXT:  ; %bb.509:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.254:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xfe
 ; SDAG-GFX10-NEXT:  .LBB0_510:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.255:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_512
 ; SDAG-GFX10-NEXT:  ; %bb.511:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.255:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0xff
 ; SDAG-GFX10-NEXT:  .LBB0_512:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    s_movk_i32 m0, 0x100
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.256:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_514
 ; SDAG-GFX10-NEXT:  ; %bb.513:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.256:
 ; SDAG-GFX10-NEXT:    s_ttracedata
 ; SDAG-GFX10-NEXT:  .LBB0_514:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
@@ -1819,1802 +1819,1802 @@ define void @sqtt_events() {
 ; GISEL-GFX10-NEXT:    s_mov_b32 s4, 1
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    s_cmp_lg_u32 s4, 0
+; GISEL-GFX10-NEXT:  .Lsqtt_event.0:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_2
 ; GISEL-GFX10-NEXT:  ; %bb.1:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.0:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x0
 ; GISEL-GFX10-NEXT:  .LBB0_2:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.1:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_4
 ; GISEL-GFX10-NEXT:  ; %bb.3:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.1:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x1
 ; GISEL-GFX10-NEXT:  .LBB0_4:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.2:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_6
 ; GISEL-GFX10-NEXT:  ; %bb.5:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.2:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x2
 ; GISEL-GFX10-NEXT:  .LBB0_6:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.3:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_8
 ; GISEL-GFX10-NEXT:  ; %bb.7:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.3:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x3
 ; GISEL-GFX10-NEXT:  .LBB0_8:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.4:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_10
 ; GISEL-GFX10-NEXT:  ; %bb.9:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.4:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x4
 ; GISEL-GFX10-NEXT:  .LBB0_10:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.5:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_12
 ; GISEL-GFX10-NEXT:  ; %bb.11:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.5:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x5
 ; GISEL-GFX10-NEXT:  .LBB0_12:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.6:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_14
 ; GISEL-GFX10-NEXT:  ; %bb.13:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.6:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x6
 ; GISEL-GFX10-NEXT:  .LBB0_14:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.7:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_16
 ; GISEL-GFX10-NEXT:  ; %bb.15:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.7:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x7
 ; GISEL-GFX10-NEXT:  .LBB0_16:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.8:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_18
 ; GISEL-GFX10-NEXT:  ; %bb.17:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.8:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x8
 ; GISEL-GFX10-NEXT:  .LBB0_18:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.9:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_20
 ; GISEL-GFX10-NEXT:  ; %bb.19:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.9:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x9
 ; GISEL-GFX10-NEXT:  .LBB0_20:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.10:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_22
 ; GISEL-GFX10-NEXT:  ; %bb.21:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.10:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xa
 ; GISEL-GFX10-NEXT:  .LBB0_22:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.11:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_24
 ; GISEL-GFX10-NEXT:  ; %bb.23:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.11:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xb
 ; GISEL-GFX10-NEXT:  .LBB0_24:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.12:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_26
 ; GISEL-GFX10-NEXT:  ; %bb.25:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.12:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xc
 ; GISEL-GFX10-NEXT:  .LBB0_26:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.13:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_28
 ; GISEL-GFX10-NEXT:  ; %bb.27:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.13:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xd
 ; GISEL-GFX10-NEXT:  .LBB0_28:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.14:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_30
 ; GISEL-GFX10-NEXT:  ; %bb.29:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.14:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xe
 ; GISEL-GFX10-NEXT:  .LBB0_30:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.15:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_32
 ; GISEL-GFX10-NEXT:  ; %bb.31:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.15:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xf
 ; GISEL-GFX10-NEXT:  .LBB0_32:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.16:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_34
 ; GISEL-GFX10-NEXT:  ; %bb.33:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.16:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x10
 ; GISEL-GFX10-NEXT:  .LBB0_34:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.17:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_36
 ; GISEL-GFX10-NEXT:  ; %bb.35:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.17:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x11
 ; GISEL-GFX10-NEXT:  .LBB0_36:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.18:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_38
 ; GISEL-GFX10-NEXT:  ; %bb.37:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.18:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x12
 ; GISEL-GFX10-NEXT:  .LBB0_38:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.19:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_40
 ; GISEL-GFX10-NEXT:  ; %bb.39:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.19:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x13
 ; GISEL-GFX10-NEXT:  .LBB0_40:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.20:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_42
 ; GISEL-GFX10-NEXT:  ; %bb.41:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.20:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x14
 ; GISEL-GFX10-NEXT:  .LBB0_42:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.21:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_44
 ; GISEL-GFX10-NEXT:  ; %bb.43:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.21:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x15
 ; GISEL-GFX10-NEXT:  .LBB0_44:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.22:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_46
 ; GISEL-GFX10-NEXT:  ; %bb.45:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.22:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x16
 ; GISEL-GFX10-NEXT:  .LBB0_46:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.23:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_48
 ; GISEL-GFX10-NEXT:  ; %bb.47:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.23:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x17
 ; GISEL-GFX10-NEXT:  .LBB0_48:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.24:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_50
 ; GISEL-GFX10-NEXT:  ; %bb.49:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.24:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x18
 ; GISEL-GFX10-NEXT:  .LBB0_50:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.25:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_52
 ; GISEL-GFX10-NEXT:  ; %bb.51:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.25:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x19
 ; GISEL-GFX10-NEXT:  .LBB0_52:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.26:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_54
 ; GISEL-GFX10-NEXT:  ; %bb.53:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.26:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x1a
 ; GISEL-GFX10-NEXT:  .LBB0_54:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.27:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_56
 ; GISEL-GFX10-NEXT:  ; %bb.55:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.27:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x1b
 ; GISEL-GFX10-NEXT:  .LBB0_56:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.28:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_58
 ; GISEL-GFX10-NEXT:  ; %bb.57:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.28:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x1c
 ; GISEL-GFX10-NEXT:  .LBB0_58:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.29:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_60
 ; GISEL-GFX10-NEXT:  ; %bb.59:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.29:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x1d
 ; GISEL-GFX10-NEXT:  .LBB0_60:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.30:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_62
 ; GISEL-GFX10-NEXT:  ; %bb.61:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.30:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x1e
 ; GISEL-GFX10-NEXT:  .LBB0_62:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.31:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_64
 ; GISEL-GFX10-NEXT:  ; %bb.63:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.31:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x1f
 ; GISEL-GFX10-NEXT:  .LBB0_64:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.32:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_66
 ; GISEL-GFX10-NEXT:  ; %bb.65:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.32:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x20
 ; GISEL-GFX10-NEXT:  .LBB0_66:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.33:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_68
 ; GISEL-GFX10-NEXT:  ; %bb.67:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.33:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x21
 ; GISEL-GFX10-NEXT:  .LBB0_68:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.34:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_70
 ; GISEL-GFX10-NEXT:  ; %bb.69:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.34:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x22
 ; GISEL-GFX10-NEXT:  .LBB0_70:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.35:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_72
 ; GISEL-GFX10-NEXT:  ; %bb.71:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.35:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x23
 ; GISEL-GFX10-NEXT:  .LBB0_72:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.36:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_74
 ; GISEL-GFX10-NEXT:  ; %bb.73:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.36:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x24
 ; GISEL-GFX10-NEXT:  .LBB0_74:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.37:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_76
 ; GISEL-GFX10-NEXT:  ; %bb.75:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.37:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x25
 ; GISEL-GFX10-NEXT:  .LBB0_76:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.38:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_78
 ; GISEL-GFX10-NEXT:  ; %bb.77:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.38:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x26
 ; GISEL-GFX10-NEXT:  .LBB0_78:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.39:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_80
 ; GISEL-GFX10-NEXT:  ; %bb.79:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.39:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x27
 ; GISEL-GFX10-NEXT:  .LBB0_80:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.40:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_82
 ; GISEL-GFX10-NEXT:  ; %bb.81:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.40:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x28
 ; GISEL-GFX10-NEXT:  .LBB0_82:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.41:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_84
 ; GISEL-GFX10-NEXT:  ; %bb.83:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.41:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x29
 ; GISEL-GFX10-NEXT:  .LBB0_84:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.42:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_86
 ; GISEL-GFX10-NEXT:  ; %bb.85:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.42:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x2a
 ; GISEL-GFX10-NEXT:  .LBB0_86:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.43:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_88
 ; GISEL-GFX10-NEXT:  ; %bb.87:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.43:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x2b
 ; GISEL-GFX10-NEXT:  .LBB0_88:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.44:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_90
 ; GISEL-GFX10-NEXT:  ; %bb.89:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.44:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x2c
 ; GISEL-GFX10-NEXT:  .LBB0_90:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.45:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_92
 ; GISEL-GFX10-NEXT:  ; %bb.91:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.45:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x2d
 ; GISEL-GFX10-NEXT:  .LBB0_92:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.46:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_94
 ; GISEL-GFX10-NEXT:  ; %bb.93:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.46:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x2e
 ; GISEL-GFX10-NEXT:  .LBB0_94:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.47:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_96
 ; GISEL-GFX10-NEXT:  ; %bb.95:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.47:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x2f
 ; GISEL-GFX10-NEXT:  .LBB0_96:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.48:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_98
 ; GISEL-GFX10-NEXT:  ; %bb.97:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.48:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x30
 ; GISEL-GFX10-NEXT:  .LBB0_98:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.49:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_100
 ; GISEL-GFX10-NEXT:  ; %bb.99:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.49:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x31
 ; GISEL-GFX10-NEXT:  .LBB0_100:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.50:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_102
 ; GISEL-GFX10-NEXT:  ; %bb.101:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.50:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x32
 ; GISEL-GFX10-NEXT:  .LBB0_102:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.51:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_104
 ; GISEL-GFX10-NEXT:  ; %bb.103:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.51:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x33
 ; GISEL-GFX10-NEXT:  .LBB0_104:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.52:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_106
 ; GISEL-GFX10-NEXT:  ; %bb.105:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.52:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x34
 ; GISEL-GFX10-NEXT:  .LBB0_106:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.53:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_108
 ; GISEL-GFX10-NEXT:  ; %bb.107:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.53:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x35
 ; GISEL-GFX10-NEXT:  .LBB0_108:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.54:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_110
 ; GISEL-GFX10-NEXT:  ; %bb.109:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.54:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x36
 ; GISEL-GFX10-NEXT:  .LBB0_110:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.55:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_112
 ; GISEL-GFX10-NEXT:  ; %bb.111:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.55:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x37
 ; GISEL-GFX10-NEXT:  .LBB0_112:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.56:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_114
 ; GISEL-GFX10-NEXT:  ; %bb.113:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.56:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x38
 ; GISEL-GFX10-NEXT:  .LBB0_114:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.57:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_116
 ; GISEL-GFX10-NEXT:  ; %bb.115:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.57:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x39
 ; GISEL-GFX10-NEXT:  .LBB0_116:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.58:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_118
 ; GISEL-GFX10-NEXT:  ; %bb.117:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.58:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x3a
 ; GISEL-GFX10-NEXT:  .LBB0_118:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.59:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_120
 ; GISEL-GFX10-NEXT:  ; %bb.119:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.59:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x3b
 ; GISEL-GFX10-NEXT:  .LBB0_120:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.60:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_122
 ; GISEL-GFX10-NEXT:  ; %bb.121:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.60:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x3c
 ; GISEL-GFX10-NEXT:  .LBB0_122:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.61:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_124
 ; GISEL-GFX10-NEXT:  ; %bb.123:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.61:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x3d
 ; GISEL-GFX10-NEXT:  .LBB0_124:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.62:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_126
 ; GISEL-GFX10-NEXT:  ; %bb.125:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.62:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x3e
 ; GISEL-GFX10-NEXT:  .LBB0_126:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.63:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_128
 ; GISEL-GFX10-NEXT:  ; %bb.127:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.63:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x3f
 ; GISEL-GFX10-NEXT:  .LBB0_128:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.64:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_130
 ; GISEL-GFX10-NEXT:  ; %bb.129:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.64:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x40
 ; GISEL-GFX10-NEXT:  .LBB0_130:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.65:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_132
 ; GISEL-GFX10-NEXT:  ; %bb.131:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.65:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x41
 ; GISEL-GFX10-NEXT:  .LBB0_132:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.66:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_134
 ; GISEL-GFX10-NEXT:  ; %bb.133:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.66:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x42
 ; GISEL-GFX10-NEXT:  .LBB0_134:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.67:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_136
 ; GISEL-GFX10-NEXT:  ; %bb.135:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.67:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x43
 ; GISEL-GFX10-NEXT:  .LBB0_136:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.68:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_138
 ; GISEL-GFX10-NEXT:  ; %bb.137:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.68:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x44
 ; GISEL-GFX10-NEXT:  .LBB0_138:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.69:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_140
 ; GISEL-GFX10-NEXT:  ; %bb.139:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.69:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x45
 ; GISEL-GFX10-NEXT:  .LBB0_140:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.70:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_142
 ; GISEL-GFX10-NEXT:  ; %bb.141:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.70:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x46
 ; GISEL-GFX10-NEXT:  .LBB0_142:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.71:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_144
 ; GISEL-GFX10-NEXT:  ; %bb.143:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.71:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x47
 ; GISEL-GFX10-NEXT:  .LBB0_144:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.72:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_146
 ; GISEL-GFX10-NEXT:  ; %bb.145:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.72:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x48
 ; GISEL-GFX10-NEXT:  .LBB0_146:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.73:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_148
 ; GISEL-GFX10-NEXT:  ; %bb.147:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.73:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x49
 ; GISEL-GFX10-NEXT:  .LBB0_148:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.74:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_150
 ; GISEL-GFX10-NEXT:  ; %bb.149:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.74:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x4a
 ; GISEL-GFX10-NEXT:  .LBB0_150:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.75:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_152
 ; GISEL-GFX10-NEXT:  ; %bb.151:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.75:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x4b
 ; GISEL-GFX10-NEXT:  .LBB0_152:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.76:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_154
 ; GISEL-GFX10-NEXT:  ; %bb.153:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.76:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x4c
 ; GISEL-GFX10-NEXT:  .LBB0_154:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.77:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_156
 ; GISEL-GFX10-NEXT:  ; %bb.155:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.77:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x4d
 ; GISEL-GFX10-NEXT:  .LBB0_156:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.78:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_158
 ; GISEL-GFX10-NEXT:  ; %bb.157:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.78:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x4e
 ; GISEL-GFX10-NEXT:  .LBB0_158:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.79:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_160
 ; GISEL-GFX10-NEXT:  ; %bb.159:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.79:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x4f
 ; GISEL-GFX10-NEXT:  .LBB0_160:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.80:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_162
 ; GISEL-GFX10-NEXT:  ; %bb.161:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.80:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x50
 ; GISEL-GFX10-NEXT:  .LBB0_162:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.81:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_164
 ; GISEL-GFX10-NEXT:  ; %bb.163:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.81:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x51
 ; GISEL-GFX10-NEXT:  .LBB0_164:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.82:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_166
 ; GISEL-GFX10-NEXT:  ; %bb.165:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.82:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x52
 ; GISEL-GFX10-NEXT:  .LBB0_166:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.83:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_168
 ; GISEL-GFX10-NEXT:  ; %bb.167:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.83:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x53
 ; GISEL-GFX10-NEXT:  .LBB0_168:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.84:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_170
 ; GISEL-GFX10-NEXT:  ; %bb.169:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.84:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x54
 ; GISEL-GFX10-NEXT:  .LBB0_170:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.85:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_172
 ; GISEL-GFX10-NEXT:  ; %bb.171:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.85:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x55
 ; GISEL-GFX10-NEXT:  .LBB0_172:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.86:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_174
 ; GISEL-GFX10-NEXT:  ; %bb.173:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.86:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x56
 ; GISEL-GFX10-NEXT:  .LBB0_174:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.87:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_176
 ; GISEL-GFX10-NEXT:  ; %bb.175:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.87:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x57
 ; GISEL-GFX10-NEXT:  .LBB0_176:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.88:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_178
 ; GISEL-GFX10-NEXT:  ; %bb.177:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.88:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x58
 ; GISEL-GFX10-NEXT:  .LBB0_178:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.89:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_180
 ; GISEL-GFX10-NEXT:  ; %bb.179:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.89:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x59
 ; GISEL-GFX10-NEXT:  .LBB0_180:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.90:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_182
 ; GISEL-GFX10-NEXT:  ; %bb.181:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.90:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x5a
 ; GISEL-GFX10-NEXT:  .LBB0_182:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.91:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_184
 ; GISEL-GFX10-NEXT:  ; %bb.183:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.91:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x5b
 ; GISEL-GFX10-NEXT:  .LBB0_184:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.92:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_186
 ; GISEL-GFX10-NEXT:  ; %bb.185:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.92:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x5c
 ; GISEL-GFX10-NEXT:  .LBB0_186:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.93:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_188
 ; GISEL-GFX10-NEXT:  ; %bb.187:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.93:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x5d
 ; GISEL-GFX10-NEXT:  .LBB0_188:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.94:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_190
 ; GISEL-GFX10-NEXT:  ; %bb.189:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.94:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x5e
 ; GISEL-GFX10-NEXT:  .LBB0_190:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.95:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_192
 ; GISEL-GFX10-NEXT:  ; %bb.191:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.95:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x5f
 ; GISEL-GFX10-NEXT:  .LBB0_192:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.96:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_194
 ; GISEL-GFX10-NEXT:  ; %bb.193:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.96:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x60
 ; GISEL-GFX10-NEXT:  .LBB0_194:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.97:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_196
 ; GISEL-GFX10-NEXT:  ; %bb.195:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.97:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x61
 ; GISEL-GFX10-NEXT:  .LBB0_196:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.98:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_198
 ; GISEL-GFX10-NEXT:  ; %bb.197:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.98:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x62
 ; GISEL-GFX10-NEXT:  .LBB0_198:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.99:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_200
 ; GISEL-GFX10-NEXT:  ; %bb.199:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.99:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x63
 ; GISEL-GFX10-NEXT:  .LBB0_200:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.100:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_202
 ; GISEL-GFX10-NEXT:  ; %bb.201:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.100:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x64
 ; GISEL-GFX10-NEXT:  .LBB0_202:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.101:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_204
 ; GISEL-GFX10-NEXT:  ; %bb.203:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.101:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x65
 ; GISEL-GFX10-NEXT:  .LBB0_204:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.102:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_206
 ; GISEL-GFX10-NEXT:  ; %bb.205:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.102:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x66
 ; GISEL-GFX10-NEXT:  .LBB0_206:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.103:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_208
 ; GISEL-GFX10-NEXT:  ; %bb.207:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.103:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x67
 ; GISEL-GFX10-NEXT:  .LBB0_208:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.104:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_210
 ; GISEL-GFX10-NEXT:  ; %bb.209:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.104:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x68
 ; GISEL-GFX10-NEXT:  .LBB0_210:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.105:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_212
 ; GISEL-GFX10-NEXT:  ; %bb.211:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.105:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x69
 ; GISEL-GFX10-NEXT:  .LBB0_212:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.106:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_214
 ; GISEL-GFX10-NEXT:  ; %bb.213:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.106:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x6a
 ; GISEL-GFX10-NEXT:  .LBB0_214:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.107:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_216
 ; GISEL-GFX10-NEXT:  ; %bb.215:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.107:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x6b
 ; GISEL-GFX10-NEXT:  .LBB0_216:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.108:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_218
 ; GISEL-GFX10-NEXT:  ; %bb.217:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.108:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x6c
 ; GISEL-GFX10-NEXT:  .LBB0_218:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.109:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_220
 ; GISEL-GFX10-NEXT:  ; %bb.219:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.109:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x6d
 ; GISEL-GFX10-NEXT:  .LBB0_220:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.110:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_222
 ; GISEL-GFX10-NEXT:  ; %bb.221:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.110:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x6e
 ; GISEL-GFX10-NEXT:  .LBB0_222:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.111:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_224
 ; GISEL-GFX10-NEXT:  ; %bb.223:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.111:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x6f
 ; GISEL-GFX10-NEXT:  .LBB0_224:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.112:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_226
 ; GISEL-GFX10-NEXT:  ; %bb.225:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.112:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x70
 ; GISEL-GFX10-NEXT:  .LBB0_226:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.113:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_228
 ; GISEL-GFX10-NEXT:  ; %bb.227:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.113:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x71
 ; GISEL-GFX10-NEXT:  .LBB0_228:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.114:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_230
 ; GISEL-GFX10-NEXT:  ; %bb.229:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.114:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x72
 ; GISEL-GFX10-NEXT:  .LBB0_230:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.115:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_232
 ; GISEL-GFX10-NEXT:  ; %bb.231:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.115:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x73
 ; GISEL-GFX10-NEXT:  .LBB0_232:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.116:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_234
 ; GISEL-GFX10-NEXT:  ; %bb.233:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.116:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x74
 ; GISEL-GFX10-NEXT:  .LBB0_234:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.117:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_236
 ; GISEL-GFX10-NEXT:  ; %bb.235:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.117:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x75
 ; GISEL-GFX10-NEXT:  .LBB0_236:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.118:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_238
 ; GISEL-GFX10-NEXT:  ; %bb.237:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.118:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x76
 ; GISEL-GFX10-NEXT:  .LBB0_238:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.119:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_240
 ; GISEL-GFX10-NEXT:  ; %bb.239:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.119:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x77
 ; GISEL-GFX10-NEXT:  .LBB0_240:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.120:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_242
 ; GISEL-GFX10-NEXT:  ; %bb.241:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.120:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x78
 ; GISEL-GFX10-NEXT:  .LBB0_242:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.121:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_244
 ; GISEL-GFX10-NEXT:  ; %bb.243:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.121:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x79
 ; GISEL-GFX10-NEXT:  .LBB0_244:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.122:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_246
 ; GISEL-GFX10-NEXT:  ; %bb.245:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.122:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x7a
 ; GISEL-GFX10-NEXT:  .LBB0_246:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.123:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_248
 ; GISEL-GFX10-NEXT:  ; %bb.247:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.123:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x7b
 ; GISEL-GFX10-NEXT:  .LBB0_248:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.124:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_250
 ; GISEL-GFX10-NEXT:  ; %bb.249:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.124:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x7c
 ; GISEL-GFX10-NEXT:  .LBB0_250:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.125:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_252
 ; GISEL-GFX10-NEXT:  ; %bb.251:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.125:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x7d
 ; GISEL-GFX10-NEXT:  .LBB0_252:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.126:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_254
 ; GISEL-GFX10-NEXT:  ; %bb.253:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.126:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x7e
 ; GISEL-GFX10-NEXT:  .LBB0_254:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.127:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_256
 ; GISEL-GFX10-NEXT:  ; %bb.255:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.127:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x7f
 ; GISEL-GFX10-NEXT:  .LBB0_256:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.128:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_258
 ; GISEL-GFX10-NEXT:  ; %bb.257:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.128:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x80
 ; GISEL-GFX10-NEXT:  .LBB0_258:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.129:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_260
 ; GISEL-GFX10-NEXT:  ; %bb.259:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.129:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x81
 ; GISEL-GFX10-NEXT:  .LBB0_260:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.130:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_262
 ; GISEL-GFX10-NEXT:  ; %bb.261:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.130:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x82
 ; GISEL-GFX10-NEXT:  .LBB0_262:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.131:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_264
 ; GISEL-GFX10-NEXT:  ; %bb.263:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.131:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x83
 ; GISEL-GFX10-NEXT:  .LBB0_264:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.132:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_266
 ; GISEL-GFX10-NEXT:  ; %bb.265:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.132:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x84
 ; GISEL-GFX10-NEXT:  .LBB0_266:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.133:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_268
 ; GISEL-GFX10-NEXT:  ; %bb.267:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.133:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x85
 ; GISEL-GFX10-NEXT:  .LBB0_268:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.134:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_270
 ; GISEL-GFX10-NEXT:  ; %bb.269:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.134:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x86
 ; GISEL-GFX10-NEXT:  .LBB0_270:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.135:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_272
 ; GISEL-GFX10-NEXT:  ; %bb.271:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.135:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x87
 ; GISEL-GFX10-NEXT:  .LBB0_272:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.136:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_274
 ; GISEL-GFX10-NEXT:  ; %bb.273:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.136:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x88
 ; GISEL-GFX10-NEXT:  .LBB0_274:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.137:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_276
 ; GISEL-GFX10-NEXT:  ; %bb.275:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.137:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x89
 ; GISEL-GFX10-NEXT:  .LBB0_276:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.138:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_278
 ; GISEL-GFX10-NEXT:  ; %bb.277:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.138:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x8a
 ; GISEL-GFX10-NEXT:  .LBB0_278:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.139:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_280
 ; GISEL-GFX10-NEXT:  ; %bb.279:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.139:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x8b
 ; GISEL-GFX10-NEXT:  .LBB0_280:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.140:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_282
 ; GISEL-GFX10-NEXT:  ; %bb.281:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.140:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x8c
 ; GISEL-GFX10-NEXT:  .LBB0_282:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.141:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_284
 ; GISEL-GFX10-NEXT:  ; %bb.283:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.141:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x8d
 ; GISEL-GFX10-NEXT:  .LBB0_284:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.142:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_286
 ; GISEL-GFX10-NEXT:  ; %bb.285:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.142:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x8e
 ; GISEL-GFX10-NEXT:  .LBB0_286:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.143:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_288
 ; GISEL-GFX10-NEXT:  ; %bb.287:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.143:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x8f
 ; GISEL-GFX10-NEXT:  .LBB0_288:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.144:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_290
 ; GISEL-GFX10-NEXT:  ; %bb.289:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.144:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x90
 ; GISEL-GFX10-NEXT:  .LBB0_290:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.145:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_292
 ; GISEL-GFX10-NEXT:  ; %bb.291:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.145:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x91
 ; GISEL-GFX10-NEXT:  .LBB0_292:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.146:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_294
 ; GISEL-GFX10-NEXT:  ; %bb.293:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.146:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x92
 ; GISEL-GFX10-NEXT:  .LBB0_294:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.147:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_296
 ; GISEL-GFX10-NEXT:  ; %bb.295:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.147:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x93
 ; GISEL-GFX10-NEXT:  .LBB0_296:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.148:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_298
 ; GISEL-GFX10-NEXT:  ; %bb.297:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.148:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x94
 ; GISEL-GFX10-NEXT:  .LBB0_298:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.149:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_300
 ; GISEL-GFX10-NEXT:  ; %bb.299:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.149:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x95
 ; GISEL-GFX10-NEXT:  .LBB0_300:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.150:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_302
 ; GISEL-GFX10-NEXT:  ; %bb.301:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.150:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x96
 ; GISEL-GFX10-NEXT:  .LBB0_302:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.151:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_304
 ; GISEL-GFX10-NEXT:  ; %bb.303:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.151:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x97
 ; GISEL-GFX10-NEXT:  .LBB0_304:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.152:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_306
 ; GISEL-GFX10-NEXT:  ; %bb.305:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.152:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x98
 ; GISEL-GFX10-NEXT:  .LBB0_306:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.153:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_308
 ; GISEL-GFX10-NEXT:  ; %bb.307:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.153:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x99
 ; GISEL-GFX10-NEXT:  .LBB0_308:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.154:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_310
 ; GISEL-GFX10-NEXT:  ; %bb.309:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.154:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x9a
 ; GISEL-GFX10-NEXT:  .LBB0_310:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.155:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_312
 ; GISEL-GFX10-NEXT:  ; %bb.311:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.155:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x9b
 ; GISEL-GFX10-NEXT:  .LBB0_312:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.156:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_314
 ; GISEL-GFX10-NEXT:  ; %bb.313:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.156:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x9c
 ; GISEL-GFX10-NEXT:  .LBB0_314:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.157:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_316
 ; GISEL-GFX10-NEXT:  ; %bb.315:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.157:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x9d
 ; GISEL-GFX10-NEXT:  .LBB0_316:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.158:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_318
 ; GISEL-GFX10-NEXT:  ; %bb.317:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.158:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x9e
 ; GISEL-GFX10-NEXT:  .LBB0_318:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.159:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_320
 ; GISEL-GFX10-NEXT:  ; %bb.319:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.159:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x9f
 ; GISEL-GFX10-NEXT:  .LBB0_320:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.160:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_322
 ; GISEL-GFX10-NEXT:  ; %bb.321:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.160:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xa0
 ; GISEL-GFX10-NEXT:  .LBB0_322:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.161:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_324
 ; GISEL-GFX10-NEXT:  ; %bb.323:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.161:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xa1
 ; GISEL-GFX10-NEXT:  .LBB0_324:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.162:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_326
 ; GISEL-GFX10-NEXT:  ; %bb.325:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.162:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xa2
 ; GISEL-GFX10-NEXT:  .LBB0_326:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.163:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_328
 ; GISEL-GFX10-NEXT:  ; %bb.327:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.163:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xa3
 ; GISEL-GFX10-NEXT:  .LBB0_328:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.164:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_330
 ; GISEL-GFX10-NEXT:  ; %bb.329:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.164:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xa4
 ; GISEL-GFX10-NEXT:  .LBB0_330:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.165:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_332
 ; GISEL-GFX10-NEXT:  ; %bb.331:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.165:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xa5
 ; GISEL-GFX10-NEXT:  .LBB0_332:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.166:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_334
 ; GISEL-GFX10-NEXT:  ; %bb.333:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.166:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xa6
 ; GISEL-GFX10-NEXT:  .LBB0_334:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.167:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_336
 ; GISEL-GFX10-NEXT:  ; %bb.335:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.167:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xa7
 ; GISEL-GFX10-NEXT:  .LBB0_336:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.168:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_338
 ; GISEL-GFX10-NEXT:  ; %bb.337:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.168:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xa8
 ; GISEL-GFX10-NEXT:  .LBB0_338:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.169:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_340
 ; GISEL-GFX10-NEXT:  ; %bb.339:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.169:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xa9
 ; GISEL-GFX10-NEXT:  .LBB0_340:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.170:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_342
 ; GISEL-GFX10-NEXT:  ; %bb.341:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.170:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xaa
 ; GISEL-GFX10-NEXT:  .LBB0_342:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.171:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_344
 ; GISEL-GFX10-NEXT:  ; %bb.343:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.171:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xab
 ; GISEL-GFX10-NEXT:  .LBB0_344:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.172:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_346
 ; GISEL-GFX10-NEXT:  ; %bb.345:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.172:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xac
 ; GISEL-GFX10-NEXT:  .LBB0_346:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.173:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_348
 ; GISEL-GFX10-NEXT:  ; %bb.347:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.173:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xad
 ; GISEL-GFX10-NEXT:  .LBB0_348:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.174:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_350
 ; GISEL-GFX10-NEXT:  ; %bb.349:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.174:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xae
 ; GISEL-GFX10-NEXT:  .LBB0_350:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.175:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_352
 ; GISEL-GFX10-NEXT:  ; %bb.351:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.175:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xaf
 ; GISEL-GFX10-NEXT:  .LBB0_352:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.176:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_354
 ; GISEL-GFX10-NEXT:  ; %bb.353:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.176:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xb0
 ; GISEL-GFX10-NEXT:  .LBB0_354:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.177:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_356
 ; GISEL-GFX10-NEXT:  ; %bb.355:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.177:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xb1
 ; GISEL-GFX10-NEXT:  .LBB0_356:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.178:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_358
 ; GISEL-GFX10-NEXT:  ; %bb.357:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.178:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xb2
 ; GISEL-GFX10-NEXT:  .LBB0_358:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.179:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_360
 ; GISEL-GFX10-NEXT:  ; %bb.359:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.179:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xb3
 ; GISEL-GFX10-NEXT:  .LBB0_360:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.180:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_362
 ; GISEL-GFX10-NEXT:  ; %bb.361:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.180:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xb4
 ; GISEL-GFX10-NEXT:  .LBB0_362:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.181:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_364
 ; GISEL-GFX10-NEXT:  ; %bb.363:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.181:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xb5
 ; GISEL-GFX10-NEXT:  .LBB0_364:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.182:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_366
 ; GISEL-GFX10-NEXT:  ; %bb.365:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.182:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xb6
 ; GISEL-GFX10-NEXT:  .LBB0_366:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.183:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_368
 ; GISEL-GFX10-NEXT:  ; %bb.367:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.183:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xb7
 ; GISEL-GFX10-NEXT:  .LBB0_368:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.184:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_370
 ; GISEL-GFX10-NEXT:  ; %bb.369:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.184:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xb8
 ; GISEL-GFX10-NEXT:  .LBB0_370:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.185:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_372
 ; GISEL-GFX10-NEXT:  ; %bb.371:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.185:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xb9
 ; GISEL-GFX10-NEXT:  .LBB0_372:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.186:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_374
 ; GISEL-GFX10-NEXT:  ; %bb.373:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.186:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xba
 ; GISEL-GFX10-NEXT:  .LBB0_374:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.187:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_376
 ; GISEL-GFX10-NEXT:  ; %bb.375:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.187:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xbb
 ; GISEL-GFX10-NEXT:  .LBB0_376:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.188:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_378
 ; GISEL-GFX10-NEXT:  ; %bb.377:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.188:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xbc
 ; GISEL-GFX10-NEXT:  .LBB0_378:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.189:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_380
 ; GISEL-GFX10-NEXT:  ; %bb.379:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.189:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xbd
 ; GISEL-GFX10-NEXT:  .LBB0_380:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.190:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_382
 ; GISEL-GFX10-NEXT:  ; %bb.381:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.190:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xbe
 ; GISEL-GFX10-NEXT:  .LBB0_382:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.191:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_384
 ; GISEL-GFX10-NEXT:  ; %bb.383:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.191:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xbf
 ; GISEL-GFX10-NEXT:  .LBB0_384:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.192:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_386
 ; GISEL-GFX10-NEXT:  ; %bb.385:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.192:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xc0
 ; GISEL-GFX10-NEXT:  .LBB0_386:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.193:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_388
 ; GISEL-GFX10-NEXT:  ; %bb.387:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.193:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xc1
 ; GISEL-GFX10-NEXT:  .LBB0_388:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.194:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_390
 ; GISEL-GFX10-NEXT:  ; %bb.389:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.194:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xc2
 ; GISEL-GFX10-NEXT:  .LBB0_390:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.195:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_392
 ; GISEL-GFX10-NEXT:  ; %bb.391:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.195:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xc3
 ; GISEL-GFX10-NEXT:  .LBB0_392:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.196:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_394
 ; GISEL-GFX10-NEXT:  ; %bb.393:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.196:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xc4
 ; GISEL-GFX10-NEXT:  .LBB0_394:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.197:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_396
 ; GISEL-GFX10-NEXT:  ; %bb.395:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.197:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xc5
 ; GISEL-GFX10-NEXT:  .LBB0_396:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.198:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_398
 ; GISEL-GFX10-NEXT:  ; %bb.397:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.198:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xc6
 ; GISEL-GFX10-NEXT:  .LBB0_398:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.199:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_400
 ; GISEL-GFX10-NEXT:  ; %bb.399:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.199:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xc7
 ; GISEL-GFX10-NEXT:  .LBB0_400:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.200:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_402
 ; GISEL-GFX10-NEXT:  ; %bb.401:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.200:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xc8
 ; GISEL-GFX10-NEXT:  .LBB0_402:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.201:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_404
 ; GISEL-GFX10-NEXT:  ; %bb.403:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.201:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xc9
 ; GISEL-GFX10-NEXT:  .LBB0_404:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.202:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_406
 ; GISEL-GFX10-NEXT:  ; %bb.405:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.202:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xca
 ; GISEL-GFX10-NEXT:  .LBB0_406:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.203:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_408
 ; GISEL-GFX10-NEXT:  ; %bb.407:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.203:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xcb
 ; GISEL-GFX10-NEXT:  .LBB0_408:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.204:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_410
 ; GISEL-GFX10-NEXT:  ; %bb.409:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.204:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xcc
 ; GISEL-GFX10-NEXT:  .LBB0_410:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.205:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_412
 ; GISEL-GFX10-NEXT:  ; %bb.411:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.205:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xcd
 ; GISEL-GFX10-NEXT:  .LBB0_412:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.206:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_414
 ; GISEL-GFX10-NEXT:  ; %bb.413:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.206:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xce
 ; GISEL-GFX10-NEXT:  .LBB0_414:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.207:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_416
 ; GISEL-GFX10-NEXT:  ; %bb.415:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.207:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xcf
 ; GISEL-GFX10-NEXT:  .LBB0_416:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.208:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_418
 ; GISEL-GFX10-NEXT:  ; %bb.417:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.208:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xd0
 ; GISEL-GFX10-NEXT:  .LBB0_418:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.209:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_420
 ; GISEL-GFX10-NEXT:  ; %bb.419:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.209:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xd1
 ; GISEL-GFX10-NEXT:  .LBB0_420:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.210:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_422
 ; GISEL-GFX10-NEXT:  ; %bb.421:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.210:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xd2
 ; GISEL-GFX10-NEXT:  .LBB0_422:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.211:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_424
 ; GISEL-GFX10-NEXT:  ; %bb.423:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.211:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xd3
 ; GISEL-GFX10-NEXT:  .LBB0_424:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.212:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_426
 ; GISEL-GFX10-NEXT:  ; %bb.425:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.212:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xd4
 ; GISEL-GFX10-NEXT:  .LBB0_426:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.213:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_428
 ; GISEL-GFX10-NEXT:  ; %bb.427:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.213:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xd5
 ; GISEL-GFX10-NEXT:  .LBB0_428:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.214:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_430
 ; GISEL-GFX10-NEXT:  ; %bb.429:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.214:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xd6
 ; GISEL-GFX10-NEXT:  .LBB0_430:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.215:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_432
 ; GISEL-GFX10-NEXT:  ; %bb.431:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.215:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xd7
 ; GISEL-GFX10-NEXT:  .LBB0_432:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.216:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_434
 ; GISEL-GFX10-NEXT:  ; %bb.433:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.216:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xd8
 ; GISEL-GFX10-NEXT:  .LBB0_434:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.217:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_436
 ; GISEL-GFX10-NEXT:  ; %bb.435:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.217:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xd9
 ; GISEL-GFX10-NEXT:  .LBB0_436:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.218:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_438
 ; GISEL-GFX10-NEXT:  ; %bb.437:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.218:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xda
 ; GISEL-GFX10-NEXT:  .LBB0_438:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.219:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_440
 ; GISEL-GFX10-NEXT:  ; %bb.439:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.219:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xdb
 ; GISEL-GFX10-NEXT:  .LBB0_440:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.220:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_442
 ; GISEL-GFX10-NEXT:  ; %bb.441:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.220:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xdc
 ; GISEL-GFX10-NEXT:  .LBB0_442:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.221:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_444
 ; GISEL-GFX10-NEXT:  ; %bb.443:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.221:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xdd
 ; GISEL-GFX10-NEXT:  .LBB0_444:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.222:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_446
 ; GISEL-GFX10-NEXT:  ; %bb.445:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.222:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xde
 ; GISEL-GFX10-NEXT:  .LBB0_446:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.223:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_448
 ; GISEL-GFX10-NEXT:  ; %bb.447:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.223:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xdf
 ; GISEL-GFX10-NEXT:  .LBB0_448:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.224:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_450
 ; GISEL-GFX10-NEXT:  ; %bb.449:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.224:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xe0
 ; GISEL-GFX10-NEXT:  .LBB0_450:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.225:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_452
 ; GISEL-GFX10-NEXT:  ; %bb.451:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.225:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xe1
 ; GISEL-GFX10-NEXT:  .LBB0_452:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.226:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_454
 ; GISEL-GFX10-NEXT:  ; %bb.453:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.226:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xe2
 ; GISEL-GFX10-NEXT:  .LBB0_454:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.227:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_456
 ; GISEL-GFX10-NEXT:  ; %bb.455:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.227:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xe3
 ; GISEL-GFX10-NEXT:  .LBB0_456:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.228:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_458
 ; GISEL-GFX10-NEXT:  ; %bb.457:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.228:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xe4
 ; GISEL-GFX10-NEXT:  .LBB0_458:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.229:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_460
 ; GISEL-GFX10-NEXT:  ; %bb.459:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.229:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xe5
 ; GISEL-GFX10-NEXT:  .LBB0_460:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.230:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_462
 ; GISEL-GFX10-NEXT:  ; %bb.461:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.230:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xe6
 ; GISEL-GFX10-NEXT:  .LBB0_462:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.231:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_464
 ; GISEL-GFX10-NEXT:  ; %bb.463:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.231:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xe7
 ; GISEL-GFX10-NEXT:  .LBB0_464:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.232:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_466
 ; GISEL-GFX10-NEXT:  ; %bb.465:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.232:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xe8
 ; GISEL-GFX10-NEXT:  .LBB0_466:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.233:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_468
 ; GISEL-GFX10-NEXT:  ; %bb.467:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.233:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xe9
 ; GISEL-GFX10-NEXT:  .LBB0_468:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.234:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_470
 ; GISEL-GFX10-NEXT:  ; %bb.469:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.234:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xea
 ; GISEL-GFX10-NEXT:  .LBB0_470:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.235:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_472
 ; GISEL-GFX10-NEXT:  ; %bb.471:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.235:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xeb
 ; GISEL-GFX10-NEXT:  .LBB0_472:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.236:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_474
 ; GISEL-GFX10-NEXT:  ; %bb.473:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.236:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xec
 ; GISEL-GFX10-NEXT:  .LBB0_474:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.237:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_476
 ; GISEL-GFX10-NEXT:  ; %bb.475:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.237:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xed
 ; GISEL-GFX10-NEXT:  .LBB0_476:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.238:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_478
 ; GISEL-GFX10-NEXT:  ; %bb.477:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.238:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xee
 ; GISEL-GFX10-NEXT:  .LBB0_478:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.239:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_480
 ; GISEL-GFX10-NEXT:  ; %bb.479:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.239:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xef
 ; GISEL-GFX10-NEXT:  .LBB0_480:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.240:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_482
 ; GISEL-GFX10-NEXT:  ; %bb.481:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.240:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xf0
 ; GISEL-GFX10-NEXT:  .LBB0_482:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.241:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_484
 ; GISEL-GFX10-NEXT:  ; %bb.483:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.241:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xf1
 ; GISEL-GFX10-NEXT:  .LBB0_484:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.242:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_486
 ; GISEL-GFX10-NEXT:  ; %bb.485:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.242:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xf2
 ; GISEL-GFX10-NEXT:  .LBB0_486:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.243:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_488
 ; GISEL-GFX10-NEXT:  ; %bb.487:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.243:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xf3
 ; GISEL-GFX10-NEXT:  .LBB0_488:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.244:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_490
 ; GISEL-GFX10-NEXT:  ; %bb.489:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.244:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xf4
 ; GISEL-GFX10-NEXT:  .LBB0_490:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.245:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_492
 ; GISEL-GFX10-NEXT:  ; %bb.491:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.245:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xf5
 ; GISEL-GFX10-NEXT:  .LBB0_492:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.246:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_494
 ; GISEL-GFX10-NEXT:  ; %bb.493:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.246:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xf6
 ; GISEL-GFX10-NEXT:  .LBB0_494:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.247:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_496
 ; GISEL-GFX10-NEXT:  ; %bb.495:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.247:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xf7
 ; GISEL-GFX10-NEXT:  .LBB0_496:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.248:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_498
 ; GISEL-GFX10-NEXT:  ; %bb.497:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.248:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xf8
 ; GISEL-GFX10-NEXT:  .LBB0_498:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.249:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_500
 ; GISEL-GFX10-NEXT:  ; %bb.499:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.249:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xf9
 ; GISEL-GFX10-NEXT:  .LBB0_500:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.250:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_502
 ; GISEL-GFX10-NEXT:  ; %bb.501:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.250:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xfa
 ; GISEL-GFX10-NEXT:  .LBB0_502:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.251:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_504
 ; GISEL-GFX10-NEXT:  ; %bb.503:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.251:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xfb
 ; GISEL-GFX10-NEXT:  .LBB0_504:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.252:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_506
 ; GISEL-GFX10-NEXT:  ; %bb.505:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.252:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xfc
 ; GISEL-GFX10-NEXT:  .LBB0_506:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.253:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_508
 ; GISEL-GFX10-NEXT:  ; %bb.507:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.253:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xfd
 ; GISEL-GFX10-NEXT:  .LBB0_508:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.254:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_510
 ; GISEL-GFX10-NEXT:  ; %bb.509:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.254:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xfe
 ; GISEL-GFX10-NEXT:  .LBB0_510:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.255:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_512
 ; GISEL-GFX10-NEXT:  ; %bb.511:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.255:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0xff
 ; GISEL-GFX10-NEXT:  .LBB0_512:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    s_movk_i32 m0, 0x100
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.256:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_514
 ; GISEL-GFX10-NEXT:  ; %bb.513:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.256:
 ; GISEL-GFX10-NEXT:    s_ttracedata
 ; GISEL-GFX10-NEXT:  .LBB0_514:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)

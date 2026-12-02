@@ -27,7 +27,8 @@
 using namespace llvm;
 
 #if LLVM_HAS_AMDGPU_TARGET
-// The PC field is the address of s_ttracedata. In a relocatable object that
+// The PC field is the address of the event, which is the first instruction of
+// its expansion. In a relocatable object that
 // address is an offset into .text; in a linked image it is a virtual address.
 static std::optional<object::SectionedAddress>
 codeAddressForPC(const object::ObjectFile &O, uint64_t PC) {

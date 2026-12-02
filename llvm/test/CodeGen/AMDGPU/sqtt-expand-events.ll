@@ -23,9 +23,9 @@ define amdgpu_kernel void @one_event(ptr addrspace(1) %p) {
 ; SDAG-GFX9-NEXT:    s_mov_b32 m0, 0
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX9-NEXT:    s_and_b64 s[2:3], s[2:3], exec
+; SDAG-GFX9-NEXT:  .Lsqtt_event.0:
 ; SDAG-GFX9-NEXT:    s_cbranch_scc0 .LBB0_2
 ; SDAG-GFX9-NEXT:  ; %bb.1:
-; SDAG-GFX9-NEXT:  .Lsqtt_event.0:
 ; SDAG-GFX9-NEXT:    s_ttracedata
 ; SDAG-GFX9-NEXT:  .LBB0_2:
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
@@ -45,9 +45,9 @@ define amdgpu_kernel void @one_event(ptr addrspace(1) %p) {
 ; GISEL-GFX9-NEXT:    s_mov_b32 m0, 0
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX9-NEXT:    s_cmp_lg_u32 s2, 0
+; GISEL-GFX9-NEXT:  .Lsqtt_event.0:
 ; GISEL-GFX9-NEXT:    s_cbranch_scc0 .LBB0_2
 ; GISEL-GFX9-NEXT:  ; %bb.1:
-; GISEL-GFX9-NEXT:  .Lsqtt_event.0:
 ; GISEL-GFX9-NEXT:    s_ttracedata
 ; GISEL-GFX9-NEXT:  .LBB0_2:
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
@@ -68,9 +68,9 @@ define amdgpu_kernel void @one_event(ptr addrspace(1) %p) {
 ; SDAG-GFX10-NEXT:    global_store_dword v0, v1, s[0:1]
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    s_and_b32 s2, s2, exec_lo
+; SDAG-GFX10-NEXT:  .Lsqtt_event.0:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_2
 ; SDAG-GFX10-NEXT:  ; %bb.1:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.0:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x0
 ; SDAG-GFX10-NEXT:  .LBB0_2:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
@@ -89,9 +89,9 @@ define amdgpu_kernel void @one_event(ptr addrspace(1) %p) {
 ; GISEL-GFX10-NEXT:    global_store_dword v1, v0, s[0:1]
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    s_cmp_lg_u32 s2, 0
+; GISEL-GFX10-NEXT:  .Lsqtt_event.0:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_2
 ; GISEL-GFX10-NEXT:  ; %bb.1:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.0:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x0
 ; GISEL-GFX10-NEXT:  .LBB0_2:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
@@ -119,9 +119,9 @@ define amdgpu_kernel void @two_events(ptr addrspace(1) %p) {
 ; SDAG-GFX9-NEXT:    s_mov_b32 m0, 1
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX9-NEXT:    s_and_b64 s[2:3], s[2:3], exec
+; SDAG-GFX9-NEXT:  .Lsqtt_event.1:
 ; SDAG-GFX9-NEXT:    s_cbranch_scc0 .LBB1_2
 ; SDAG-GFX9-NEXT:  ; %bb.1:
-; SDAG-GFX9-NEXT:  .Lsqtt_event.1:
 ; SDAG-GFX9-NEXT:    s_ttracedata
 ; SDAG-GFX9-NEXT:  .LBB1_2:
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
@@ -129,9 +129,9 @@ define amdgpu_kernel void @two_events(ptr addrspace(1) %p) {
 ; SDAG-GFX9-NEXT:    global_store_dword v0, v1, s[0:1]
 ; SDAG-GFX9-NEXT:    s_mov_b32 m0, 2
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX9-NEXT:  .Lsqtt_event.2:
 ; SDAG-GFX9-NEXT:    s_cbranch_scc0 .LBB1_4
 ; SDAG-GFX9-NEXT:  ; %bb.3:
-; SDAG-GFX9-NEXT:  .Lsqtt_event.2:
 ; SDAG-GFX9-NEXT:    s_ttracedata
 ; SDAG-GFX9-NEXT:  .LBB1_4:
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
@@ -151,9 +151,9 @@ define amdgpu_kernel void @two_events(ptr addrspace(1) %p) {
 ; GISEL-GFX9-NEXT:    s_mov_b32 m0, 1
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX9-NEXT:    s_cmp_lg_u32 s2, 0
+; GISEL-GFX9-NEXT:  .Lsqtt_event.1:
 ; GISEL-GFX9-NEXT:    s_cbranch_scc0 .LBB1_2
 ; GISEL-GFX9-NEXT:  ; %bb.1:
-; GISEL-GFX9-NEXT:  .Lsqtt_event.1:
 ; GISEL-GFX9-NEXT:    s_ttracedata
 ; GISEL-GFX9-NEXT:  .LBB1_2:
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
@@ -161,9 +161,9 @@ define amdgpu_kernel void @two_events(ptr addrspace(1) %p) {
 ; GISEL-GFX9-NEXT:    global_store_dword v1, v0, s[0:1]
 ; GISEL-GFX9-NEXT:    s_mov_b32 m0, 2
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX9-NEXT:  .Lsqtt_event.2:
 ; GISEL-GFX9-NEXT:    s_cbranch_scc0 .LBB1_4
 ; GISEL-GFX9-NEXT:  ; %bb.3:
-; GISEL-GFX9-NEXT:  .Lsqtt_event.2:
 ; GISEL-GFX9-NEXT:    s_ttracedata
 ; GISEL-GFX9-NEXT:  .LBB1_4:
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
@@ -184,18 +184,18 @@ define amdgpu_kernel void @two_events(ptr addrspace(1) %p) {
 ; SDAG-GFX10-NEXT:    global_store_dword v0, v1, s[0:1]
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    s_and_b32 s2, s2, exec_lo
+; SDAG-GFX10-NEXT:  .Lsqtt_event.1:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB1_2
 ; SDAG-GFX10-NEXT:  ; %bb.1:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.1:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x1
 ; SDAG-GFX10-NEXT:  .LBB1_2:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    v_mov_b32_e32 v1, 2
 ; SDAG-GFX10-NEXT:    global_store_dword v0, v1, s[0:1]
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.2:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB1_4
 ; SDAG-GFX10-NEXT:  ; %bb.3:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.2:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x2
 ; SDAG-GFX10-NEXT:  .LBB1_4:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
@@ -214,18 +214,18 @@ define amdgpu_kernel void @two_events(ptr addrspace(1) %p) {
 ; GISEL-GFX10-NEXT:    global_store_dword v1, v0, s[0:1]
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    s_cmp_lg_u32 s2, 0
+; GISEL-GFX10-NEXT:  .Lsqtt_event.1:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB1_2
 ; GISEL-GFX10-NEXT:  ; %bb.1:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.1:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x1
 ; GISEL-GFX10-NEXT:  .LBB1_2:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    v_mov_b32_e32 v0, 2
 ; GISEL-GFX10-NEXT:    global_store_dword v1, v0, s[0:1]
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.2:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB1_4
 ; GISEL-GFX10-NEXT:  ; %bb.3:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.2:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x2
 ; GISEL-GFX10-NEXT:  .LBB1_4:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
@@ -254,10 +254,10 @@ define amdgpu_kernel void @event_in_loop(ptr addrspace(1) %p, i32 %n) {
 ; SDAG-GFX9-NEXT:    ; =>This Inner Loop Header: Depth=1
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX9-NEXT:    s_and_b64 s[4:5], s[0:1], exec
+; SDAG-GFX9-NEXT:  .Lsqtt_event.3:
 ; SDAG-GFX9-NEXT:    s_cbranch_scc0 .LBB2_3
 ; SDAG-GFX9-NEXT:  ; %bb.2: ; %loop
 ; SDAG-GFX9-NEXT:    ; in Loop: Header=BB2_1 Depth=1
-; SDAG-GFX9-NEXT:  .Lsqtt_event.3:
 ; SDAG-GFX9-NEXT:    s_ttracedata
 ; SDAG-GFX9-NEXT:  .LBB2_3: ; %loop
 ; SDAG-GFX9-NEXT:    ; in Loop: Header=BB2_1 Depth=1
@@ -287,10 +287,10 @@ define amdgpu_kernel void @event_in_loop(ptr addrspace(1) %p, i32 %n) {
 ; GISEL-GFX9-NEXT:    ; =>This Inner Loop Header: Depth=1
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX9-NEXT:    s_cmp_lg_u32 s2, 0
+; GISEL-GFX9-NEXT:  .Lsqtt_event.3:
 ; GISEL-GFX9-NEXT:    s_cbranch_scc0 .LBB2_3
 ; GISEL-GFX9-NEXT:  ; %bb.2: ; %loop
 ; GISEL-GFX9-NEXT:    ; in Loop: Header=BB2_1 Depth=1
-; GISEL-GFX9-NEXT:  .Lsqtt_event.3:
 ; GISEL-GFX9-NEXT:    s_ttracedata
 ; GISEL-GFX9-NEXT:  .LBB2_3: ; %loop
 ; GISEL-GFX9-NEXT:    ; in Loop: Header=BB2_1 Depth=1
@@ -321,10 +321,10 @@ define amdgpu_kernel void @event_in_loop(ptr addrspace(1) %p, i32 %n) {
 ; SDAG-GFX10-NEXT:    ; =>This Inner Loop Header: Depth=1
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    s_and_b32 s3, s2, exec_lo
+; SDAG-GFX10-NEXT:  .Lsqtt_event.3:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB2_3
 ; SDAG-GFX10-NEXT:  ; %bb.2: ; %loop
 ; SDAG-GFX10-NEXT:    ; in Loop: Header=BB2_1 Depth=1
-; SDAG-GFX10-NEXT:  .Lsqtt_event.3:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x3
 ; SDAG-GFX10-NEXT:  .LBB2_3: ; %loop
 ; SDAG-GFX10-NEXT:    ; in Loop: Header=BB2_1 Depth=1
@@ -352,10 +352,10 @@ define amdgpu_kernel void @event_in_loop(ptr addrspace(1) %p, i32 %n) {
 ; GISEL-GFX10-NEXT:    ; =>This Inner Loop Header: Depth=1
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    s_cmp_lg_u32 s1, 0
+; GISEL-GFX10-NEXT:  .Lsqtt_event.3:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB2_3
 ; GISEL-GFX10-NEXT:  ; %bb.2: ; %loop
 ; GISEL-GFX10-NEXT:    ; in Loop: Header=BB2_1 Depth=1
-; GISEL-GFX10-NEXT:  .Lsqtt_event.3:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x3
 ; GISEL-GFX10-NEXT:  .LBB2_3: ; %loop
 ; GISEL-GFX10-NEXT:    ; in Loop: Header=BB2_1 Depth=1
@@ -399,9 +399,9 @@ define amdgpu_kernel void @scc_clobbered(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; SDAG-GFX9-NEXT:    s_mov_b32 m0, 4
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX9-NEXT:    s_and_b64 s[6:7], s[4:5], exec
+; SDAG-GFX9-NEXT:  .Lsqtt_event.4:
 ; SDAG-GFX9-NEXT:    s_cbranch_scc0 .LBB3_2
 ; SDAG-GFX9-NEXT:  ; %bb.1: ; %entry
-; SDAG-GFX9-NEXT:  .Lsqtt_event.4:
 ; SDAG-GFX9-NEXT:    s_ttracedata
 ; SDAG-GFX9-NEXT:  .LBB3_2: ; %entry
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
@@ -412,9 +412,9 @@ define amdgpu_kernel void @scc_clobbered(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; SDAG-GFX9-NEXT:    s_mov_b32 m0, 5
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX9-NEXT:    s_and_b64 s[0:1], s[4:5], exec
+; SDAG-GFX9-NEXT:  .Lsqtt_event.5:
 ; SDAG-GFX9-NEXT:    s_cbranch_scc0 .LBB3_4
 ; SDAG-GFX9-NEXT:  ; %bb.3: ; %entry
-; SDAG-GFX9-NEXT:  .Lsqtt_event.5:
 ; SDAG-GFX9-NEXT:    s_ttracedata
 ; SDAG-GFX9-NEXT:  .LBB3_4: ; %entry
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
@@ -428,9 +428,9 @@ define amdgpu_kernel void @scc_clobbered(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; GISEL-GFX9-NEXT:    s_mov_b32 m0, 4
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX9-NEXT:    s_cmp_lg_u32 s4, 0
+; GISEL-GFX9-NEXT:  .Lsqtt_event.4:
 ; GISEL-GFX9-NEXT:    s_cbranch_scc0 .LBB3_2
 ; GISEL-GFX9-NEXT:  ; %bb.1: ; %entry
-; GISEL-GFX9-NEXT:  .Lsqtt_event.4:
 ; GISEL-GFX9-NEXT:    s_ttracedata
 ; GISEL-GFX9-NEXT:  .LBB3_2: ; %entry
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
@@ -442,9 +442,9 @@ define amdgpu_kernel void @scc_clobbered(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; GISEL-GFX9-NEXT:    s_mov_b32 m0, 5
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX9-NEXT:    s_cmp_lg_u32 s4, 0
+; GISEL-GFX9-NEXT:  .Lsqtt_event.5:
 ; GISEL-GFX9-NEXT:    s_cbranch_scc0 .LBB3_4
 ; GISEL-GFX9-NEXT:  ; %bb.3: ; %entry
-; GISEL-GFX9-NEXT:  .Lsqtt_event.5:
 ; GISEL-GFX9-NEXT:    s_ttracedata
 ; GISEL-GFX9-NEXT:  .LBB3_4: ; %entry
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
@@ -460,9 +460,9 @@ define amdgpu_kernel void @scc_clobbered(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; SDAG-GFX10-NEXT:    s_cselect_b32 s4, -1, 0
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    s_and_b32 s5, s4, exec_lo
+; SDAG-GFX10-NEXT:  .Lsqtt_event.4:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB3_2
 ; SDAG-GFX10-NEXT:  ; %bb.1: ; %entry
-; SDAG-GFX10-NEXT:  .Lsqtt_event.4:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x4
 ; SDAG-GFX10-NEXT:  .LBB3_2: ; %entry
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
@@ -473,9 +473,9 @@ define amdgpu_kernel void @scc_clobbered(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    s_waitcnt_depctr depctr_vm_vsrc(0)
 ; SDAG-GFX10-NEXT:    s_and_b32 s0, s4, exec_lo
+; SDAG-GFX10-NEXT:  .Lsqtt_event.5:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB3_4
 ; SDAG-GFX10-NEXT:  ; %bb.3: ; %entry
-; SDAG-GFX10-NEXT:  .Lsqtt_event.5:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x5
 ; SDAG-GFX10-NEXT:  .LBB3_4: ; %entry
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
@@ -488,9 +488,9 @@ define amdgpu_kernel void @scc_clobbered(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; GISEL-GFX10-NEXT:    s_lshr_b32 s4, 1, s4
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    s_cmp_lg_u32 s4, 0
+; GISEL-GFX10-NEXT:  .Lsqtt_event.4:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB3_2
 ; GISEL-GFX10-NEXT:  ; %bb.1: ; %entry
-; GISEL-GFX10-NEXT:  .Lsqtt_event.4:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x4
 ; GISEL-GFX10-NEXT:  .LBB3_2: ; %entry
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
@@ -501,9 +501,9 @@ define amdgpu_kernel void @scc_clobbered(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; GISEL-GFX10-NEXT:    global_store_dword v1, v0, s[0:1]
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    s_cmp_lg_u32 s4, 0
+; GISEL-GFX10-NEXT:  .Lsqtt_event.5:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB3_4
 ; GISEL-GFX10-NEXT:  ; %bb.3: ; %entry
-; GISEL-GFX10-NEXT:  .Lsqtt_event.5:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x5
 ; GISEL-GFX10-NEXT:  .LBB3_4: ; %entry
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)

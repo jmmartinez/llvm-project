@@ -14,9 +14,9 @@ define void @event_after_arith(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; SDAG-GFX90A-NEXT:    global_store_dword v[0:1], v2, off
 ; SDAG-GFX90A-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX90A-NEXT:    s_and_b64 s[4:5], -1, exec
+; SDAG-GFX90A-NEXT:  .Lsqtt_event.0:
 ; SDAG-GFX90A-NEXT:    s_cbranch_scc0 .LBB0_2
 ; SDAG-GFX90A-NEXT:  ; %bb.1:
-; SDAG-GFX90A-NEXT:  .Lsqtt_event.0:
 ; SDAG-GFX90A-NEXT:    s_ttracedata
 ; SDAG-GFX90A-NEXT:  .LBB0_2:
 ; SDAG-GFX90A-NEXT:    ; sched_barrier mask(0x00000000)
@@ -35,9 +35,9 @@ define void @event_after_arith(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; GISEL-GFX90A-NEXT:    global_store_dword v[0:1], v2, off
 ; GISEL-GFX90A-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX90A-NEXT:    s_cmp_lg_u32 s4, 0
+; GISEL-GFX90A-NEXT:  .Lsqtt_event.0:
 ; GISEL-GFX90A-NEXT:    s_cbranch_scc0 .LBB0_2
 ; GISEL-GFX90A-NEXT:  ; %bb.1:
-; GISEL-GFX90A-NEXT:  .Lsqtt_event.0:
 ; GISEL-GFX90A-NEXT:    s_ttracedata
 ; GISEL-GFX90A-NEXT:  .LBB0_2:
 ; GISEL-GFX90A-NEXT:    ; sched_barrier mask(0x00000000)
@@ -58,9 +58,9 @@ define void @event_before_arith(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; SDAG-GFX90A-NEXT:    s_mov_b32 m0, 1
 ; SDAG-GFX90A-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX90A-NEXT:    s_and_b64 s[4:5], -1, exec
+; SDAG-GFX90A-NEXT:  .Lsqtt_event.1:
 ; SDAG-GFX90A-NEXT:    s_cbranch_scc0 .LBB1_2
 ; SDAG-GFX90A-NEXT:  ; %bb.1:
-; SDAG-GFX90A-NEXT:  .Lsqtt_event.1:
 ; SDAG-GFX90A-NEXT:    s_ttracedata
 ; SDAG-GFX90A-NEXT:  .LBB1_2:
 ; SDAG-GFX90A-NEXT:    ; sched_barrier mask(0x00000000)
@@ -79,9 +79,9 @@ define void @event_before_arith(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; GISEL-GFX90A-NEXT:    s_mov_b32 m0, 1
 ; GISEL-GFX90A-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX90A-NEXT:    s_cmp_lg_u32 s4, 0
+; GISEL-GFX90A-NEXT:  .Lsqtt_event.1:
 ; GISEL-GFX90A-NEXT:    s_cbranch_scc0 .LBB1_2
 ; GISEL-GFX90A-NEXT:  ; %bb.1:
-; GISEL-GFX90A-NEXT:  .Lsqtt_event.1:
 ; GISEL-GFX90A-NEXT:    s_ttracedata
 ; GISEL-GFX90A-NEXT:  .LBB1_2:
 ; GISEL-GFX90A-NEXT:    ; sched_barrier mask(0x00000000)
@@ -110,9 +110,9 @@ define void @event_in_between_arith(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; SDAG-GFX90A-NEXT:    v_add_u32_e32 v2, v4, v2
 ; SDAG-GFX90A-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX90A-NEXT:    s_and_b64 s[4:5], -1, exec
+; SDAG-GFX90A-NEXT:  .Lsqtt_event.2:
 ; SDAG-GFX90A-NEXT:    s_cbranch_scc0 .LBB2_2
 ; SDAG-GFX90A-NEXT:  ; %bb.1:
-; SDAG-GFX90A-NEXT:  .Lsqtt_event.2:
 ; SDAG-GFX90A-NEXT:    s_ttracedata
 ; SDAG-GFX90A-NEXT:  .LBB2_2:
 ; SDAG-GFX90A-NEXT:    ; sched_barrier mask(0x00000000)
@@ -131,9 +131,9 @@ define void @event_in_between_arith(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; GISEL-GFX90A-NEXT:    v_add_u32_e32 v2, v4, v2
 ; GISEL-GFX90A-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX90A-NEXT:    s_cmp_lg_u32 s4, 0
+; GISEL-GFX90A-NEXT:  .Lsqtt_event.2:
 ; GISEL-GFX90A-NEXT:    s_cbranch_scc0 .LBB2_2
 ; GISEL-GFX90A-NEXT:  ; %bb.1:
-; GISEL-GFX90A-NEXT:  .Lsqtt_event.2:
 ; GISEL-GFX90A-NEXT:    s_ttracedata
 ; GISEL-GFX90A-NEXT:  .LBB2_2:
 ; GISEL-GFX90A-NEXT:    ; sched_barrier mask(0x00000000)
