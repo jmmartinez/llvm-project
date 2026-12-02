@@ -115,7 +115,7 @@ end:
   ret void
 }
 
-declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32, i1)
+declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32 immarg, i1)
 
 !0 = !{i32 0, !"if_then_else"}
 ;.
