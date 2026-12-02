@@ -29,6 +29,7 @@
 
 #include "AMDGPU.h"
 #include "AMDGPUUnifyDivergentExitNodes.h"
+#include "Utils/AMDGPUBaseInfo.h"
 #include "llvm/Analysis/DomTreeUpdater.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/Analysis/UniformityAnalysis.h"
@@ -121,8 +122,10 @@ static bool run(Function &F, bool PostInlining, const TargetTransformInfo &TTI,
   // Do not instrument the tiny functions with a trivial CFG, like the HIP math
   // wrappers (isfinite, powf, __half2float, ...): they are going to be
   // inlined, and their events would only end up in the middle of their callers,
-  // where they get in the way of optimizations.
-  if (F.size() == 1 && F.getInstructionCount() <= SmallFunctionMaxInstructions)
+  // where they get in the way of optimizations. Kernels are never inlined, so
+  // they are always instrumented.
+  if (!AMDGPU::isKernel(F) && F.size() == 1 &&
+      F.getInstructionCount() <= SmallFunctionMaxInstructions)
     return true;
 
   // A musttail call must stay next to its return, and a return that is
