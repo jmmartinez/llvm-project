@@ -17,9 +17,9 @@ define i32 @one_event(i32 %a) {
 ; SDAG-GFX9-NEXT:    s_mov_b32 m0, 0
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX9-NEXT:    s_and_b64 s[4:5], s[4:5], exec
+; SDAG-GFX9-NEXT:  .Lsqtt_event.0:
 ; SDAG-GFX9-NEXT:    s_cbranch_scc0 .LBB0_2
 ; SDAG-GFX9-NEXT:  ; %bb.1:
-; SDAG-GFX9-NEXT:  .Lsqtt_event.0:
 ; SDAG-GFX9-NEXT:    s_ttracedata
 ; SDAG-GFX9-NEXT:  .LBB0_2:
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
@@ -35,9 +35,9 @@ define i32 @one_event(i32 %a) {
 ; GISEL-GFX9-NEXT:    s_mov_b32 m0, 0
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX9-NEXT:    s_cmp_lg_u32 s4, 0
+; GISEL-GFX9-NEXT:  .Lsqtt_event.0:
 ; GISEL-GFX9-NEXT:    s_cbranch_scc0 .LBB0_2
 ; GISEL-GFX9-NEXT:  ; %bb.1:
-; GISEL-GFX9-NEXT:  .Lsqtt_event.0:
 ; GISEL-GFX9-NEXT:    s_ttracedata
 ; GISEL-GFX9-NEXT:  .LBB0_2:
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
@@ -53,9 +53,9 @@ define i32 @one_event(i32 %a) {
 ; SDAG-GFX10-NEXT:    s_cselect_b32 s4, -1, 0
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    s_and_b32 s4, s4, exec_lo
+; SDAG-GFX10-NEXT:  .Lsqtt_event.0:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB0_2
 ; SDAG-GFX10-NEXT:  ; %bb.1:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.0:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x0
 ; SDAG-GFX10-NEXT:  .LBB0_2:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
@@ -70,9 +70,9 @@ define i32 @one_event(i32 %a) {
 ; GISEL-GFX10-NEXT:    s_lshr_b32 s4, 1, s4
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    s_cmp_lg_u32 s4, 0
+; GISEL-GFX10-NEXT:  .Lsqtt_event.0:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB0_2
 ; GISEL-GFX10-NEXT:  ; %bb.1:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.0:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x0
 ; GISEL-GFX10-NEXT:  .LBB0_2:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
@@ -97,17 +97,17 @@ define i32 @two_events(i32 %a) {
 ; SDAG-GFX9-NEXT:    s_mov_b32 m0, 1
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX9-NEXT:    s_and_b64 s[4:5], s[4:5], exec
+; SDAG-GFX9-NEXT:  .Lsqtt_event.1:
 ; SDAG-GFX9-NEXT:    s_cbranch_scc0 .LBB1_2
 ; SDAG-GFX9-NEXT:  ; %bb.1:
-; SDAG-GFX9-NEXT:  .Lsqtt_event.1:
 ; SDAG-GFX9-NEXT:    s_ttracedata
 ; SDAG-GFX9-NEXT:  .LBB1_2:
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX9-NEXT:    s_mov_b32 m0, 2
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX9-NEXT:  .Lsqtt_event.2:
 ; SDAG-GFX9-NEXT:    s_cbranch_scc0 .LBB1_4
 ; SDAG-GFX9-NEXT:  ; %bb.3:
-; SDAG-GFX9-NEXT:  .Lsqtt_event.2:
 ; SDAG-GFX9-NEXT:    s_ttracedata
 ; SDAG-GFX9-NEXT:  .LBB1_4:
 ; SDAG-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
@@ -122,18 +122,18 @@ define i32 @two_events(i32 %a) {
 ; GISEL-GFX9-NEXT:    s_mov_b32 m0, 1
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX9-NEXT:    s_cmp_lg_u32 s4, 0
+; GISEL-GFX9-NEXT:  .Lsqtt_event.1:
 ; GISEL-GFX9-NEXT:    s_cbranch_scc0 .LBB1_2
 ; GISEL-GFX9-NEXT:  ; %bb.1:
-; GISEL-GFX9-NEXT:  .Lsqtt_event.1:
 ; GISEL-GFX9-NEXT:    s_ttracedata
 ; GISEL-GFX9-NEXT:  .LBB1_2:
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX9-NEXT:    v_add_u32_e32 v0, 1, v0
 ; GISEL-GFX9-NEXT:    s_mov_b32 m0, 2
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX9-NEXT:  .Lsqtt_event.2:
 ; GISEL-GFX9-NEXT:    s_cbranch_scc0 .LBB1_4
 ; GISEL-GFX9-NEXT:  ; %bb.3:
-; GISEL-GFX9-NEXT:  .Lsqtt_event.2:
 ; GISEL-GFX9-NEXT:    s_ttracedata
 ; GISEL-GFX9-NEXT:  .LBB1_4:
 ; GISEL-GFX9-NEXT:    ; sched_barrier mask(0x00000000)
@@ -149,16 +149,16 @@ define i32 @two_events(i32 %a) {
 ; SDAG-GFX10-NEXT:    s_cselect_b32 s4, -1, 0
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    s_and_b32 s4, s4, exec_lo
+; SDAG-GFX10-NEXT:  .Lsqtt_event.1:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB1_2
 ; SDAG-GFX10-NEXT:  ; %bb.1:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.1:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x1
 ; SDAG-GFX10-NEXT:  .LBB1_2:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-GFX10-NEXT:  .Lsqtt_event.2:
 ; SDAG-GFX10-NEXT:    s_cbranch_scc0 .LBB1_4
 ; SDAG-GFX10-NEXT:  ; %bb.3:
-; SDAG-GFX10-NEXT:  .Lsqtt_event.2:
 ; SDAG-GFX10-NEXT:    s_ttracedata_imm 0x2
 ; SDAG-GFX10-NEXT:  .LBB1_4:
 ; SDAG-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
@@ -172,17 +172,17 @@ define i32 @two_events(i32 %a) {
 ; GISEL-GFX10-NEXT:    s_lshr_b32 s4, 1, s4
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    s_cmp_lg_u32 s4, 0
+; GISEL-GFX10-NEXT:  .Lsqtt_event.1:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB1_2
 ; GISEL-GFX10-NEXT:  ; %bb.1:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.1:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x1
 ; GISEL-GFX10-NEXT:  .LBB1_2:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    v_add_nc_u32_e32 v0, 1, v0
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-GFX10-NEXT:  .Lsqtt_event.2:
 ; GISEL-GFX10-NEXT:    s_cbranch_scc0 .LBB1_4
 ; GISEL-GFX10-NEXT:  ; %bb.3:
-; GISEL-GFX10-NEXT:  .Lsqtt_event.2:
 ; GISEL-GFX10-NEXT:    s_ttracedata_imm 0x2
 ; GISEL-GFX10-NEXT:  .LBB1_4:
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)

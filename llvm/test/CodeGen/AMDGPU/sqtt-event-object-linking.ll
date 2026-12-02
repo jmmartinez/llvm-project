@@ -33,9 +33,9 @@ define void @sqtt_event(ptr addrspace(1) %out) !dbg !10 {
 ; SDAG-CHECK-NEXT:    s_add_i32 m0, s4, 1
 ; SDAG-CHECK-NEXT:    ; sched_barrier mask(0x00000000)
 ; SDAG-CHECK-NEXT:    s_and_b64 s[4:5], -1, exec
+; SDAG-CHECK-NEXT:  .Lsqtt_event.1:
 ; SDAG-CHECK-NEXT:    s_cbranch_scc0 .LBB0_2
 ; SDAG-CHECK-NEXT:  ; %bb.1:
-; SDAG-CHECK-NEXT:  .Lsqtt_event.1:
 ; SDAG-CHECK-NEXT:    s_ttracedata
 ; SDAG-CHECK-NEXT:  .LBB0_2:
 ; SDAG-CHECK-NEXT:    ; sched_barrier mask(0x00000000)
@@ -45,9 +45,9 @@ define void @sqtt_event(ptr addrspace(1) %out) !dbg !10 {
 ; SDAG-CHECK-NEXT:    .loc 0 44 3 ; sqtt-event-object-linking.ll:44:3
 ; SDAG-CHECK-NEXT:    s_mov_b32 m0, 2
 ; SDAG-CHECK-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-CHECK-NEXT:  .Lsqtt_event.2:
 ; SDAG-CHECK-NEXT:    s_cbranch_scc0 .LBB0_4
 ; SDAG-CHECK-NEXT:  ; %bb.3:
-; SDAG-CHECK-NEXT:  .Lsqtt_event.2:
 ; SDAG-CHECK-NEXT:    s_ttracedata
 ; SDAG-CHECK-NEXT:  .LBB0_4:
 ; SDAG-CHECK-NEXT:    ; sched_barrier mask(0x00000000)
@@ -56,9 +56,9 @@ define void @sqtt_event(ptr addrspace(1) %out) !dbg !10 {
 ; SDAG-CHECK-NEXT:    .loc 0 46 3 ; sqtt-event-object-linking.ll:46:3
 ; SDAG-CHECK-NEXT:    s_mov_b32 m0, 0
 ; SDAG-CHECK-NEXT:    ; sched_barrier mask(0x00000000)
+; SDAG-CHECK-NEXT:  .Lsqtt_event.0:
 ; SDAG-CHECK-NEXT:    s_cbranch_scc0 .LBB0_6
 ; SDAG-CHECK-NEXT:  ; %bb.5:
-; SDAG-CHECK-NEXT:  .Lsqtt_event.0:
 ; SDAG-CHECK-NEXT:    s_ttracedata
 ; SDAG-CHECK-NEXT:  .LBB0_6:
 ; SDAG-CHECK-NEXT:    ; sched_barrier mask(0x00000000)
@@ -96,9 +96,9 @@ define void @sqtt_event(ptr addrspace(1) %out) !dbg !10 {
 ; GISEL-CHECK-NEXT:    s_add_i32 m0, s4, 1
 ; GISEL-CHECK-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-CHECK-NEXT:    s_cmp_lg_u32 s8, 0
+; GISEL-CHECK-NEXT:  .Lsqtt_event.1:
 ; GISEL-CHECK-NEXT:    s_cbranch_scc0 .LBB0_2
 ; GISEL-CHECK-NEXT:  ; %bb.1:
-; GISEL-CHECK-NEXT:  .Lsqtt_event.1:
 ; GISEL-CHECK-NEXT:    s_ttracedata
 ; GISEL-CHECK-NEXT:  .LBB0_2:
 ; GISEL-CHECK-NEXT:    ; sched_barrier mask(0x00000000)
@@ -109,9 +109,9 @@ define void @sqtt_event(ptr addrspace(1) %out) !dbg !10 {
 ; GISEL-CHECK-NEXT:    .loc 0 44 3 is_stmt 1 ; sqtt-event-object-linking.ll:44:3
 ; GISEL-CHECK-NEXT:    s_mov_b32 m0, 2
 ; GISEL-CHECK-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-CHECK-NEXT:  .Lsqtt_event.2:
 ; GISEL-CHECK-NEXT:    s_cbranch_scc0 .LBB0_4
 ; GISEL-CHECK-NEXT:  ; %bb.3:
-; GISEL-CHECK-NEXT:  .Lsqtt_event.2:
 ; GISEL-CHECK-NEXT:    s_ttracedata
 ; GISEL-CHECK-NEXT:  .LBB0_4:
 ; GISEL-CHECK-NEXT:    ; sched_barrier mask(0x00000000)
@@ -122,9 +122,9 @@ define void @sqtt_event(ptr addrspace(1) %out) !dbg !10 {
 ; GISEL-CHECK-NEXT:    .loc 0 46 3 ; sqtt-event-object-linking.ll:46:3
 ; GISEL-CHECK-NEXT:    s_mov_b32 m0, 0
 ; GISEL-CHECK-NEXT:    ; sched_barrier mask(0x00000000)
+; GISEL-CHECK-NEXT:  .Lsqtt_event.0:
 ; GISEL-CHECK-NEXT:    s_cbranch_scc0 .LBB0_6
 ; GISEL-CHECK-NEXT:  ; %bb.5:
-; GISEL-CHECK-NEXT:  .Lsqtt_event.0:
 ; GISEL-CHECK-NEXT:    s_ttracedata
 ; GISEL-CHECK-NEXT:  .LBB0_6:
 ; GISEL-CHECK-NEXT:    ; sched_barrier mask(0x00000000)

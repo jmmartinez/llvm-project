@@ -8,14 +8,15 @@
 //
 /// \file
 /// Expand SQTT_EVENT and SQTT_EVENT_IMM into an s_ttracedata or an
-/// s_ttracedata_imm that is pointed by a block label "sqtt_event.{event_id}",
-/// so that its address can be recovered.
+/// s_ttracedata_imm. The first instruction of the expansion is pointed by a
+/// label "sqtt_event.{event_id}", so that the address of the event can be
+/// recovered.
 ///
 /// The event is conditional: it uses SCC, and the s_ttracedata is moved to its
 /// own block and skipped when SCC is not set:
 ///
-///   s_cbranch_scc0 .Lcont
 ///   .Lsqtt_event.N:
+///   s_cbranch_scc0 .Lcont
 ///   s_ttracedata
 ///   .Lcont:
 ///
@@ -44,32 +45,6 @@ using namespace llvm;
 static bool isSQTTEvent(const MachineInstr &MI) {
   return MI.getOpcode() == AMDGPU::SQTT_EVENT ||
          MI.getOpcode() == AMDGPU::SQTT_EVENT_IMM;
-}
-
-static MachineInstr *buildSTTraceData(MachineInstr &MI,
-                                      MachineBasicBlock &InsertMBB,
-                                      MachineBasicBlock::iterator InsertPt,
-                                      const SIInstrInfo &TII) {
-
-  MachineFunction &MF = *MI.getMF();
-  bool IsImm = MI.getOpcode() == AMDGPU::SQTT_EVENT_IMM;
-  int64_t EventID = MI.getOperand(0).getImm();
-  const DebugLoc &DL = MI.getDebugLoc();
-
-  MachineInstr *TraceData;
-  if (IsImm) {
-    TraceData =
-        BuildMI(InsertMBB, InsertPt, DL, TII.get(AMDGPU::S_TTRACEDATA_IMM))
-            .addImm(MI.getOperand(1).getImm());
-  } else {
-    // m0 is implicitly used by s_ttracedata. s_ttracedata_imm encodes the
-    // logged value instead.
-    TraceData = BuildMI(InsertMBB, InsertPt, DL, TII.get(AMDGPU::S_TTRACEDATA));
-  }
-  MCSymbol *Label = MF.getContext().createBlockSymbol(
-      "sqtt_event." + Twine(EventID), /*AlwaysEmit=*/true);
-  TraceData->setPreInstrSymbol(MF, Label);
-  return TraceData;
 }
 
 static void expandSQTTEvent(MachineInstr &MI, const SIInstrInfo &TII) {
@@ -102,7 +77,20 @@ static void expandSQTTEvent(MachineInstr &MI, const SIInstrInfo &TII) {
   if (KillsSCC)
     Branch->findRegisterUseOperand(AMDGPU::SCC, /*TRI=*/nullptr)->setIsKill();
 
-  buildSTTraceData(MI, *TraceBB, TraceBB->end(), TII);
+  // The label points to the first instruction of the expansion.
+  int64_t EventID = MI.getOperand(0).getImm();
+  MCSymbol *Label = MF.getContext().createBlockSymbol(
+      "sqtt_event." + Twine(EventID), /*AlwaysEmit=*/true);
+  Branch->setPreInstrSymbol(MF, Label);
+
+  if (MI.getOpcode() == AMDGPU::SQTT_EVENT_IMM) {
+    BuildMI(*TraceBB, TraceBB->end(), DL, TII.get(AMDGPU::S_TTRACEDATA_IMM))
+        .addImm(MI.getOperand(1).getImm());
+  } else {
+    // m0 is implicitly used by s_ttracedata. s_ttracedata_imm encodes the
+    // logged value instead.
+    BuildMI(*TraceBB, TraceBB->end(), DL, TII.get(AMDGPU::S_TTRACEDATA));
+  }
 
   MI.eraseFromParent();
 
