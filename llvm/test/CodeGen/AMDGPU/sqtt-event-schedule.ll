@@ -47,7 +47,7 @@ define void @event_after_arith(ptr addrspace(1) %p, i32 %a, i32 %b) {
   %add = add i32 %x, %a
   %mul = mul i32 %add, %b
   store i32 %mul, ptr addrspace(1) %p
-  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 0, i32 0, i1 true)
   ret void
 }
 
@@ -92,7 +92,7 @@ define void @event_before_arith(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; GISEL-GFX90A-NEXT:    global_store_dword v[0:1], v2, off
 ; GISEL-GFX90A-NEXT:    s_waitcnt vmcnt(0)
 ; GISEL-GFX90A-NEXT:    s_setpc_b64 s[30:31]
-  call void @llvm.amdgcn.sqtt.event(metadata !1, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !1, i32 0, i32 0, i1 true)
   %x = load i32, ptr addrspace(1) %p
   %add = add i32 %x, %a
   %mul = mul i32 %add, %b
@@ -143,14 +143,14 @@ define void @event_in_between_arith(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; GISEL-GFX90A-NEXT:    s_setpc_b64 s[30:31]
   %x = load i32, ptr addrspace(1) %p
   %add = add i32 %x, %a
-  call void @llvm.amdgcn.sqtt.event(metadata !2, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !2, i32 0, i32 0, i1 true)
   %mul = mul i32 %add, %b
   store i32 %mul, ptr addrspace(1) %p
   ret void
 }
 
 
-declare void @llvm.amdgcn.sqtt.event(metadata, i32, i32, i1)
+declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32, i1)
 
 !0 = !{i32 0, !"event_after_arith"}
 !1 = !{i32 0, !"event_before_arith"}

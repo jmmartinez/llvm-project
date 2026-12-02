@@ -1757,15 +1757,9 @@ bool AMDGPUInstructionSelector::selectRelocConstant(MachineInstr &I) const {
 }
 
 bool AMDGPUInstructionSelector::selectSQTTEvent(MachineInstr &I) const {
-  Register EventIDReg = I.getOperand(2).getReg();
-  std::optional<ValueAndVReg> EventID =
-      getIConstantVRegValWithLookThrough(EventIDReg, *MRI);
-  if (!EventID)
-    return false;
-
   MachineBasicBlock &BB = *I.getParent();
   const DebugLoc &DL = I.getDebugLoc();
-  int64_t Id = EventID->Value.getZExtValue();
+  int64_t Id = I.getOperand(2).getImm();
 
   // An undef table base means the event is not CU-local.
   // Otherwise, the base is a value subtracted from the event id to get the
@@ -1821,7 +1815,7 @@ bool AMDGPUInstructionSelector::selectSQTTEvent(MachineInstr &I) const {
   } else if (!UseImm) {
     Register BaseAdjId = MRI->createVirtualRegister(&AMDGPU::SReg_32RegClass);
     BuildMI(BB, &I, DL, TII.get(AMDGPU::S_SUB_I32), BaseAdjId)
-        .addReg(EventIDReg)
+        .addImm(Id)
         .addReg(BaseReg);
     BuildMI(BB, &I, DL, TII.get(AMDGPU::S_MOV_B32), AMDGPU::M0)
         .addReg(BaseAdjId);

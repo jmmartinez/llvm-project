@@ -7,12 +7,12 @@ define void @foo() {
 ; CHECK-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META1:![0-9]+]], i32 1, i32 0, i1 true) #[[ATTR1]]
 ; CHECK-NEXT:    ret void
 ;
-  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 poison, i32 0, i1 true)
-  call void @llvm.amdgcn.sqtt.event(metadata !1, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 0, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !1, i32 0, i32 0, i1 true)
   ret void
 }
 
-declare void @llvm.amdgcn.sqtt.event(metadata, i32, i32, i1)
+declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32, i1)
 
 !0 = !{i32 0, !"foo"}
 !1 = !{i32 1, !"foo"}
