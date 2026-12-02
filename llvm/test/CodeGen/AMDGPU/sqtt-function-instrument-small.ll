@@ -112,6 +112,33 @@ exit:
   ret i32 %x
 }
 
+; Kernels are never inlined, so they are instrumented even when they are small.
+define amdgpu_kernel void @small_kernel(ptr addrspace(1) %p) #0 {
+; LIMIT4-LABEL: define amdgpu_kernel void @small_kernel(
+; LIMIT4-SAME: ptr addrspace(1) [[P:%.*]]) {
+; LIMIT4-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META4:![0-9]+]], i32 poison, i32 0, i1 true)
+; LIMIT4-NEXT:    store i32 0, ptr addrspace(1) [[P]], align 4
+; LIMIT4-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META5:![0-9]+]], i32 poison, i32 0, i1 true)
+; LIMIT4-NEXT:    ret void
+;
+; DEFAULT-LABEL: define amdgpu_kernel void @small_kernel(
+; DEFAULT-SAME: ptr addrspace(1) [[P:%.*]]) {
+; DEFAULT-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META2:![0-9]+]], i32 poison, i32 0, i1 true)
+; DEFAULT-NEXT:    store i32 0, ptr addrspace(1) [[P]], align 4
+; DEFAULT-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META3:![0-9]+]], i32 poison, i32 0, i1 true)
+; DEFAULT-NEXT:    ret void
+;
+; ALL-LABEL: define amdgpu_kernel void @small_kernel(
+; ALL-SAME: ptr addrspace(1) [[P:%.*]]) {
+; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META6:![0-9]+]], i32 poison, i32 0, i1 true)
+; ALL-NEXT:    store i32 0, ptr addrspace(1) [[P]], align 4
+; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META7:![0-9]+]], i32 poison, i32 0, i1 true)
+; ALL-NEXT:    ret void
+;
+  store i32 0, ptr addrspace(1) %p
+  ret void
+}
+
 attributes #0 = { "amdgpu-sqtt-instrument" }
 ;.
 ; LIMIT4: attributes #[[ATTR0:[0-9]+]] = { convergent nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
@@ -124,9 +151,13 @@ attributes #0 = { "amdgpu-sqtt-instrument" }
 ; LIMIT4: [[META1]] = !{i32 1, !"single_block_5_instructions"}
 ; LIMIT4: [[META2]] = !{i32 0, !"two_blocks_1_instruction"}
 ; LIMIT4: [[META3]] = !{i32 1, !"two_blocks_1_instruction"}
+; LIMIT4: [[META4]] = !{i32 0, !"small_kernel"}
+; LIMIT4: [[META5]] = !{i32 1, !"small_kernel"}
 ;.
 ; DEFAULT: [[META0]] = !{i32 0, !"two_blocks_1_instruction"}
 ; DEFAULT: [[META1]] = !{i32 1, !"two_blocks_1_instruction"}
+; DEFAULT: [[META2]] = !{i32 0, !"small_kernel"}
+; DEFAULT: [[META3]] = !{i32 1, !"small_kernel"}
 ;.
 ; ALL: [[META0]] = !{i32 0, !"single_block_4_instructions"}
 ; ALL: [[META1]] = !{i32 1, !"single_block_4_instructions"}
@@ -134,4 +165,6 @@ attributes #0 = { "amdgpu-sqtt-instrument" }
 ; ALL: [[META3]] = !{i32 1, !"single_block_5_instructions"}
 ; ALL: [[META4]] = !{i32 0, !"two_blocks_1_instruction"}
 ; ALL: [[META5]] = !{i32 1, !"two_blocks_1_instruction"}
+; ALL: [[META6]] = !{i32 0, !"small_kernel"}
+; ALL: [[META7]] = !{i32 1, !"small_kernel"}
 ;.
