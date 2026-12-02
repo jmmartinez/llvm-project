@@ -119,11 +119,9 @@ static void assignEventIDs(Module &M, Function &SQTTEventFun) {
 static void removeRedundantEvents(const IntrinsicInst &First,
                                   SmallVectorImpl<sqtt::Event> &Events) {
   // The table base of the first event is the offset in effect when the merged
-  // event starts. Undef means the event is not CU-local.
-  const Value *Base = First.getArgOperand(2);
-  uint32_t IncomingIndex = isa<UndefValue>(Base)
-                               ? sqtt::SectionBase
-                               : cast<ConstantInt>(Base)->getZExtValue();
+  // event starts. sqtt::SectionBase means the event is not CU-local.
+  uint32_t IncomingIndex =
+      cast<ConstantInt>(First.getArgOperand(2))->getZExtValue();
 
   sqtt::EventRecord::simplfy(Events, IncomingIndex);
 }
@@ -211,9 +209,8 @@ static CallInst *insertSetEventTableBase(Instruction &InsertBefore,
   IRBuilder<> Builder(&InsertBefore);
   LLVMContext &C = Builder.getContext();
   Metadata *EventMD = sqtt::Event::setEventTableBase(Index).toMetadata(C);
-  // Undef means non-CU-local, otherwise the table base is 0.
-  Value *Base = IsCULocal ? static_cast<Value *>(Builder.getInt32(0))
-                          : UndefValue::get(Builder.getInt32Ty());
+  // sqtt::SectionBase means non-CU-local, otherwise the table base is 0.
+  Value *Base = Builder.getInt32(IsCULocal ? 0 : sqtt::SectionBase);
   Value *Args[] = {MetadataAsValue::get(C, EventMD),
                    /*ID=*/Builder.getInt32(0), Base, Builder.getTrue()};
   return Builder.CreateIntrinsicWithoutFolding(Intrinsic::amdgcn_sqtt_event,

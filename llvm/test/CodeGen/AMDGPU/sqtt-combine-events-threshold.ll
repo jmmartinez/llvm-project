@@ -116,7 +116,7 @@ define i32 @far_events(i32 %x) {
   ret i32 %a16
 }
 
-declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32, i1)
+declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32 immarg, i1)
 
 !0 = !{i32 0, !"near0"}
 !1 = !{i32 1, !"near1"}

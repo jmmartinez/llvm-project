@@ -12902,11 +12902,11 @@ SDValue SITargetLowering::LowerINTRINSIC_VOID(SDValue Op,
 
   case Intrinsic::amdgcn_sqtt_event: {
     const ConstantSDNode *EventID = cast<ConstantSDNode>(Op.getOperand(3));
-    // An undef table base means the event is not CU-local. Otherwise, the base
-    // is a constant subtracted from the event id to get the logged value.
-    SDValue BaseOp = Op.getOperand(4);
-    bool IsCULocal = !BaseOp.isUndef();
-    const ConstantSDNode *BaseNode = dyn_cast<ConstantSDNode>(BaseOp);
+    // The sqtt::SectionBase table base means the event is not CU-local.
+    // Otherwise, the base is a constant subtracted from the event id to get the
+    // logged value.
+    const ConstantSDNode *BaseNode = cast<ConstantSDNode>(Op.getOperand(4));
+    bool IsCULocal = BaseNode->getZExtValue() != sqtt::SectionBase;
 
     SDValue EventIDTgt =
         DAG.getTargetConstant(EventID->getZExtValue(), DL, MVT::i32);
@@ -12915,7 +12915,7 @@ SDValue SITargetLowering::LowerINTRINSIC_VOID(SDValue Op,
 
     // The absolute id of a non CU-local event is only known at runtime, so it
     // cannot be encoded in s_ttracedata_imm.
-    bool UseImm = BaseNode &&
+    bool UseImm = IsCULocal &&
                   Subtarget->canTraceSQTTEventWithImm(EventID->getZExtValue() -
                                                       BaseNode->getZExtValue());
     SDValue M0Value;
@@ -12949,7 +12949,8 @@ SDValue SITargetLowering::LowerINTRINSIC_VOID(SDValue Op,
           DAG.getNode(ISD::ADD, DL, MVT::i32, CUBaseID,
                       DAG.getConstant(EventID->getZExtValue(), DL, MVT::i32));
     } else {
-      M0Value = DAG.getNode(ISD::SUB, DL, MVT::i32, EventIDTgt, BaseOp);
+      M0Value = DAG.getConstant(
+          EventID->getZExtValue() - BaseNode->getZExtValue(), DL, MVT::i32);
     }
     // SQTT_EVENT_IMM encodes the logged value, it doesn't need the m0 write.
     SDValue M0Chain = UseImm ? Chain : copyToM0(DAG, Chain, DL, M0Value);

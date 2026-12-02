@@ -1761,20 +1761,16 @@ bool AMDGPUInstructionSelector::selectSQTTEvent(MachineInstr &I) const {
   const DebugLoc &DL = I.getDebugLoc();
   int64_t Id = I.getOperand(2).getImm();
 
-  // An undef table base means the event is not CU-local.
+  // The sqtt::SectionBase table base means the event is not CU-local.
   // Otherwise, the base is a value subtracted from the event id to get the
   // logged value.
-  Register BaseReg = I.getOperand(3).getReg();
-  bool IsCULocal = getDefIgnoringCopies(BaseReg, *MRI)->getOpcode() !=
-                   AMDGPU::G_IMPLICIT_DEF;
-
-  std::optional<ValueAndVReg> BaseVal =
-      getIConstantVRegValWithLookThrough(BaseReg, *MRI);
+  uint32_t Base = I.getOperand(3).getImm();
+  bool IsCULocal = Base != sqtt::SectionBase;
 
   // The absolute id of a non CU-local event is only known at runtime, so it
   // cannot be encoded in s_ttracedata_imm.
-  bool UseImm = BaseVal && Subtarget->canTraceSQTTEventWithImm(
-                               Id - BaseVal->Value.getZExtValue());
+  bool UseImm =
+      IsCULocal && Subtarget->canTraceSQTTEventWithImm(Id - uint64_t(Base));
   if (!IsCULocal) {
     // absolute id = event_id + (cu_base - __start___sqtt_events) / ptr_size
     auto SymbolAddress = [&](const Twine &Name) {
@@ -1813,12 +1809,8 @@ bool AMDGPUInstructionSelector::selectSQTTEvent(MachineInstr &I) const {
     }
     BuildMI(BB, &I, DL, TII.get(AMDGPU::COPY), AMDGPU::M0).addReg(AbsoluteID);
   } else if (!UseImm) {
-    Register BaseAdjId = MRI->createVirtualRegister(&AMDGPU::SReg_32RegClass);
-    BuildMI(BB, &I, DL, TII.get(AMDGPU::S_SUB_I32), BaseAdjId)
-        .addImm(Id)
-        .addReg(BaseReg);
     BuildMI(BB, &I, DL, TII.get(AMDGPU::S_MOV_B32), AMDGPU::M0)
-        .addReg(BaseAdjId);
+        .addImm(int32_t(Id - Base));
   }
   BuildMI(BB, &I, DL, TII.get(AMDGPU::SCHED_BARRIER)).addImm(0);
   // The event is traced when the enabled operand is set. It is passed in SCC.
@@ -1830,7 +1822,7 @@ bool AMDGPUInstructionSelector::selectSQTTEvent(MachineInstr &I) const {
   unsigned Opc = UseImm ? AMDGPU::SQTT_EVENT_IMM : AMDGPU::SQTT_EVENT;
   MachineInstrBuilder Event = BuildMI(BB, &I, DL, TII.get(Opc)).addImm(Id);
   if (UseImm)
-    Event.addImm(Id - BaseVal->Value.getZExtValue());
+    Event.addImm(Id - uint64_t(Base));
   BuildMI(BB, &I, DL, TII.get(AMDGPU::SCHED_BARRIER)).addImm(0);
 
   I.eraseFromParent();

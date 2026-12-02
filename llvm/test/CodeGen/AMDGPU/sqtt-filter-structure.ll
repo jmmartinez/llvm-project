@@ -195,7 +195,7 @@ define i32 @two_events(i32 %a) {
   ret i32 %y
 }
 
-declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32, i1)
+declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32 immarg, i1)
 
 !0 = !{i32 0, !"one_event"}
 !1 = !{i32 0, !"two_events"}

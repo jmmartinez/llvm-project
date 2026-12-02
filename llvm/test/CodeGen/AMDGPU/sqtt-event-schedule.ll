@@ -150,7 +150,7 @@ define void @event_in_between_arith(ptr addrspace(1) %p, i32 %a, i32 %b) {
 }
 
 
-declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32, i1)
+declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32 immarg, i1)
 
 !0 = !{i32 0, !"event_after_arith"}
 !1 = !{i32 0, !"event_before_arith"}
