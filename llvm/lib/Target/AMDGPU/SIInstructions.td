@@ -120,6 +120,8 @@ def SIMULATED_TRAP : SPseudoInstSI<(outs), (ins), [(AMDGPUsimulated_trap)],
 def SQTT_EVENT : SPseudoInstSI<(outs), (ins i32imm:$event_id),
                                [], "SQTT_EVENT $event_id"> {
   let hasSideEffects = 1;
+  // Each event id must map to a single s_ttracedata.
+  let isNotDuplicable = 1;
   let Uses = [M0, SCC];
 }
 
@@ -130,6 +132,7 @@ def SQTT_EVENT_IMM : SPseudoInstSI<(outs), (ins i32imm:$event_id,
                                                 i32imm:$logged_value), [],
                                    "SQTT_EVENT_IMM $event_id, $logged_value"> {
   let hasSideEffects = 1;
+  let isNotDuplicable = 1;
   let Uses = [SCC];
   let SubtargetPredicate = isGFX10Plus;
 }
