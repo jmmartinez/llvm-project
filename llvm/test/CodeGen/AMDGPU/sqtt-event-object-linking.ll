@@ -2,7 +2,7 @@
 ; RUN: llc -global-isel=0 -mtriple=amdgpu9.00-amd-amdhsa -mcpu=gfx900 -amdgpu-enable-object-linking < %s | FileCheck --check-prefix=SDAG-CHECK %s
 ; RUN: llc -global-isel=1 -mtriple=amdgpu9.00-amd-amdhsa -mcpu=gfx900 -amdgpu-enable-object-linking < %s | FileCheck --check-prefix=GISEL-CHECK %s
 
-declare void @llvm.amdgcn.sqtt.event(metadata, i32, i32, i1)
+declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32, i1)
 
 define void @sqtt_event(ptr addrspace(1) %out) !dbg !10 {
 ; SDAG-CHECK-LABEL: sqtt_event:
@@ -50,8 +50,8 @@ define void @sqtt_event(ptr addrspace(1) %out) !dbg !10 {
 ; SDAG-CHECK-NEXT:    s_ttracedata
 ; SDAG-CHECK-NEXT:  .LBB0_4:
 ; SDAG-CHECK-NEXT:    ; sched_barrier mask(0x00000000)
-; SDAG-CHECK-NEXT:    v_mov_b32_e32 v2, 2
 ; SDAG-CHECK-NEXT:    .loc 0 45 3 ; sqtt-event-object-linking.ll:45:3
+; SDAG-CHECK-NEXT:    v_mov_b32_e32 v2, 2
 ; SDAG-CHECK-NEXT:    global_store_dword v[0:1], v2, off
 ; SDAG-CHECK-NEXT:    .loc 0 46 3 ; sqtt-event-object-linking.ll:46:3
 ; SDAG-CHECK-NEXT:    s_mov_b32 m0, 0
@@ -132,7 +132,7 @@ define void @sqtt_event(ptr addrspace(1) %out) !dbg !10 {
 ; GISEL-CHECK-NEXT:    s_setpc_b64 s[30:31]
 ; GISEL-CHECK-NEXT:  .Ltmp1:
   store i32 1, ptr addrspace(1) %out, !dbg !11
-  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 poison, i32 0, i1 true), !dbg !12
+  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 0, i32 0, i1 true), !dbg !12
   store i32 2, ptr addrspace(1) %out, !dbg !13
   ret void, !dbg !14
 }

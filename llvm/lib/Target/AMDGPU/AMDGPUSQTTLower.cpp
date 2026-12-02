@@ -215,8 +215,7 @@ static CallInst *insertSetEventTableBase(Instruction &InsertBefore,
   Value *Base = IsCULocal ? static_cast<Value *>(Builder.getInt32(0))
                           : UndefValue::get(Builder.getInt32Ty());
   Value *Args[] = {MetadataAsValue::get(C, EventMD),
-                   PoisonValue::get(Builder.getInt32Ty()), Base,
-                   Builder.getTrue()};
+                   /*ID=*/Builder.getInt32(0), Base, Builder.getTrue()};
   return Builder.CreateIntrinsicWithoutFolding(Intrinsic::amdgcn_sqtt_event,
                                                Args);
 }

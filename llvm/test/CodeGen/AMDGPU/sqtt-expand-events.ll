@@ -99,7 +99,7 @@ define amdgpu_kernel void @one_event(ptr addrspace(1) %p) {
 ; GISEL-GFX10-NEXT:    global_store_dword v1, v0, s[0:1]
 ; GISEL-GFX10-NEXT:    s_endpgm
   store i32 1, ptr addrspace(1) %p
-  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 0, i32 0, i1 true)
   store i32 2, ptr addrspace(1) %p
   ret void
 }
@@ -233,9 +233,9 @@ define amdgpu_kernel void @two_events(ptr addrspace(1) %p) {
 ; GISEL-GFX10-NEXT:    global_store_dword v1, v0, s[0:1]
 ; GISEL-GFX10-NEXT:    s_endpgm
   store i32 1, ptr addrspace(1) %p
-  call void @llvm.amdgcn.sqtt.event(metadata !1, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !1, i32 0, i32 0, i1 true)
   store i32 2, ptr addrspace(1) %p
-  call void @llvm.amdgcn.sqtt.event(metadata !2, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !2, i32 0, i32 0, i1 true)
   store i32 3, ptr addrspace(1) %p
   ret void
 }
@@ -377,7 +377,7 @@ entry:
 
 loop:
   %i = phi i32 [ 0, %entry ], [ %next, %loop ]
-  call void @llvm.amdgcn.sqtt.event(metadata !3, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !3, i32 0, i32 0, i1 true)
   store i32 %i, ptr addrspace(1) %p
   %next = add i32 %i, 1
   %cond = icmp ult i32 %next, %n
@@ -509,14 +509,14 @@ define amdgpu_kernel void @scc_clobbered(ptr addrspace(1) %p, i32 %a, i32 %b) {
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    s_endpgm
 entry:
-  call void @llvm.amdgcn.sqtt.event(metadata !4, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !4, i32 0, i32 0, i1 true)
   %sum = add i32 %a, %b
   store i32 %sum, ptr addrspace(1) %p
-  call void @llvm.amdgcn.sqtt.event(metadata !5, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !5, i32 0, i32 0, i1 true)
   ret void
 }
 
-declare void @llvm.amdgcn.sqtt.event(metadata, i32, i32, i1)
+declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32, i1)
 
 !0 = !{i32 0, !"one_event"}
 !1 = !{i32 0, !"two_events"}

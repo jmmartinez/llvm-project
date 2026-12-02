@@ -25,7 +25,7 @@ entry:
 
 loop:
   %i = phi i32 [ 0, %entry ], [ %i.next, %loop ]
-  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 0, i32 0, i1 true)
   %gep = getelementptr i32, ptr addrspace(1) %p, i32 %i
   store i32 %i, ptr addrspace(1) %gep
   %i.next = add nuw i32 %i, 1
@@ -36,7 +36,7 @@ exit:
   ret void
 }
 
-declare void @llvm.amdgcn.sqtt.event(metadata, i32, i32, i1)
+declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32, i1)
 
 !0 = !{i32 0, !"unroll"}
 ;.

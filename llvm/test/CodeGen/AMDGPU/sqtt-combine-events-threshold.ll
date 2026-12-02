@@ -23,9 +23,9 @@ define i32 @near_events(i32 %x) {
 ; T1000-NEXT:    [[A:%.*]] = add i32 [[X]], 1
 ; T1000-NEXT:    ret i32 [[A]]
 ;
-  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 0, i32 0, i1 true)
   %a = add i32 %x, 1
-  call void @llvm.amdgcn.sqtt.event(metadata !1, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !1, i32 0, i32 0, i1 true)
   ret i32 %a
 }
 
@@ -95,7 +95,7 @@ define i32 @far_events(i32 %x) {
 ; T1000-NEXT:    [[A16:%.*]] = add i32 [[A15]], 1
 ; T1000-NEXT:    ret i32 [[A16]]
 ;
-  call void @llvm.amdgcn.sqtt.event(metadata !2, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !2, i32 0, i32 0, i1 true)
   %a1 = add i32 %x, 1
   %a2 = add i32 %a1, 1
   %a3 = add i32 %a2, 1
@@ -112,11 +112,11 @@ define i32 @far_events(i32 %x) {
   %a14 = add i32 %a13, 1
   %a15 = add i32 %a14, 1
   %a16 = add i32 %a15, 1
-  call void @llvm.amdgcn.sqtt.event(metadata !3, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !3, i32 0, i32 0, i1 true)
   ret i32 %a16
 }
 
-declare void @llvm.amdgcn.sqtt.event(metadata, i32, i32, i1)
+declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32, i1)
 
 !0 = !{i32 0, !"near0"}
 !1 = !{i32 1, !"near1"}

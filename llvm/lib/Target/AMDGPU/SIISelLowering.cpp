@@ -12901,9 +12901,7 @@ SDValue SITargetLowering::LowerINTRINSIC_VOID(SDValue Op,
   }
 
   case Intrinsic::amdgcn_sqtt_event: {
-    const ConstantSDNode *EventID = dyn_cast<ConstantSDNode>(Op.getOperand(3));
-    if (!EventID)
-      return SDValue();
+    const ConstantSDNode *EventID = cast<ConstantSDNode>(Op.getOperand(3));
     // An undef table base means the event is not CU-local. Otherwise, the base
     // is a constant subtracted from the event id to get the logged value.
     SDValue BaseOp = Op.getOperand(4);

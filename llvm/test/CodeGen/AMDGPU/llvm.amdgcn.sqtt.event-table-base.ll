@@ -154,7 +154,7 @@ define amdgpu_kernel void @sqtt_event_table_base() {
   ret void
 }
 
-declare void @llvm.amdgcn.sqtt.event(metadata, i32, i32, i1)
+declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32, i1)
 
 !llvm.sqtt.events = !{!0, !1, !2}
 

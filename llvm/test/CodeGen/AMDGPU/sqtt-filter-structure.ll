@@ -79,7 +79,7 @@ define i32 @one_event(i32 %a) {
 ; GISEL-GFX10-NEXT:    v_mul_lo_u32 v0, v0, 3
 ; GISEL-GFX10-NEXT:    s_setpc_b64 s[30:31]
   %x = add i32 %a, 1
-  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 0, i32 0, i1 true)
   %y = mul i32 %x, 3
   ret i32 %y
 }
@@ -188,14 +188,14 @@ define i32 @two_events(i32 %a) {
 ; GISEL-GFX10-NEXT:    ; sched_barrier mask(0x00000000)
 ; GISEL-GFX10-NEXT:    v_mul_lo_u32 v0, v0, 3
 ; GISEL-GFX10-NEXT:    s_setpc_b64 s[30:31]
-  call void @llvm.amdgcn.sqtt.event(metadata !1, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !1, i32 0, i32 0, i1 true)
   %x = add i32 %a, 1
-  call void @llvm.amdgcn.sqtt.event(metadata !2, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !2, i32 0, i32 0, i1 true)
   %y = mul i32 %x, 3
   ret i32 %y
 }
 
-declare void @llvm.amdgcn.sqtt.event(metadata, i32, i32, i1)
+declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32, i1)
 
 !0 = !{i32 0, !"one_event"}
 !1 = !{i32 0, !"two_events"}

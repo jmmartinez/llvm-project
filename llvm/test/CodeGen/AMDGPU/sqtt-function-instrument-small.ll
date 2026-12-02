@@ -23,11 +23,11 @@ define i32 @single_block_4_instructions(i32 %x) #0 {
 ; ALL-LABEL: define i32 @single_block_4_instructions(
 ; ALL-SAME: i32 [[X:%.*]]) {
 ; ALL-NEXT:  [[ENTRY:.*:]]
-; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META0:![0-9]+]], i32 poison, i32 0, i1 true)
+; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META0:![0-9]+]], i32 0, i32 0, i1 true)
 ; ALL-NEXT:    [[A:%.*]] = add i32 [[X]], 1
 ; ALL-NEXT:    [[B:%.*]] = add i32 [[A]], 1
 ; ALL-NEXT:    [[C:%.*]] = add i32 [[B]], 1
-; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META1:![0-9]+]], i32 poison, i32 0, i1 true)
+; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META1:![0-9]+]], i32 0, i32 0, i1 true)
 ; ALL-NEXT:    ret i32 [[C]]
 ;
 entry:
@@ -41,12 +41,12 @@ define i32 @single_block_5_instructions(i32 %x) #0 {
 ; LIMIT4-LABEL: define i32 @single_block_5_instructions(
 ; LIMIT4-SAME: i32 [[X:%.*]]) {
 ; LIMIT4-NEXT:  [[ENTRY:.*:]]
-; LIMIT4-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META0:![0-9]+]], i32 poison, i32 0, i1 true)
+; LIMIT4-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META0:![0-9]+]], i32 0, i32 0, i1 true)
 ; LIMIT4-NEXT:    [[A:%.*]] = add i32 [[X]], 1
 ; LIMIT4-NEXT:    [[B:%.*]] = add i32 [[A]], 1
 ; LIMIT4-NEXT:    [[C:%.*]] = add i32 [[B]], 1
 ; LIMIT4-NEXT:    [[D:%.*]] = add i32 [[C]], 1
-; LIMIT4-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META1:![0-9]+]], i32 poison, i32 0, i1 true)
+; LIMIT4-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META1:![0-9]+]], i32 0, i32 0, i1 true)
 ; LIMIT4-NEXT:    ret i32 [[D]]
 ;
 ; DEFAULT-LABEL: define i32 @single_block_5_instructions(
@@ -61,12 +61,12 @@ define i32 @single_block_5_instructions(i32 %x) #0 {
 ; ALL-LABEL: define i32 @single_block_5_instructions(
 ; ALL-SAME: i32 [[X:%.*]]) {
 ; ALL-NEXT:  [[ENTRY:.*:]]
-; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META2:![0-9]+]], i32 poison, i32 0, i1 true)
+; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META2:![0-9]+]], i32 0, i32 0, i1 true)
 ; ALL-NEXT:    [[A:%.*]] = add i32 [[X]], 1
 ; ALL-NEXT:    [[B:%.*]] = add i32 [[A]], 1
 ; ALL-NEXT:    [[C:%.*]] = add i32 [[B]], 1
 ; ALL-NEXT:    [[D:%.*]] = add i32 [[C]], 1
-; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META3:![0-9]+]], i32 poison, i32 0, i1 true)
+; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META3:![0-9]+]], i32 0, i32 0, i1 true)
 ; ALL-NEXT:    ret i32 [[D]]
 ;
 entry:
@@ -81,28 +81,28 @@ define i32 @two_blocks_1_instruction(i32 %x) #0 {
 ; LIMIT4-LABEL: define i32 @two_blocks_1_instruction(
 ; LIMIT4-SAME: i32 [[X:%.*]]) {
 ; LIMIT4-NEXT:  [[ENTRY:.*:]]
-; LIMIT4-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META2:![0-9]+]], i32 poison, i32 0, i1 true)
+; LIMIT4-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META2:![0-9]+]], i32 0, i32 0, i1 true)
 ; LIMIT4-NEXT:    br label %[[EXIT:.*]]
 ; LIMIT4:       [[EXIT]]:
-; LIMIT4-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META3:![0-9]+]], i32 poison, i32 0, i1 true)
+; LIMIT4-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META3:![0-9]+]], i32 0, i32 0, i1 true)
 ; LIMIT4-NEXT:    ret i32 [[X]]
 ;
 ; DEFAULT-LABEL: define i32 @two_blocks_1_instruction(
 ; DEFAULT-SAME: i32 [[X:%.*]]) {
 ; DEFAULT-NEXT:  [[ENTRY:.*:]]
-; DEFAULT-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META0:![0-9]+]], i32 poison, i32 0, i1 true)
+; DEFAULT-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META0:![0-9]+]], i32 0, i32 0, i1 true)
 ; DEFAULT-NEXT:    br label %[[EXIT:.*]]
 ; DEFAULT:       [[EXIT]]:
-; DEFAULT-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META1:![0-9]+]], i32 poison, i32 0, i1 true)
+; DEFAULT-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META1:![0-9]+]], i32 0, i32 0, i1 true)
 ; DEFAULT-NEXT:    ret i32 [[X]]
 ;
 ; ALL-LABEL: define i32 @two_blocks_1_instruction(
 ; ALL-SAME: i32 [[X:%.*]]) {
 ; ALL-NEXT:  [[ENTRY:.*:]]
-; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META4:![0-9]+]], i32 poison, i32 0, i1 true)
+; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META4:![0-9]+]], i32 0, i32 0, i1 true)
 ; ALL-NEXT:    br label %[[EXIT:.*]]
 ; ALL:       [[EXIT]]:
-; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META5:![0-9]+]], i32 poison, i32 0, i1 true)
+; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META5:![0-9]+]], i32 0, i32 0, i1 true)
 ; ALL-NEXT:    ret i32 [[X]]
 ;
 entry:
@@ -116,23 +116,23 @@ exit:
 define amdgpu_kernel void @small_kernel(ptr addrspace(1) %p) #0 {
 ; LIMIT4-LABEL: define amdgpu_kernel void @small_kernel(
 ; LIMIT4-SAME: ptr addrspace(1) [[P:%.*]]) {
-; LIMIT4-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META4:![0-9]+]], i32 poison, i32 0, i1 true)
+; LIMIT4-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META4:![0-9]+]], i32 0, i32 0, i1 true)
 ; LIMIT4-NEXT:    store i32 0, ptr addrspace(1) [[P]], align 4
-; LIMIT4-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META5:![0-9]+]], i32 poison, i32 0, i1 true)
+; LIMIT4-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META5:![0-9]+]], i32 0, i32 0, i1 true)
 ; LIMIT4-NEXT:    ret void
 ;
 ; DEFAULT-LABEL: define amdgpu_kernel void @small_kernel(
 ; DEFAULT-SAME: ptr addrspace(1) [[P:%.*]]) {
-; DEFAULT-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META2:![0-9]+]], i32 poison, i32 0, i1 true)
+; DEFAULT-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META2:![0-9]+]], i32 0, i32 0, i1 true)
 ; DEFAULT-NEXT:    store i32 0, ptr addrspace(1) [[P]], align 4
-; DEFAULT-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META3:![0-9]+]], i32 poison, i32 0, i1 true)
+; DEFAULT-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META3:![0-9]+]], i32 0, i32 0, i1 true)
 ; DEFAULT-NEXT:    ret void
 ;
 ; ALL-LABEL: define amdgpu_kernel void @small_kernel(
 ; ALL-SAME: ptr addrspace(1) [[P:%.*]]) {
-; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META6:![0-9]+]], i32 poison, i32 0, i1 true)
+; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META6:![0-9]+]], i32 0, i32 0, i1 true)
 ; ALL-NEXT:    store i32 0, ptr addrspace(1) [[P]], align 4
-; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META7:![0-9]+]], i32 poison, i32 0, i1 true)
+; ALL-NEXT:    call void @llvm.amdgcn.sqtt.event(metadata [[META7:![0-9]+]], i32 0, i32 0, i1 true)
 ; ALL-NEXT:    ret void
 ;
   store i32 0, ptr addrspace(1) %p

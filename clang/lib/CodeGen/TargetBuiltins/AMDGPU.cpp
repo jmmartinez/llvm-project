@@ -43,7 +43,7 @@ static Value *emitSQTTUserEvent(CodeGenFunction &CGF, sqtt::EventType Kind,
   return CGF.Builder.CreateIntrinsic(
       Intrinsic::amdgcn_sqtt_event,
       {MetadataAsValue::get(C, MDNode::get(C, {TypeMD, PayloadMD})),
-       /*ID=*/PoisonValue::get(CGF.Int32Ty),
+       /*ID=*/CGF.Builder.getInt32(0),
        /*Base=*/CGF.Builder.getInt32(0),
        /*Enabled=*/CGF.Builder.getTrue()});
 }

@@ -103,7 +103,7 @@ define void @if_then_else(i1 %cond, ptr addrspace(1) %p) {
   br i1 %cond, label %then, label %else
 
 then:
-  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 poison, i32 0, i1 true)
+  call void @llvm.amdgcn.sqtt.event(metadata !0, i32 0, i32 0, i1 true)
   store i32 1, ptr addrspace(1) %p
   br label %end
 
@@ -115,7 +115,7 @@ end:
   ret void
 }
 
-declare void @llvm.amdgcn.sqtt.event(metadata, i32, i32, i1)
+declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32, i1)
 
 !0 = !{i32 0, !"if_then_else"}
 ;.

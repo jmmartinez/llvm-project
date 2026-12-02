@@ -2114,8 +2114,8 @@ def int_amdgcn_s_ttracedata_imm :
   DefaultAttrsIntrinsic<[], [llvm_i16_ty],
                         [IntrNoMem, IntrHasSideEffects, ImmArg<ArgIndex<0>>]>;
 
-// Arguments: the event metadata, the event id (assigned by the SQTT lowering
-// pass, poison before it), and the event table base. The base is either an
+// Arguments: the event metadata, the event id (an immediate assigned by the
+// SQTT lowering pass, initially 0), and the event table base. The base is either an
 // i32 constant, which is subtracted from the event id to get the logged value,
 // or undef, which means the event is not CU-local and the logged value is the
 // event id relative to the CU base computed at runtime.
@@ -2126,7 +2126,7 @@ def int_amdgcn_s_ttracedata_imm :
 // move across it.
 def int_amdgcn_sqtt_event :
   DefaultAttrsIntrinsic<[], [llvm_metadata_ty, llvm_i32_ty, llvm_i32_ty, llvm_i1_ty],
-                        [IntrInaccessibleMemOnly, IntrConvergent]>;
+                        [IntrInaccessibleMemOnly, IntrConvergent, ImmArg<ArgIndex<1>>]>;
 
 // This is IntrHasSideEffects so it can be used to read cycle counters.
 def int_amdgcn_s_getreg :
