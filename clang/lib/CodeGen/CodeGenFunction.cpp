@@ -1204,7 +1204,7 @@ void CodeGenFunction::StartFunction(GlobalDecl GD, QualType RetTy,
   // The SQTT entry and exit events are inserted by an AMDGPU pass that
   // consumes these attributes: "amdgpu-sqtt-instrument" is handled before
   // inlining and "amdgpu-sqtt-instrument-inlined" after it.
-  if (CGM.getTriple().isAMDGPU() && CurFuncDecl &&
+  if (CGM.getTriple().isAMDGCN() && CurFuncDecl &&
       !CurFuncDecl->hasAttr<NoInstrumentFunctionAttr>()) {
     switch (CGM.getCodeGenOpts().SQTTInstrument) {
     case SQTTInstrumentKind::None:
