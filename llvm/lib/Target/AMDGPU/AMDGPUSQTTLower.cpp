@@ -28,7 +28,6 @@
 #include "llvm/InitializePasses.h"
 #include "llvm/Pass.h"
 #include "llvm/Support/Casting.h"
-#include "llvm/Support/CommandLine.h"
 #include "llvm/Target/AMDGPU/SQTTEvent.h"
 #include <algorithm>
 
@@ -37,46 +36,6 @@
 using namespace llvm;
 
 namespace {
-static cl::opt<unsigned>
-    CombineEventsThreshold("amdgpu-sqtt-combine-events-threshold",
-                           cl::init(4 * TargetTransformInfo::TCC_Basic),
-                           cl::desc("Combine consecutive SQTT events separated "
-                                    "by a latency of at most this threshold."));
-
-// Bit N is set if the waves running on SIMD N execute the SQTT events.
-static cl::opt<uint32_t>
-    SIMDMask("amdgpu-sqtt-simd-mask",
-             cl::init(std::numeric_limits<uint32_t>::max()),
-             cl::desc("Bitmask of the SIMDs whose waves execute the SQTT "
-                      "events (bit N enables SIMD N). Bits above the number "
-                      "of SIMDs are ignored."));
-
-// Bit N is set if the waves that occupy the slot N of their SIMD execute the
-// SQTT events.
-static cl::opt<uint32_t>
-    WaveMask("amdgpu-sqtt-wave-mask",
-             cl::init(std::numeric_limits<uint32_t>::max()),
-             cl::desc("Bitmask of the wave slots whose waves execute the SQTT "
-                      "events (bit N enables slot N). Bits above the number "
-                      "of slots are ignored."));
-
-// Bit N is set if the waves running on the compute unit N (work-group processor
-// N on GFX10+) execute the SQTT events.
-static cl::opt<uint32_t>
-    CUMask("amdgpu-sqtt-cu-mask",
-           cl::init(std::numeric_limits<uint32_t>::max()),
-           cl::desc("Bitmask of the compute units whose waves execute the SQTT "
-                    "events (bit N enables CU N, or WGP N on GFX10+). Bits "
-                    "above the number of CUs are ignored."));
-
-// Bit N is set if the waves of the work-groups that occupy the slot N of their
-// compute unit execute the SQTT events.
-static cl::opt<uint32_t>
-    WGMask("amdgpu-sqtt-wg-mask",
-           cl::init(std::numeric_limits<uint32_t>::max()),
-           cl::desc("Bitmask of the work-group slots whose waves execute the "
-                    "SQTT events (bit N enables slot N). Bits above the "
-                    "number of slots are ignored."));
 
 auto intrinsic_users(Function &F) {
   return map_range(F.users(), CastTo<IntrinsicInst>);
@@ -126,7 +85,12 @@ static void removeRedundantEvents(const IntrinsicInst &First,
   sqtt::EventRecord::simplfy(Events, IncomingIndex);
 }
 
-static void combineEvents(const TargetMachine &TM, Function &SQTTEventFun) {
+static void combineEvents(const AMDGPUTargetMachine &TM,
+                          Function &SQTTEventFun) {
+  // The option is in units of TCC_Basic; convert it to the cost domain.
+  const InstructionCost CombineEventsThreshold =
+      TM.getCLOpts().sqtt_combine_events_threshold *
+      TargetTransformInfo::TCC_Basic;
   LLVMContext &C = SQTTEventFun.getContext();
   MapVector<BasicBlock *, unsigned> IntrinsicBlocks;
   for (IntrinsicInst *II : intrinsic_users(SQTTEventFun))
@@ -179,7 +143,7 @@ static void combineEvents(const TargetMachine &TM, Function &SQTTEventFun) {
            Latency < CombineEventsThreshold && It != End; ++It) {
         const Instruction &I = *It;
         if (isEventFence(I))
-          Latency = CombineEventsThreshold.getValue();
+          Latency = CombineEventsThreshold;
         else
           Latency +=
               TTI.getInstructionCost(&*It, TargetTransformInfo::TCK_Latency);
@@ -276,7 +240,7 @@ static Value *createHWMask(IRBuilder<> &Builder, unsigned HWRegEncoding,
                            uint32_t Mask) {
   // Computes (e.g. for SIMD_ID):
   //   %simd = call i32 @llvm.amdgcn.s.getreg(<SIMD_ID field>)
-  //   %mask = lshr SIMDMask, %simd  (the lowest bit contains the condition)
+  //   %mask = lshr <SIMD mask>, %simd  (the lowest bit contains the condition)
   auto [HwregId, Offset, Width] =
       AMDGPU::Hwreg::HwregEncoding::decode(HWRegEncoding);
   unsigned MaxHWReg = 1u << Width;
@@ -295,11 +259,12 @@ static Value *createHWMask(IRBuilder<> &Builder, unsigned HWRegEncoding,
 }
 
 static Value *createCondition(IRBuilder<> &Builder, const GCNSubtarget &ST) {
+  const AMDGPUOptions &CLOpts = ST.getCLOpts();
   const std::pair<unsigned, uint32_t> Filters[] = {
-      {ST.getSIMDIdHwregEncoding(), SIMDMask},
-      {ST.getWaveIdHwregEncoding(), WaveMask},
-      {ST.getCUIdHwregEncoding(), CUMask},
-      {ST.getWGIdHwregEncoding(), WGMask},
+      {ST.getSIMDIdHwregEncoding(), CLOpts.sqtt_simd_mask},
+      {ST.getWaveIdHwregEncoding(), CLOpts.sqtt_wave_mask},
+      {ST.getCUIdHwregEncoding(), CLOpts.sqtt_cu_mask},
+      {ST.getWGIdHwregEncoding(), CLOpts.sqtt_wg_mask},
   };
 
   Value *Bit = Builder.getInt32(1);
@@ -314,7 +279,8 @@ static Value *createCondition(IRBuilder<> &Builder, const GCNSubtarget &ST) {
   return Builder.CreateICmpNE(Bit, Builder.getInt32(0), "sqtt.enabled");
 }
 
-static void addFilterConditions(const TargetMachine &TM, Function &Intrinsic) {
+static void addFilterConditions(const AMDGPUTargetMachine &TM,
+                                Function &Intrinsic) {
   DenseMap<Function *, Value *> Conditions;
   for (IntrinsicInst *II : intrinsic_users(Intrinsic)) {
     Function *F = II->getFunction();
@@ -330,7 +296,7 @@ static void addFilterConditions(const TargetMachine &TM, Function &Intrinsic) {
   }
 }
 
-static bool run(Module &M, const TargetMachine &TM) {
+static bool run(Module &M, const AMDGPUTargetMachine &TM) {
   Function *Intrinsic =
       M.getFunction(Intrinsic::getName(Intrinsic::amdgcn_sqtt_event));
 
@@ -340,7 +306,7 @@ static bool run(Module &M, const TargetMachine &TM) {
   if (AMDGPUTargetMachine::EnableObjectLinking)
     insertCUBoundaryEvents(M);
 
-  if (CombineEventsThreshold > 0)
+  if (TM.getCLOpts().sqtt_combine_events_threshold > 0)
     combineEvents(TM, *Intrinsic);
   assignEventIDs(M, *Intrinsic);
   addFilterConditions(TM, *Intrinsic);

@@ -28,6 +28,8 @@
 //===----------------------------------------------------------------------===//
 
 #include "AMDGPU.h"
+#include "AMDGPUSubtarget.h"
+#include "AMDGPUTargetMachine.h"
 #include "AMDGPUUnifyDivergentExitNodes.h"
 #include "Utils/AMDGPUBaseInfo.h"
 #include "llvm/Analysis/DomTreeUpdater.h"
@@ -42,18 +44,12 @@
 #include "llvm/IR/IntrinsicsAMDGPU.h"
 #include "llvm/IR/Metadata.h"
 #include "llvm/InitializePasses.h"
-#include "llvm/Support/CommandLine.h"
+#include "llvm/Option/LibraryOptions.h"
 #include "llvm/Target/AMDGPU/SQTTEvent.h"
 
 using namespace llvm;
 
 #define DEBUG_TYPE "amdgpu-sqtt-function-instrument"
-
-static cl::opt<unsigned> SmallFunctionMaxInstructions(
-    "amdgpu-sqtt-function-instrument-small-function-limit",
-    cl::desc("Do not instrument the functions with a single block and at most "
-             "this number of instructions (0 instruments all of them)"),
-    cl::init(64), cl::Hidden);
 
 namespace {
 
@@ -125,7 +121,11 @@ static bool run(Function &F, bool PostInlining, const TargetTransformInfo &TTI,
   // where they get in the way of optimizations. Kernels are never inlined, so
   // they are always instrumented.
   if (!AMDGPU::isKernel(F) && F.size() == 1 &&
-      F.getInstructionCount() <= SmallFunctionMaxInstructions)
+      F.getInstructionCount() <=
+          F.getContext()
+              .getLibraryOptions()
+              .get<AMDGPUOptions>()
+              .sqtt_function_instrument_small_function_limit)
     return true;
 
   // A musttail call must stay next to its return, and a return that is

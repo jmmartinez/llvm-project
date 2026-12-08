@@ -169,6 +169,30 @@ defm : BoolField<"amdgpu-any-address-space-out-arguments", "false",
 defm : ValueField<"amdgpu-max-return-arg-num-regs", "unsigned", "16",
   "Approximately limit number of return registers for replacing out arguments">;
 
+// AMDGPUSQTTFunctionInstrument.cpp
+defm : ValueField<"amdgpu-sqtt-function-instrument-small-function-limit", "unsigned", "64",
+  "Do not instrument the functions with a single block and at most this number of instructions (0 instruments all of them)">;
+
+// AMDGPUSQTTLower.cpp
+// The threshold is in units of TargetTransformInfo::TCC_Basic.
+defm : ValueField<"amdgpu-sqtt-combine-events-threshold", "unsigned", "4",
+  "Combine consecutive SQTT events separated by a latency of at most this threshold (in units of TCC_Basic)">;
+// Bit N is set if the waves running on the compute unit N (work-group processor
+// N on GFX10+) execute the SQTT events.
+defm : ValueField<"amdgpu-sqtt-cu-mask", "uint32_t", "UINT32_MAX",
+  "Bitmask of the compute units whose waves execute the SQTT events (bit N enables CU N, or WGP N on GFX10+). Bits above the number of CUs are ignored">;
+// Bit N is set if the waves running on SIMD N execute the SQTT events.
+defm : ValueField<"amdgpu-sqtt-simd-mask", "uint32_t", "UINT32_MAX",
+  "Bitmask of the SIMDs whose waves execute the SQTT events (bit N enables SIMD N). Bits above the number of SIMDs are ignored">;
+// Bit N is set if the waves that occupy the slot N of their SIMD execute the
+// SQTT events.
+defm : ValueField<"amdgpu-sqtt-wave-mask", "uint32_t", "UINT32_MAX",
+  "Bitmask of the wave slots whose waves execute the SQTT events (bit N enables slot N). Bits above the number of slots are ignored">;
+// Bit N is set if the waves of the work-groups that occupy the slot N of their
+// compute unit execute the SQTT events.
+defm : ValueField<"amdgpu-sqtt-wg-mask", "uint32_t", "UINT32_MAX",
+  "Bitmask of the work-group slots whose waves execute the SQTT events (bit N enables slot N). Bits above the number of slots are ignored">;
+
 // AMDGPUSetWavePriority.cpp
 defm : ValueField<"amdgpu-set-wave-priority-valu-insts-threshold", "unsigned", "100",
   "VALU instruction count threshold for adjusting wave priority">;
