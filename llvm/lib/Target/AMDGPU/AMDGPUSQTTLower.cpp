@@ -15,20 +15,23 @@
 #include "GCNSubtarget.h"
 #include "llvm/ADT/MapVector.h"
 #include "llvm/ADT/STLExtras.h"
-#include "llvm/ADT/SetVector.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/CodeGen/TargetPassConfig.h"
 #include "llvm/IR/ConstantRange.h"
 #include "llvm/IR/Constants.h"
+#include "llvm/IR/GlobalValue.h"
+#include "llvm/IR/GlobalVariable.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/IntrinsicsAMDGPU.h"
+#include "llvm/IR/Module.h"
 #include "llvm/IR/PassManager.h"
 #include "llvm/InitializePasses.h"
 #include "llvm/Pass.h"
 #include "llvm/Support/Casting.h"
 #include "llvm/Target/AMDGPU/SQTTEvent.h"
+#include "llvm/Transforms/Utils/ModuleUtils.h"
 #include <algorithm>
 
 #define DEBUG_TYPE "amdgpu-sqtt-lower"
@@ -58,21 +61,138 @@ static MDNode *getEventMetadata(const Instruction &I) {
       cast<MetadataAsValue>(II->getArgOperand(0))->getMetadata());
 }
 
-static void assignEventIDs(Module &M, Function &SQTTEventFun) {
+// Place GV in the section \p Name as a non-allocatable section (no SHF_ALLOC,
+// SHF_WRITE, ...): !metadata_section_kind makes the section kind 'metadata'.
+static void setMetadataSection(GlobalVariable &GV, Twine Name) {
+  GV.setSection(Name.str());
+  GV.setMetadata(LLVMContext::MD_metadata_section_kind,
+                 MDNode::get(GV.getContext(), {}));
+}
+
+static SmallVector<sqtt::EventRecord> assignEventIDs(Module &M,
+                                                     Function &SQTTEventFun) {
   FunctionType *FT = SQTTEventFun.getFunctionType();
   Type *IdTy = FT->getParamType(1);
 
-  NamedMDNode *EventsMD = M.getOrInsertNamedMetadata(sqtt::EventsTableMetadata);
+  SmallVector<sqtt::EventRecord> Records;
 
   for (IntrinsicInst *II : intrinsic_users(SQTTEventFun)) {
     Use &EventIdOperand = II->getArgOperandUse(1);
-    EventIdOperand.set(ConstantInt::get(IdTy, EventsMD->getNumOperands()));
-    EventsMD->addOperand(getEventMetadata(*II));
+    EventIdOperand.set(ConstantInt::get(IdTy, Records.size()));
+    Records.push_back(sqtt::EventRecord::fromMetadata(getEventMetadata(*II)));
 
     // Later transforms must not create copies of the event, which would
     // break the event ID uniqueness.
     II->setCannotDuplicate();
   }
+
+  return Records;
+}
+
+static bool
+needsEventTableSection(const SmallVectorImpl<sqtt::EventRecord> &Records) {
+  for (const sqtt::EventRecord &Record : Records)
+    for (const sqtt::Event &Event : Record.events())
+      if (Event.isSetEventTableBase() && Event.getIndex() == sqtt::SectionBase)
+        return true;
+  return false;
+}
+
+static void
+materializeEventTable(Module &M,
+                      const SmallVectorImpl<sqtt::EventRecord> &Records) {
+  LLVMContext &C = M.getContext();
+  const DataLayout &DL = M.getDataLayout();
+
+  Type *I16 = IntegerType::get(C, 16);
+  Type *I32 = IntegerType::get(C, 32);
+  Type *Pointer = PointerType::get(C, 0);
+
+  unsigned PointerSize = DL.getTypeAllocSize(Pointer).getFixedValue();
+
+  SmallVector<Constant *> RecordGVs;
+  StringMap<GlobalVariable *> Strings;
+
+  ArrayType *TableTy = ArrayType::get(Pointer, Records.size());
+  GlobalVariable *EventTable = new GlobalVariable(
+      M, TableTy, true, GlobalValue::PrivateLinkage, PoisonValue::get(TableTy),
+      sqtt::EventsTableCUStart, nullptr, llvm::GlobalValue::NotThreadLocal, 0);
+  EventTable->setAlignment(Align(1));
+  setMetadataSection(*EventTable, sqtt::EventsTableSection);
+  appendToUsed(M, {EventTable});
+
+  // Declaration of the linker-defined symbol that marks the start of the
+  // sqtt::EventsTableSection section.
+  GlobalVariable *SectionBaseGV = nullptr;
+  if (needsEventTableSection(Records)) {
+    SectionBaseGV = new GlobalVariable(
+        M, Pointer, /*isConstant=*/false, GlobalValue::ExternalLinkage, nullptr,
+        Twine("__start_") + sqtt::EventsTableSection, nullptr,
+        GlobalValue::NotThreadLocal, 0);
+    SectionBaseGV->setVisibility(GlobalValue::HiddenVisibility);
+    setMetadataSection(*SectionBaseGV, sqtt::EventsTableSection);
+  }
+
+  for (auto [Id, Record] : enumerate(Records)) {
+    // emit {ptr to label, i16 count, [type, payload_string]+}
+
+    // Label is a pointer to the start of the event record. This is emitted by
+    // the backend.
+    GlobalVariable *Label = new GlobalVariable(
+        M, Pointer, true, GlobalValue::AvailableExternallyLinkage,
+        PoisonValue::get(Pointer), ".Lsqtt_event." + Twine(Id), nullptr,
+        llvm::GlobalValue::NotThreadLocal, 0);
+
+    Constant *Count = ConstantInt::get(I16, Record.size());
+
+    SmallVector<Constant *> Fields = {Label, Count};
+    for (const sqtt::Event &Event : Record.events()) {
+      Constant *EventType =
+          ConstantInt::get(I16, static_cast<uint16_t>(Event.getType()));
+      Fields.push_back(EventType);
+
+      if (Event.isSetEventTableBase()) {
+        if (Event.getIndex() == sqtt::SectionBase) {
+          // The start of the whole (linked) event table section: the linker
+          // defines __start_<section> for sections with a C identifier name.
+          Fields.push_back(SectionBaseGV);
+        } else {
+          Fields.push_back(ConstantExpr::getPtrAdd(
+              EventTable,
+              ConstantInt::get(I32, PointerSize * Event.getIndex())));
+        }
+      } else {
+        auto [It, Inserted] = Strings.try_emplace(Event.getPayload(), nullptr);
+        if (Inserted) {
+          Constant *StrConst = ConstantDataArray::getString(
+              M.getContext(), Event.getPayload(), true);
+          GlobalVariable *PayloadGV = new GlobalVariable(
+              M, StrConst->getType(), true, GlobalValue::PrivateLinkage,
+              StrConst, "sqtt.str" + Twine(Strings.size()), nullptr,
+              llvm::GlobalValue::NotThreadLocal, 0);
+          PayloadGV->setUnnamedAddr(GlobalValue::UnnamedAddr::Global);
+          setMetadataSection(*PayloadGV, sqtt::DataStringsSection);
+          It->second = PayloadGV;
+        }
+
+        GlobalVariable *Payload = It->second;
+        Fields.push_back(Payload);
+      }
+    }
+
+    Constant *RecordInit = ConstantStruct::getAnon(Fields, true);
+    GlobalVariable *RecordGV = new GlobalVariable(
+        M, RecordInit->getType(), true, GlobalValue::PrivateLinkage, RecordInit,
+        "sqtt.record." + Twine(Id), nullptr, llvm::GlobalValue::NotThreadLocal,
+        0);
+    RecordGV->setAlignment(Align(1));
+    setMetadataSection(*RecordGV, sqtt::DataTableSectionPrefix +
+                                      Twine(sqtt::FormatVersion));
+    RecordGVs.push_back(RecordGV);
+  }
+
+  Constant *Init = ConstantArray::get(TableTy, RecordGVs);
+  EventTable->setInitializer(Init);
 }
 
 static void removeRedundantEvents(const IntrinsicInst &First,
@@ -308,7 +428,8 @@ static bool run(Module &M, const AMDGPUTargetMachine &TM) {
 
   if (TM.getCLOpts().sqtt_combine_events_threshold > 0)
     combineEvents(TM, *Intrinsic);
-  assignEventIDs(M, *Intrinsic);
+  SmallVector<sqtt::EventRecord> Records = assignEventIDs(M, *Intrinsic);
+  materializeEventTable(M, Records);
   addFilterConditions(TM, *Intrinsic);
   return true;
 }

@@ -156,6 +156,10 @@ define amdgpu_kernel void @sqtt_event_table_base() {
 
 declare void @llvm.amdgcn.sqtt.event(metadata, i32 immarg, i32 immarg, i1)
 
+; The test starts after amdgpu-sqtt-lower, which would create this table. Its
+; presence enables the expansion of the events and defines the CU table base.
+@sqtt_events_cu_base = private constant [3 x ptr] zeroinitializer, section "__sqtt_events"
+
 !llvm.sqtt.events = !{!0, !1, !2}
 
 !0 = !{i32 4, i32 0}
