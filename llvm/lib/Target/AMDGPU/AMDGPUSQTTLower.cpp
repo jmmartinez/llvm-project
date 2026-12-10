@@ -113,6 +113,9 @@ materializeEventTable(Module &M,
   SmallVector<Constant *> RecordGVs;
   StringMap<GlobalVariable *> Strings;
 
+  const std::string DataSectionName =
+      (sqtt::DataTableSectionPrefix + Twine(sqtt::FormatVersion)).str();
+
   ArrayType *TableTy = ArrayType::get(Pointer, Records.size());
   GlobalVariable *EventTable = new GlobalVariable(
       M, TableTy, true, GlobalValue::PrivateLinkage, PoisonValue::get(TableTy),
@@ -171,7 +174,7 @@ materializeEventTable(Module &M,
               StrConst, "sqtt.str" + Twine(Strings.size()), nullptr,
               llvm::GlobalValue::NotThreadLocal, 0);
           PayloadGV->setUnnamedAddr(GlobalValue::UnnamedAddr::Global);
-          setMetadataSection(*PayloadGV, sqtt::DataStringsSection);
+          setMetadataSection(*PayloadGV, DataSectionName);
           It->second = PayloadGV;
         }
 
@@ -185,9 +188,7 @@ materializeEventTable(Module &M,
         M, RecordInit->getType(), true, GlobalValue::PrivateLinkage, RecordInit,
         "sqtt.record." + Twine(Id), nullptr, llvm::GlobalValue::NotThreadLocal,
         0);
-    RecordGV->setAlignment(Align(1));
-    setMetadataSection(*RecordGV, sqtt::DataTableSectionPrefix +
-                                      Twine(sqtt::FormatVersion));
+    setMetadataSection(*RecordGV, DataSectionName);
     RecordGVs.push_back(RecordGV);
   }
 

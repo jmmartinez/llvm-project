@@ -1039,10 +1039,9 @@ typedef enum amd_comgr_sqtt_event_info_s {
 /**
  * @brief Create an SQTT event table from an executable.
  *
- * The executable must contain the @c __sqtt_events, @c __sqtt_data_v<N> and
- * @c __sqtt_data_str sections of a supported format version. A missing
- * section, an unsupported version and malformed contents are not reported
- * differently.
+ * The executable must contain the @c __sqtt_events and @c __sqtt_data_v<N>
+ * sections of a supported format version. A missing section, an unsupported
+ * version and malformed contents are not reported differently.
  *
  * @p data must not be released or modified before the table is destroyed.
  *
