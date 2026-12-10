@@ -283,7 +283,7 @@ sqtt::parseBinarySQTTRecords(const object::ObjectFile &O) {
   if (O.getArch() != Triple::amdgpu)
     return makeError("SQTT is only supported for AMDGPU targets");
 
-  std::optional<object::SectionRef> Events, DataStr;
+  std::optional<object::SectionRef> Events;
   // The data section is named after the format version of its records.
   SmallVector<object::SectionRef, 1> Data;
   for (const object::SectionRef &Section : O.sections()) {
@@ -293,8 +293,6 @@ sqtt::parseBinarySQTTRecords(const object::ObjectFile &O) {
 
     if (*SectionName == sqtt::EventsTableSection)
       Events = Section;
-    else if (*SectionName == sqtt::DataStringsSection)
-      DataStr = Section;
     else if (SectionName->starts_with(sqtt::DataTableSectionPrefix))
       Data.push_back(Section);
   }
@@ -307,10 +305,6 @@ sqtt::parseBinarySQTTRecords(const object::ObjectFile &O) {
 
   if (Data.empty())
     return makeError("SQTT section " + Twine(sqtt::DataTableSectionPrefix) +
-                     " not found");
-
-  if (!DataStr)
-    return makeError("SQTT section " + Twine(sqtt::DataStringsSection) +
                      " not found");
 
   if (!Events)
@@ -336,10 +330,6 @@ sqtt::parseBinarySQTTRecords(const object::ObjectFile &O) {
       SectionInfo::get(Data.front(), *DataSectionName);
   if (!DataInfo)
     return DataInfo.takeError();
-  Expected<SectionInfo> DataStringsInfo =
-      SectionInfo::get(*DataStr, sqtt::DataStringsSection);
-  if (!DataStringsInfo)
-    return DataStringsInfo.takeError();
 
   if (EventsInfo->size() % 8 != 0)
     return makeError("SQTT section " + Twine(sqtt::EventsTableSection) +
@@ -380,10 +370,10 @@ sqtt::parseBinarySQTTRecords(const object::ObjectFile &O) {
         return makeError("Invalid SQTT event type " + Twine(EventType));
       uint64_t Payload = DataInfo->readPointer(EventDataAddress + 2);
       if (sqtt::Event::hasStringPayload(*EventTypeOpt)) {
-        if (!DataStringsInfo->contains(Payload))
+        if (!DataInfo->contains(Payload))
           return makeError("SQTT string payload " + Twine(Payload) +
-                           " is outside __sqtt_data_str");
-        StringRef PayloadStr = DataStringsInfo->contentsFrom(Payload);
+                           " is outside " + *DataSectionName);
+        StringRef PayloadStr = DataInfo->contentsFrom(Payload);
         size_t End = PayloadStr.find('\0');
         if (End == StringRef::npos)
           return makeError("SQTT string payload " + Twine(Payload) +

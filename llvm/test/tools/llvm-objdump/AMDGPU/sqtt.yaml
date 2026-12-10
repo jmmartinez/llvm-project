@@ -40,11 +40,6 @@
 
 # NO-SECTIONS: warning: '[[FILE]]': SQTT section __sqtt_data_v not found
 
-# RUN: yaml2obj %t/elf-amdgpu-no-str.yaml -o %t/elf-amdgpu-no-str.o
-# RUN: llvm-objdump --sqtt %t/elf-amdgpu-no-str.o 2>&1 | FileCheck %s --check-prefix=NO-STR -DFILE=%t/elf-amdgpu-no-str.o --implicit-check-not=warning
-
-# NO-STR: warning: '[[FILE]]': SQTT section __sqtt_data_str not found
-
 ## Check that --sqtt decodes a record from raw section contents. The section
 ## addresses are 0, so the pointers are offsets into their target section.
 
@@ -68,7 +63,7 @@
 # RUN: yaml2obj %t/elf-amdgpu-contents.yaml -DEVENTS=00000000 -o %t/bad.o
 # RUN: llvm-objdump --sqtt %t/bad.o 2>&1 | FileCheck %s --check-prefix=BAD -DFILE=%t/bad.o -DMSG="SQTT section __sqtt_events size is not a multiple of 8"
 
-# RUN: yaml2obj %t/elf-amdgpu-contents.yaml -DEVENTS=1400000000000000 -o %t/bad.o
+# RUN: yaml2obj %t/elf-amdgpu-contents.yaml -DEVENTS=6400000000000000 -o %t/bad.o
 # RUN: llvm-objdump --sqtt %t/bad.o 2>&1 | FileCheck %s --check-prefix=BAD -DFILE=%t/bad.o -DMSG="SQTT record ID 0 points outside the data section"
 
 # RUN: yaml2obj %t/elf-amdgpu-contents.yaml -DCOUNT=0200 -o %t/bad.o
@@ -77,11 +72,11 @@
 # RUN: yaml2obj %t/elf-amdgpu-contents.yaml -DTYPE=0900 -o %t/bad.o
 # RUN: llvm-objdump --sqtt %t/bad.o 2>&1 | FileCheck %s --check-prefix=BAD -DFILE=%t/bad.o -DMSG="Invalid SQTT event type 9"
 
-# RUN: yaml2obj %t/elf-amdgpu-contents.yaml -DPAYLOAD=0400000000000000 -o %t/bad.o
-# RUN: llvm-objdump --sqtt %t/bad.o 2>&1 | FileCheck %s --check-prefix=BAD -DFILE=%t/bad.o -DMSG="SQTT string payload 4 is outside __sqtt_data_str"
+# RUN: yaml2obj %t/elf-amdgpu-contents.yaml -DPAYLOAD=6400000000000000 -o %t/bad.o
+# RUN: llvm-objdump --sqtt %t/bad.o 2>&1 | FileCheck %s --check-prefix=BAD -DFILE=%t/bad.o -DMSG="SQTT string payload 100 is outside __sqtt_data_v1"
 
 # RUN: yaml2obj %t/elf-amdgpu-contents.yaml -DSTR=666F6F -o %t/bad.o
-# RUN: llvm-objdump --sqtt %t/bad.o 2>&1 | FileCheck %s --check-prefix=BAD -DFILE=%t/bad.o -DMSG="SQTT string payload 0 is not null-terminated"
+# RUN: llvm-objdump --sqtt %t/bad.o 2>&1 | FileCheck %s --check-prefix=BAD -DFILE=%t/bad.o -DMSG="SQTT string payload 20 is not null-terminated"
 
 # RUN: yaml2obj %t/elf-amdgpu-contents.yaml -DTYPE=0400 -DPAYLOAD=0400000000000000 -o %t/bad.o
 # RUN: llvm-objdump --sqtt %t/bad.o 2>&1 | FileCheck %s --check-prefix=BAD -DFILE=%t/bad.o -DMSG="SQTT event table base 4 is not an entry of __sqtt_events"
@@ -121,9 +116,6 @@ Sections:
     Type:     SHT_PROGBITS
   - Name:     __sqtt_data_v[[VERSION=1]]
     Type:     SHT_PROGBITS
-  - Name:     __sqtt_data_str
-    Type:     SHT_PROGBITS
-    Flags:    [ SHF_MERGE, SHF_STRINGS ]
 
 #--- elf-amdgpu-two-versions.yaml
 --- !ELF
@@ -140,9 +132,6 @@ Sections:
     Type:     SHT_PROGBITS
   - Name:     __sqtt_data_v99
     Type:     SHT_PROGBITS
-  - Name:     __sqtt_data_str
-    Type:     SHT_PROGBITS
-    Flags:    [ SHF_MERGE, SHF_STRINGS ]
 
 #--- elf-amdgpu-no-sections.yaml
 --- !ELF
@@ -153,22 +142,9 @@ FileHeader:
   Machine:    EM_AMDGPU
   Flags:      [ EF_AMDGPU_MACH_AMDGCN_GFX900 ]
 
-#--- elf-amdgpu-no-str.yaml
---- !ELF
-FileHeader:
-  Class:      ELFCLASS64
-  Data:       ELFDATA2LSB
-  Type:       ET_REL
-  Machine:    EM_AMDGPU
-  Flags:      [ EF_AMDGPU_MACH_AMDGCN_GFX900 ]
-Sections:
-  - Name:     __sqtt_events
-    Type:     SHT_PROGBITS
-  - Name:     __sqtt_data_v1
-    Type:     SHT_PROGBITS
-
 #--- elf-amdgpu-contents.yaml
-## One record: {pc 0x10, count, [type, payload]}.
+## One record {pc 0x10, count, [type, payload]} followed by its string payload,
+## which is at offset 20 of the data section.
 --- !ELF
 FileHeader:
   Class:      ELFCLASS64
@@ -182,11 +158,7 @@ Sections:
     Content:  "[[EVENTS=0000000000000000]]"
   - Name:     __sqtt_data_v1
     Type:     SHT_PROGBITS
-    Content:  "1000000000000000[[COUNT=0100]][[TYPE=0200]][[PAYLOAD=0000000000000000]]"
-  - Name:     __sqtt_data_str
-    Type:     SHT_PROGBITS
-    Flags:    [ SHF_MERGE, SHF_STRINGS ]
-    Content:  "[[STR=666F6F00]]"
+    Content:  "1000000000000000[[COUNT=0100]][[TYPE=0200]][[PAYLOAD=1400000000000000]][[STR=666F6F00]]"
 
 #--- elf-amdgpu-nobits.yaml
 --- !ELF
@@ -202,9 +174,6 @@ Sections:
   - Name:     __sqtt_data_v1
     Type:     SHT_NOBITS
     Size:     8
-  - Name:     __sqtt_data_str
-    Type:     SHT_PROGBITS
-    Flags:    [ SHF_MERGE, SHF_STRINGS ]
 
 #--- elf-x86.yaml
 --- !ELF
