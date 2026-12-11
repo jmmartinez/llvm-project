@@ -23,7 +23,7 @@
 #include <optional>
 
 using namespace llvm;
-using namespace llvm::sqtt;
+using namespace llvm::AMDGPU::SQTT;
 
 // Relocatable objects store pointer fields as R_AMDGPU_ABS64 addends. Those
 // relocations live in a separate section. A linked image already has the
@@ -135,7 +135,7 @@ public:
 };
 
 Expected<std::vector<BinarySQTTRecord>>
-sqtt::parseBinarySQTTRecords(const object::ObjectFile &O) {
+AMDGPU::SQTT::parseBinarySQTTRecords(const object::ObjectFile &O) {
   if (!O.isELF())
     return makeError("SQTT is currently only supported for ELF targets");
 
@@ -150,9 +150,9 @@ sqtt::parseBinarySQTTRecords(const object::ObjectFile &O) {
     if (!SectionName)
       return SectionName.takeError();
 
-    if (*SectionName == sqtt::EventsTableSection)
+    if (*SectionName == AMDGPU::SQTT::EventsTableSection)
       Events = Section;
-    else if (SectionName->starts_with(sqtt::DataTableSectionPrefix))
+    else if (SectionName->starts_with(AMDGPU::SQTT::DataTableSectionPrefix))
       Data.push_back(Section);
   }
 
@@ -160,14 +160,15 @@ sqtt::parseBinarySQTTRecords(const object::ObjectFile &O) {
   // data section per version.
   if (Data.size() > 1)
     return makeError("multiple SQTT sections " +
-                     Twine(sqtt::DataTableSectionPrefix));
+                     Twine(AMDGPU::SQTT::DataTableSectionPrefix));
 
   if (Data.empty())
-    return makeError("SQTT section " + Twine(sqtt::DataTableSectionPrefix) +
+    return makeError("SQTT section " +
+                     Twine(AMDGPU::SQTT::DataTableSectionPrefix) +
                      " not found");
 
   if (!Events)
-    return makeError("SQTT section " + Twine(sqtt::EventsTableSection) +
+    return makeError("SQTT section " + Twine(AMDGPU::SQTT::EventsTableSection) +
                      " not found");
 
   auto DataSectionName = Data.front().getName();
@@ -175,14 +176,15 @@ sqtt::parseBinarySQTTRecords(const object::ObjectFile &O) {
     return DataSectionName.takeError();
 
   StringRef VersionStr = *DataSectionName;
-  VersionStr.consume_front(sqtt::DataTableSectionPrefix);
+  VersionStr.consume_front(AMDGPU::SQTT::DataTableSectionPrefix);
   uint32_t Version;
-  if (VersionStr.getAsInteger(10, Version) || Version != sqtt::FormatVersion)
+  if (VersionStr.getAsInteger(10, Version) ||
+      Version != AMDGPU::SQTT::FormatVersion)
     return makeError("SQTT section " + *DataSectionName +
                      " has an unsupported format version");
 
   Expected<SectionInfo> EventsInfo =
-      SectionInfo::get(*Events, sqtt::EventsTableSection);
+      SectionInfo::get(*Events, AMDGPU::SQTT::EventsTableSection);
   if (!EventsInfo)
     return EventsInfo.takeError();
   Expected<SectionInfo> DataInfo =
@@ -191,12 +193,12 @@ sqtt::parseBinarySQTTRecords(const object::ObjectFile &O) {
     return DataInfo.takeError();
 
   if (EventsInfo->size() % 8 != 0)
-    return makeError("SQTT section " + Twine(sqtt::EventsTableSection) +
+    return makeError("SQTT section " + Twine(AMDGPU::SQTT::EventsTableSection) +
                      " size is not a multiple of 8");
 
   // Record IDs and table base indices are 32-bit.
   if (EventsInfo->size() / 8 > std::numeric_limits<uint32_t>::max())
-    return makeError("SQTT section " + Twine(sqtt::EventsTableSection) +
+    return makeError("SQTT section " + Twine(AMDGPU::SQTT::EventsTableSection) +
                      " has more than 2^32 - 1 entries");
 
   // Each record is {u64 pc, u16 count, [u16 type, u64 payload]*count}.
@@ -224,11 +226,12 @@ sqtt::parseBinarySQTTRecords(const object::ObjectFile &O) {
       uint64_t EventDataAddress =
           EventDataPtr + RecordHeaderSize + I * EventSize;
       uint16_t EventType = DataInfo->readValue<uint16_t>(EventDataAddress);
-      std::optional<sqtt::EventType> EventTypeOpt = toEventType(EventType);
+      std::optional<AMDGPU::SQTT::EventType> EventTypeOpt =
+          toEventType(EventType);
       if (!EventTypeOpt)
         return makeError("Invalid SQTT event type " + Twine(EventType));
       uint64_t Payload = DataInfo->readPointer(EventDataAddress + 2);
-      if (sqtt::Event::hasStringPayload(*EventTypeOpt)) {
+      if (AMDGPU::SQTT::Event::hasStringPayload(*EventTypeOpt)) {
         if (!DataInfo->contains(Payload))
           return makeError("SQTT string payload " + Twine(Payload) +
                            " is outside " + *DataSectionName);
@@ -239,12 +242,12 @@ sqtt::parseBinarySQTTRecords(const object::ObjectFile &O) {
                            " is not null-terminated");
         Events.emplace_back(*EventTypeOpt, PayloadStr.take_front(End));
       } else {
-        assert(*EventTypeOpt == sqtt::EventType::SetEventTableBase);
+        assert(*EventTypeOpt == AMDGPU::SQTT::EventType::SetEventTableBase);
         if (!EventsInfo->contains(Payload) ||
             (Payload - EventsInfo->begin_address()) % 8 != 0)
           return makeError("SQTT event table base " + Twine(Payload) +
                            " is not an entry of " +
-                           Twine(sqtt::EventsTableSection));
+                           Twine(AMDGPU::SQTT::EventsTableSection));
         uint32_t Index = (Payload - EventsInfo->begin_address()) / 8;
         Events.emplace_back(*EventTypeOpt, Index);
       }

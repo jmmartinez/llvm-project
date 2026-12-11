@@ -1761,11 +1761,11 @@ bool AMDGPUInstructionSelector::selectSQTTEvent(MachineInstr &I) const {
   const DebugLoc &DL = I.getDebugLoc();
   int64_t Id = I.getOperand(2).getImm();
 
-  // The sqtt::SectionBase table base means the event is not CU-local.
+  // The AMDGPU::SQTT::SectionBase table base means the event is not CU-local.
   // Otherwise, the base is a value subtracted from the event id to get the
   // logged value.
   uint32_t Base = I.getOperand(3).getImm();
-  bool IsCULocal = Base != sqtt::SectionBase;
+  bool IsCULocal = Base != AMDGPU::SQTT::SectionBase;
 
   // The absolute id of a non CU-local event is only known at runtime, so it
   // cannot be encoded in s_ttracedata_imm.
@@ -1782,10 +1782,10 @@ bool AMDGPUInstructionSelector::selectSQTTEvent(MachineInstr &I) const {
       return Addr;
     };
     Register TableBase =
-        SymbolAddress(Twine("__start_") + sqtt::EventsTableSection);
+        SymbolAddress(Twine("__start_") + AMDGPU::SQTT::EventsTableSection);
     Register CUBase = SymbolAddress(
         Twine(MF->getContext().getAsmInfo().getInternalSymbolPrefix()) +
-        sqtt::EventsTableCUStart);
+        AMDGPU::SQTT::EventsTableCUStart);
 
     Register ByteOffset = MRI->createVirtualRegister(&AMDGPU::SReg_32RegClass);
     BuildMI(BB, &I, DL, TII.get(AMDGPU::S_SUB_I32), ByteOffset)

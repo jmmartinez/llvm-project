@@ -25,7 +25,8 @@ namespace object {
 class ObjectFile;
 } // namespace object
 
-namespace sqtt {
+namespace AMDGPU {
+namespace SQTT {
 
 /// A record decoded from a binary, with the address of its s_ttracedata.
 class BinarySQTTRecord : public EventRecord {
@@ -40,7 +41,8 @@ public:
 LLVM_ABI Expected<std::vector<BinarySQTTRecord>>
 parseBinarySQTTRecords(const object::ObjectFile &O);
 
-} // namespace sqtt
+} // namespace SQTT
+} // namespace AMDGPU
 } // namespace llvm
 
 #endif
