@@ -12902,11 +12902,11 @@ SDValue SITargetLowering::LowerINTRINSIC_VOID(SDValue Op,
 
   case Intrinsic::amdgcn_sqtt_event: {
     const ConstantSDNode *EventID = cast<ConstantSDNode>(Op.getOperand(3));
-    // The sqtt::SectionBase table base means the event is not CU-local.
+    // The AMDGPU::SQTT::SectionBase table base means the event is not CU-local.
     // Otherwise, the base is a constant subtracted from the event id to get the
     // logged value.
     const ConstantSDNode *BaseNode = cast<ConstantSDNode>(Op.getOperand(4));
-    bool IsCULocal = BaseNode->getZExtValue() != sqtt::SectionBase;
+    bool IsCULocal = BaseNode->getZExtValue() != AMDGPU::SQTT::SectionBase;
 
     SDValue EventIDTgt =
         DAG.getTargetConstant(EventID->getZExtValue(), DL, MVT::i32);
@@ -12935,9 +12935,9 @@ SDValue SITargetLowering::LowerINTRINSIC_VOID(SDValue Op,
       };
       SDValue CUBase = SymbolAddressLo(
           Twine(MF.getContext().getAsmInfo().getInternalSymbolPrefix()) +
-          sqtt::EventsTableCUStart);
+          AMDGPU::SQTT::EventsTableCUStart);
       SDValue TableBase =
-          SymbolAddressLo(Twine("__start_") + sqtt::EventsTableSection);
+          SymbolAddressLo(Twine("__start_") + AMDGPU::SQTT::EventsTableSection);
       SDValue ByteOffset =
           DAG.getNode(ISD::SUB, DL, MVT::i32, CUBase, TableBase);
       unsigned PtrSize =

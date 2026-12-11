@@ -12,7 +12,7 @@
 #include "llvm/IR/Metadata.h"
 
 using namespace llvm;
-using namespace llvm::sqtt;
+using namespace llvm::AMDGPU::SQTT;
 
 static MDNode *eventToMetadata(const Event &E, LLVMContext &Ctx) {
   auto *IntTy = Type::getInt32Ty(Ctx);
@@ -60,7 +60,8 @@ static std::optional<std::string> verifyEventMetadata(const MDNode *Node) {
   return std::nullopt;
 }
 
-std::optional<std::string> sqtt::verifyEventRecordMetadata(const Metadata *MD) {
+std::optional<std::string>
+AMDGPU::SQTT::verifyEventRecordMetadata(const Metadata *MD) {
   auto *Node = dyn_cast<MDNode>(MD);
   if (!Node)
     return "SQTT event metadata must be a node";
@@ -79,7 +80,7 @@ std::optional<std::string> sqtt::verifyEventRecordMetadata(const Metadata *MD) {
   return std::nullopt;
 }
 
-EventRecord sqtt::eventRecordFromMetadata(const Metadata *MD) {
+EventRecord AMDGPU::SQTT::eventRecordFromMetadata(const Metadata *MD) {
   assert(!verifyEventRecordMetadata(MD) && "malformed SQTT event metadata");
   auto *Node = cast<MDNode>(MD);
   if (!isa<MDNode>(Node->getOperand(0)))
@@ -91,7 +92,7 @@ EventRecord sqtt::eventRecordFromMetadata(const Metadata *MD) {
   return {Events};
 }
 
-MDNode *sqtt::toMetadata(const EventRecord &R, LLVMContext &Ctx) {
+MDNode *AMDGPU::SQTT::toMetadata(const EventRecord &R, LLVMContext &Ctx) {
   if (R.size() == 1)
     return eventToMetadata(R.events().front(), Ctx);
 

@@ -26,7 +26,8 @@
 #include <optional>
 
 namespace llvm {
-namespace sqtt {
+namespace AMDGPU {
+namespace SQTT {
 
 enum class EventType {
   FunctionEntry,
@@ -102,7 +103,8 @@ public:
   size_t size() const { return Events.size(); }
 };
 
-} // namespace sqtt
+} // namespace SQTT
+} // namespace AMDGPU
 } // namespace llvm
 
 #endif

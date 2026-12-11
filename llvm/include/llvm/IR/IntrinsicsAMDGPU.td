@@ -2117,8 +2117,8 @@ def int_amdgcn_s_ttracedata_imm :
 // Arguments: the event metadata, the event id (an immediate assigned by the
 // SQTT lowering pass, initially 0), and the event table base. The base is an
 // immediate, which is subtracted from the event id to get the logged value, or
-// sqtt::SectionBase, which means the event is not CU-local and the logged value
-// is the event id relative to the CU base computed at runtime.
+// AMDGPU::SQTT::SectionBase, which means the event is not CU-local and the
+// logged value is the event id relative to the CU base computed at runtime.
 //
 // The event writes to the trace, which is not visible from the IR. This is
 // modeled as an access to inaccessible memory: the event is not removed,

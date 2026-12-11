@@ -69,17 +69,18 @@ static void setMetadataSection(GlobalVariable &GV, Twine Name) {
                  MDNode::get(GV.getContext(), {}));
 }
 
-static SmallVector<sqtt::EventRecord> assignEventIDs(Module &M,
-                                                     Function &SQTTEventFun) {
+static SmallVector<AMDGPU::SQTT::EventRecord>
+assignEventIDs(Module &M, Function &SQTTEventFun) {
   FunctionType *FT = SQTTEventFun.getFunctionType();
   Type *IdTy = FT->getParamType(1);
 
-  SmallVector<sqtt::EventRecord> Records;
+  SmallVector<AMDGPU::SQTT::EventRecord> Records;
 
   for (IntrinsicInst *II : intrinsic_users(SQTTEventFun)) {
     Use &EventIdOperand = II->getArgOperandUse(1);
     EventIdOperand.set(ConstantInt::get(IdTy, Records.size()));
-    Records.push_back(sqtt::eventRecordFromMetadata(getEventMetadata(*II)));
+    Records.push_back(
+        AMDGPU::SQTT::eventRecordFromMetadata(getEventMetadata(*II)));
 
     // Later transforms must not create copies of the event, which would
     // break the event ID uniqueness.
@@ -89,18 +90,18 @@ static SmallVector<sqtt::EventRecord> assignEventIDs(Module &M,
   return Records;
 }
 
-static bool
-needsEventTableSection(const SmallVectorImpl<sqtt::EventRecord> &Records) {
-  for (const sqtt::EventRecord &Record : Records)
-    for (const sqtt::Event &Event : Record.events())
-      if (Event.isSetEventTableBase() && Event.getIndex() == sqtt::SectionBase)
+static bool needsEventTableSection(
+    const SmallVectorImpl<AMDGPU::SQTT::EventRecord> &Records) {
+  for (const AMDGPU::SQTT::EventRecord &Record : Records)
+    for (const AMDGPU::SQTT::Event &Event : Record.events())
+      if (Event.isSetEventTableBase() &&
+          Event.getIndex() == AMDGPU::SQTT::SectionBase)
         return true;
   return false;
 }
 
-static void
-materializeEventTable(Module &M,
-                      const SmallVectorImpl<sqtt::EventRecord> &Records) {
+static void materializeEventTable(
+    Module &M, const SmallVectorImpl<AMDGPU::SQTT::EventRecord> &Records) {
   LLVMContext &C = M.getContext();
   const DataLayout &DL = M.getDataLayout();
 
@@ -113,27 +114,29 @@ materializeEventTable(Module &M,
   SmallVector<Constant *> RecordGVs;
   StringMap<GlobalVariable *> Strings;
 
-  const std::string DataSectionName =
-      (sqtt::DataTableSectionPrefix + Twine(sqtt::FormatVersion)).str();
+  const std::string DataSectionName = (AMDGPU::SQTT::DataTableSectionPrefix +
+                                       Twine(AMDGPU::SQTT::FormatVersion))
+                                          .str();
 
   ArrayType *TableTy = ArrayType::get(Pointer, Records.size());
   GlobalVariable *EventTable = new GlobalVariable(
       M, TableTy, true, GlobalValue::PrivateLinkage, PoisonValue::get(TableTy),
-      sqtt::EventsTableCUStart, nullptr, llvm::GlobalValue::NotThreadLocal, 0);
+      AMDGPU::SQTT::EventsTableCUStart, nullptr,
+      llvm::GlobalValue::NotThreadLocal, 0);
   EventTable->setAlignment(Align(1));
-  setMetadataSection(*EventTable, sqtt::EventsTableSection);
+  setMetadataSection(*EventTable, AMDGPU::SQTT::EventsTableSection);
   appendToUsed(M, {EventTable});
 
   // Declaration of the linker-defined symbol that marks the start of the
-  // sqtt::EventsTableSection section.
+  // AMDGPU::SQTT::EventsTableSection section.
   GlobalVariable *SectionBaseGV = nullptr;
   if (needsEventTableSection(Records)) {
     SectionBaseGV = new GlobalVariable(
         M, Pointer, /*isConstant=*/false, GlobalValue::ExternalLinkage, nullptr,
-        Twine("__start_") + sqtt::EventsTableSection, nullptr,
+        Twine("__start_") + AMDGPU::SQTT::EventsTableSection, nullptr,
         GlobalValue::NotThreadLocal, 0);
     SectionBaseGV->setVisibility(GlobalValue::HiddenVisibility);
-    setMetadataSection(*SectionBaseGV, sqtt::EventsTableSection);
+    setMetadataSection(*SectionBaseGV, AMDGPU::SQTT::EventsTableSection);
   }
 
   for (auto [Id, Record] : enumerate(Records)) {
@@ -149,13 +152,13 @@ materializeEventTable(Module &M,
     Constant *Count = ConstantInt::get(I16, Record.size());
 
     SmallVector<Constant *> Fields = {Label, Count};
-    for (const sqtt::Event &Event : Record.events()) {
+    for (const AMDGPU::SQTT::Event &Event : Record.events()) {
       Constant *EventType =
           ConstantInt::get(I16, static_cast<uint16_t>(Event.getType()));
       Fields.push_back(EventType);
 
       if (Event.isSetEventTableBase()) {
-        if (Event.getIndex() == sqtt::SectionBase) {
+        if (Event.getIndex() == AMDGPU::SQTT::SectionBase) {
           // The start of the whole (linked) event table section: the linker
           // defines __start_<section> for sections with a C identifier name.
           Fields.push_back(SectionBaseGV);
@@ -196,14 +199,14 @@ materializeEventTable(Module &M,
   EventTable->setInitializer(Init);
 }
 
-static bool isStartAndEndEvents(const sqtt::Event &Start,
-                                const sqtt::Event &End) {
+static bool isStartAndEndEvents(const AMDGPU::SQTT::Event &Start,
+                                const AMDGPU::SQTT::Event &End) {
   switch (Start.getType()) {
-  case sqtt::EventType::FunctionEntry:
-    return End.getType() == sqtt::EventType::FunctionExit &&
+  case AMDGPU::SQTT::EventType::FunctionEntry:
+    return End.getType() == AMDGPU::SQTT::EventType::FunctionExit &&
            End.getPayload() == Start.getPayload();
-  case sqtt::EventType::UserEntry:
-    return End.getType() == sqtt::EventType::UserExit &&
+  case AMDGPU::SQTT::EventType::UserEntry:
+    return End.getType() == AMDGPU::SQTT::EventType::UserExit &&
            End.getPayload() == Start.getPayload();
   default:
     return false;
@@ -213,25 +216,25 @@ static bool isStartAndEndEvents(const sqtt::Event &Start,
 // Drop the set table base events that do not change the table base in effect
 // (\p IncomingBase) and the entry events that are immediately followed by their
 // exit.
-static void simplifyEvents(SmallVectorImpl<sqtt::Event> &Events,
+static void simplifyEvents(SmallVectorImpl<AMDGPU::SQTT::Event> &Events,
                            uint32_t IncomingBase) {
   if (Events.size() < 1)
     return;
 
   std::optional<uint32_t> OutIndex = std::nullopt;
-  auto LastSet =
-      find_if(reverse(Events), std::mem_fn(&sqtt::Event::isSetEventTableBase));
+  auto LastSet = find_if(
+      reverse(Events), std::mem_fn(&AMDGPU::SQTT::Event::isSetEventTableBase));
   if (LastSet != Events.rend() && LastSet->getIndex() != IncomingBase) {
     OutIndex = LastSet->getIndex();
   }
 
   // Keep a single set event table base event in the last position
   Events.erase(
-      remove_if(Events, std::mem_fn(&sqtt::Event::isSetEventTableBase)),
+      remove_if(Events, std::mem_fn(&AMDGPU::SQTT::Event::isSetEventTableBase)),
       Events.end());
   if (OutIndex)
-    Events.push_back(
-        sqtt::Event(sqtt::EventType::SetEventTableBase, *OutIndex));
+    Events.push_back(AMDGPU::SQTT::Event(
+        AMDGPU::SQTT::EventType::SetEventTableBase, *OutIndex));
 
   unsigned I = 0;
   unsigned Size = Events.size();
@@ -247,10 +250,11 @@ static void simplifyEvents(SmallVectorImpl<sqtt::Event> &Events,
   }
 }
 
-static void removeRedundantEvents(const IntrinsicInst &First,
-                                  SmallVectorImpl<sqtt::Event> &Events) {
+static void
+removeRedundantEvents(const IntrinsicInst &First,
+                      SmallVectorImpl<AMDGPU::SQTT::Event> &Events) {
   // The table base of the first event is the offset in effect when the merged
-  // event starts. sqtt::SectionBase means the event is not CU-local.
+  // event starts. AMDGPU::SQTT::SectionBase means the event is not CU-local.
   uint32_t IncomingIndex =
       cast<ConstantInt>(First.getArgOperand(2))->getZExtValue();
 
@@ -284,11 +288,12 @@ static void combineEvents(const AMDGPUTargetMachine &TM,
 
       IntrinsicInst &First = cast<IntrinsicInst>(*ToMerge.front());
 
-      SmallVector<sqtt::Event> Events;
+      SmallVector<AMDGPU::SQTT::Event> Events;
       Events.reserve(ToMerge.size());
       for (Instruction *I : ToMerge) {
         MDNode *MD = getEventMetadata(*I);
-        append_range(Events, sqtt::eventRecordFromMetadata(MD).events());
+        append_range(Events,
+                     AMDGPU::SQTT::eventRecordFromMetadata(MD).events());
       }
 
       removeRedundantEvents(First, Events);
@@ -298,9 +303,9 @@ static void combineEvents(const AMDGPUTargetMachine &TM,
         return;
       }
 
-      sqtt::EventRecord Record(Events);
-      First.setArgOperand(0,
-                          MetadataAsValue::get(C, sqtt::toMetadata(Record, C)));
+      AMDGPU::SQTT::EventRecord Record(Events);
+      First.setArgOperand(
+          0, MetadataAsValue::get(C, AMDGPU::SQTT::toMetadata(Record, C)));
       for_each(drop_begin(ToMerge), std::mem_fn(&Instruction::eraseFromParent));
     };
 
@@ -345,11 +350,12 @@ static CallInst *insertSetEventTableBase(Instruction &InsertBefore,
                                          uint32_t Index, bool IsCULocal) {
   IRBuilder<> Builder(&InsertBefore);
   LLVMContext &C = Builder.getContext();
-  sqtt::EventRecord Record(
-      sqtt::Event(sqtt::EventType::SetEventTableBase, Index));
-  Metadata *EventMD = sqtt::toMetadata(Record, C);
-  // sqtt::SectionBase means non-CU-local, otherwise the table base is 0.
-  Value *Base = Builder.getInt32(IsCULocal ? 0 : sqtt::SectionBase);
+  AMDGPU::SQTT::EventRecord Record(
+      AMDGPU::SQTT::Event(AMDGPU::SQTT::EventType::SetEventTableBase, Index));
+  Metadata *EventMD = AMDGPU::SQTT::toMetadata(Record, C);
+  // AMDGPU::SQTT::SectionBase means non-CU-local, otherwise the table base is
+  // 0.
+  Value *Base = Builder.getInt32(IsCULocal ? 0 : AMDGPU::SQTT::SectionBase);
   Value *Args[] = {MetadataAsValue::get(C, EventMD),
                    /*ID=*/Builder.getInt32(0), Base, Builder.getTrue()};
   return Builder.CreateIntrinsicWithoutFolding(Intrinsic::amdgcn_sqtt_event,
@@ -362,7 +368,7 @@ static CallInst *setEventTableToCUBase(Instruction &InsertBefore) {
 }
 
 static CallInst *setEventTableToSectionBase(Instruction &InsertBefore) {
-  return insertSetEventTableBase(InsertBefore, sqtt::SectionBase,
+  return insertSetEventTableBase(InsertBefore, AMDGPU::SQTT::SectionBase,
                                  /*IsCULocal=*/true);
 }
 
@@ -483,7 +489,8 @@ static bool run(Module &M, const AMDGPUTargetMachine &TM) {
 
   if (TM.getCLOpts().sqtt_combine_events_threshold > 0)
     combineEvents(TM, *Intrinsic);
-  SmallVector<sqtt::EventRecord> Records = assignEventIDs(M, *Intrinsic);
+  SmallVector<AMDGPU::SQTT::EventRecord> Records =
+      assignEventIDs(M, *Intrinsic);
   materializeEventTable(M, Records);
   addFilterConditions(TM, *Intrinsic);
   return true;

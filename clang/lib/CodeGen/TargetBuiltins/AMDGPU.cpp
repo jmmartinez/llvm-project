@@ -34,13 +34,14 @@ using namespace llvm;
 
 namespace {
 
-static Value *emitSQTTUserEvent(CodeGenFunction &CGF, sqtt::EventType Kind,
+static Value *emitSQTTUserEvent(CodeGenFunction &CGF,
+                                llvm::AMDGPU::SQTT::EventType Kind,
                                 StringRef Name) {
   LLVMContext &C = CGF.getLLVMContext();
-  sqtt::EventRecord Record(sqtt::Event(Kind, Name));
+  llvm::AMDGPU::SQTT::EventRecord Record(llvm::AMDGPU::SQTT::Event(Kind, Name));
   return CGF.Builder.CreateIntrinsic(
       Intrinsic::amdgcn_sqtt_event,
-      {MetadataAsValue::get(C, sqtt::toMetadata(Record, C)),
+      {MetadataAsValue::get(C, llvm::AMDGPU::SQTT::toMetadata(Record, C)),
        /*ID=*/CGF.Builder.getInt32(0),
        /*Base=*/CGF.Builder.getInt32(0),
        /*Enabled=*/CGF.Builder.getTrue()});
@@ -2456,8 +2457,8 @@ Value *CodeGenFunction::EmitAMDGPUBuiltinExpr(unsigned BuiltinID,
     return emitSQTTUserEvent(*this,
                              BuiltinID ==
                                      AMDGPU::BI__builtin_amdgcn_sqtt_user_entry
-                                 ? sqtt::EventType::UserEntry
-                                 : sqtt::EventType::UserExit,
+                                 ? llvm::AMDGPU::SQTT::EventType::UserEntry
+                                 : llvm::AMDGPU::SQTT::EventType::UserExit,
                              Name->getString());
   }
   default:

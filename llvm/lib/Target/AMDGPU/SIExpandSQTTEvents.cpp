@@ -102,7 +102,7 @@ static void expandSQTTEvent(MachineInstr &MI, const SIInstrInfo &TII) {
 
 static bool expandSQTTEvents(MachineFunction &MF) {
   const Module *M = MF.getFunction().getParent();
-  if (!M->getGlobalVariable(sqtt::EventsTableCUStart, true))
+  if (!M->getGlobalVariable(AMDGPU::SQTT::EventsTableCUStart, true))
     return false;
 
   SmallVector<MachineInstr *, 8> Events;

@@ -187,7 +187,7 @@ void llvm::verifyAMDGPUIntrinsicCall(VerifierSupport &VS, Intrinsic::ID ID,
     Check(MAV, "SQTT event must be a metadata as value", &Call, Op);
 
     std::optional<std::string> Err =
-        sqtt::verifyEventRecordMetadata(MAV->getMetadata());
+        AMDGPU::SQTT::verifyEventRecordMetadata(MAV->getMetadata());
     Check(!Err, Err ? Twine(*Err) : Twine(), &Call, Op);
     break;
   }

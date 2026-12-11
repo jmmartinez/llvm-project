@@ -23,11 +23,11 @@ struct DataObject;
 class SQTTTable {
   // Indexed by record ID. The string payloads point into the data object's
   // buffer, so the data object must outlive the table.
-  std::vector<llvm::sqtt::BinarySQTTRecord> Records;
+  std::vector<llvm::AMDGPU::SQTT::BinarySQTTRecord> Records;
 
   amd_comgr_status_t
   getRecordInfo(uint32_t RecordId,
-                const llvm::sqtt::BinarySQTTRecord **Value) const;
+                const llvm::AMDGPU::SQTT::BinarySQTTRecord **Value) const;
 
   static bool isRecordInfoValid(amd_comgr_sqtt_record_info_t RecordInfo);
   static bool isEventInfoValid(amd_comgr_sqtt_event_info_t EventInfo);

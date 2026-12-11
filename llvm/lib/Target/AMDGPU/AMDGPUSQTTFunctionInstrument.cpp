@@ -74,17 +74,18 @@ static bool needsInstrumentation(const Function &F, bool PostInlining) {
   return F.hasFnAttribute(getInstrumentAttr(PostInlining));
 }
 
-static void insertEvent(Function &F, sqtt::Event Event, Instruction *InsertPt,
-                        const DebugLoc &DL) {
+static void insertEvent(Function &F, AMDGPU::SQTT::Event Event,
+                        Instruction *InsertPt, const DebugLoc &DL) {
   LLVMContext &C = F.getContext();
   IRBuilder<> Builder(InsertPt);
   Builder.SetCurrentDebugLocation(DL);
-  sqtt::EventRecord Record(Event);
-  Builder.CreateIntrinsic(Intrinsic::amdgcn_sqtt_event,
-                          {MetadataAsValue::get(C, sqtt::toMetadata(Record, C)),
-                           /*ID=*/Builder.getInt32(0),
-                           /*Base=*/Builder.getInt32(0),
-                           /*Enabled=*/Builder.getTrue()});
+  AMDGPU::SQTT::EventRecord Record(Event);
+  Builder.CreateIntrinsic(
+      Intrinsic::amdgcn_sqtt_event,
+      {MetadataAsValue::get(C, AMDGPU::SQTT::toMetadata(Record, C)),
+       /*ID=*/Builder.getInt32(0),
+       /*Base=*/Builder.getInt32(0),
+       /*Enabled=*/Builder.getTrue()});
 }
 
 static DebugLoc getEntryDebugLoc(const Function &F) {
@@ -147,13 +148,17 @@ static bool run(Function &F, bool PostInlining, const TargetTransformInfo &TTI,
   // the entry block to guard the event, and the allocas left behind in the
   // split blocks would not be static.
   DebugLoc EntryDL = getEntryDebugLoc(F);
-  insertEvent(F, sqtt::Event(sqtt::EventType::FunctionEntry, F.getName()),
-              &*F.getEntryBlock().getFirstNonPHIOrAlloca(), EntryDL);
+  insertEvent(
+      F,
+      AMDGPU::SQTT::Event(AMDGPU::SQTT::EventType::FunctionEntry, F.getName()),
+      &*F.getEntryBlock().getFirstNonPHIOrAlloca(), EntryDL);
 
   for (BasicBlock *BB : OtherReturns) {
     Instruction *InsertPt = getExitInsertPt(*BB);
-    insertEvent(F, sqtt::Event(sqtt::EventType::FunctionExit, F.getName()),
-                InsertPt, getExitDebugLoc(F, *BB->getTerminator()));
+    insertEvent(
+        F,
+        AMDGPU::SQTT::Event(AMDGPU::SQTT::EventType::FunctionExit, F.getName()),
+        InsertPt, getExitDebugLoc(F, *BB->getTerminator()));
   }
 
   if (DivergentReturns.empty())
@@ -167,8 +172,10 @@ static bool run(Function &F, bool PostInlining, const TargetTransformInfo &TTI,
     RetBlock = unifyReturnBlockSet(F, DT ? &DTU : nullptr, DivergentReturns,
                                    "UnifiedReturnBlock", TTI);
   }
-  insertEvent(F, sqtt::Event(sqtt::EventType::FunctionExit, F.getName()),
-              RetBlock->getTerminator(), ExitDL);
+  insertEvent(
+      F,
+      AMDGPU::SQTT::Event(AMDGPU::SQTT::EventType::FunctionExit, F.getName()),
+      RetBlock->getTerminator(), ExitDL);
   return true;
 }
 

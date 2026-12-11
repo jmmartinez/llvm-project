@@ -27,7 +27,8 @@ class LLVMContext;
 class MDNode;
 class Metadata;
 
-namespace sqtt {
+namespace AMDGPU {
+namespace SQTT {
 
 LLVM_ABI MDNode *toMetadata(const EventRecord &R, LLVMContext &Ctx);
 
@@ -39,7 +40,8 @@ verifyEventRecordMetadata(const Metadata *MD);
 /// Decodes a record. \p MD must be well formed.
 LLVM_ABI EventRecord eventRecordFromMetadata(const Metadata *MD);
 
-} // namespace sqtt
+} // namespace SQTT
+} // namespace AMDGPU
 } // namespace llvm
 
 #endif

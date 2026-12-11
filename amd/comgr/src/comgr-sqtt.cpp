@@ -38,8 +38,8 @@ amd_comgr_status_t SQTTTable::create(DataObject *DataP,
     return AMD_COMGR_STATUS_ERROR;
   }
 
-  Expected<std::vector<sqtt::BinarySQTTRecord>> RecordsOrErr =
-      sqtt::parseBinarySQTTRecords(*Obj);
+  Expected<std::vector<AMDGPU::SQTT::BinarySQTTRecord>> RecordsOrErr =
+      AMDGPU::SQTT::parseBinarySQTTRecords(*Obj);
   if (!RecordsOrErr) {
     getLogger().emit(LogLevel::Error, toString(RecordsOrErr.takeError()));
     return AMD_COMGR_STATUS_ERROR;
@@ -55,9 +55,9 @@ amd_comgr_status_t SQTTTable::create(DataObject *DataP,
   return AMD_COMGR_STATUS_SUCCESS;
 }
 
-amd_comgr_status_t
-SQTTTable::getRecordInfo(uint32_t RecordId,
-                         const llvm::sqtt::BinarySQTTRecord **Value) const {
+amd_comgr_status_t SQTTTable::getRecordInfo(
+    uint32_t RecordId,
+    const llvm::AMDGPU::SQTT::BinarySQTTRecord **Value) const {
   if (RecordId >= Records.size()) {
     return AMD_COMGR_STATUS_ERROR_INVALID_ARGUMENT;
   }
@@ -73,7 +73,7 @@ SQTTTable::getRecordInfo(uint32_t RecordId,
     return AMD_COMGR_STATUS_ERROR_INVALID_ARGUMENT;
   }
 
-  const sqtt::BinarySQTTRecord *Record;
+  const AMDGPU::SQTT::BinarySQTTRecord *Record;
   amd_comgr_status_t Status = getRecordInfo(RecordId, &Record);
   if (Status != AMD_COMGR_STATUS_SUCCESS) {
     return Status;
@@ -92,17 +92,18 @@ SQTTTable::getRecordInfo(uint32_t RecordId,
   return AMD_COMGR_STATUS_ERROR_INVALID_ARGUMENT;
 }
 
-static amd_comgr_sqtt_event_type_t convertEventType(sqtt::EventType Type) {
+static amd_comgr_sqtt_event_type_t
+convertEventType(AMDGPU::SQTT::EventType Type) {
   switch (Type) {
-  case sqtt::EventType::FunctionEntry:
+  case AMDGPU::SQTT::EventType::FunctionEntry:
     return AMD_COMGR_SQTT_EVENT_TYPE_FUNCTION_ENTRY;
-  case sqtt::EventType::FunctionExit:
+  case AMDGPU::SQTT::EventType::FunctionExit:
     return AMD_COMGR_SQTT_EVENT_TYPE_FUNCTION_EXIT;
-  case sqtt::EventType::UserEntry:
+  case AMDGPU::SQTT::EventType::UserEntry:
     return AMD_COMGR_SQTT_EVENT_TYPE_USER_ENTRY;
-  case sqtt::EventType::UserExit:
+  case AMDGPU::SQTT::EventType::UserExit:
     return AMD_COMGR_SQTT_EVENT_TYPE_USER_EXIT;
-  case sqtt::EventType::SetEventTableBase:
+  case AMDGPU::SQTT::EventType::SetEventTableBase:
     return AMD_COMGR_SQTT_EVENT_TYPE_SET_EVENT_TABLE_BASE;
   default:
     llvm_unreachable("invalid event type");
@@ -117,7 +118,7 @@ SQTTTable::getEventInfo(uint32_t RecordId, uint32_t EventId,
     return AMD_COMGR_STATUS_ERROR_INVALID_ARGUMENT;
   }
 
-  const sqtt::BinarySQTTRecord *Record;
+  const AMDGPU::SQTT::BinarySQTTRecord *Record;
   amd_comgr_status_t Status = getRecordInfo(RecordId, &Record);
   if (Status != AMD_COMGR_STATUS_SUCCESS) {
     return Status;
@@ -127,8 +128,8 @@ SQTTTable::getEventInfo(uint32_t RecordId, uint32_t EventId,
     return AMD_COMGR_STATUS_ERROR_INVALID_ARGUMENT;
   }
 
-  const sqtt::Event &Event = Record->events()[EventId];
-  bool HasString = sqtt::Event::hasStringPayload(Event.getType());
+  const AMDGPU::SQTT::Event &Event = Record->events()[EventId];
+  bool HasString = AMDGPU::SQTT::Event::hasStringPayload(Event.getType());
   switch (Attribute) {
   case AMD_COMGR_SQTT_EVENT_INFO_TYPE:
     *static_cast<amd_comgr_sqtt_event_type_t *>(Value) =

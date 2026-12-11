@@ -68,27 +68,27 @@ locationsForPC(DWARFContext &DICtx, const object::ObjectFile &O, uint64_t PC) {
   return Locations;
 }
 
-static StringRef eventTypeName(sqtt::EventType Type) {
+static StringRef eventTypeName(AMDGPU::SQTT::EventType Type) {
   switch (Type) {
-  case sqtt::EventType::FunctionEntry:
+  case AMDGPU::SQTT::EventType::FunctionEntry:
     return "FunctionEntry";
-  case sqtt::EventType::FunctionExit:
+  case AMDGPU::SQTT::EventType::FunctionExit:
     return "FunctionExit";
-  case sqtt::EventType::UserEntry:
+  case AMDGPU::SQTT::EventType::UserEntry:
     return "UserEntry";
-  case sqtt::EventType::UserExit:
+  case AMDGPU::SQTT::EventType::UserExit:
     return "UserExit";
-  case sqtt::EventType::SetEventTableBase:
+  case AMDGPU::SQTT::EventType::SetEventTableBase:
     return "SetEventTableBase";
-  case sqtt::EventType::End:
+  case AMDGPU::SQTT::EventType::End:
     break;
   }
   llvm_unreachable("invalid SQTT event type");
 }
 
 void llvm::dumpSQTT(const object::ObjectFile &O) {
-  Expected<std::vector<sqtt::BinarySQTTRecord>> Records =
-      sqtt::parseBinarySQTTRecords(O);
+  Expected<std::vector<AMDGPU::SQTT::BinarySQTTRecord>> Records =
+      AMDGPU::SQTT::parseBinarySQTTRecords(O);
   if (!Records) {
     objdump::reportWarning(toString(Records.takeError()), O.getFileName());
     return;
@@ -98,7 +98,7 @@ void llvm::dumpSQTT(const object::ObjectFile &O) {
 
   json::OStream J(outs(), 2);
   J.array([&] {
-    for (const sqtt::BinarySQTTRecord &Record : *Records) {
+    for (const AMDGPU::SQTT::BinarySQTTRecord &Record : *Records) {
       J.object([&] {
         uint64_t PC = Record.getTTraceDataAddress();
         J.attribute("pc", PC);
@@ -115,10 +115,10 @@ void llvm::dumpSQTT(const object::ObjectFile &O) {
           });
         }
         J.attributeArray("events", [&] {
-          for (const sqtt::Event &Event : Record.events()) {
+          for (const AMDGPU::SQTT::Event &Event : Record.events()) {
             J.object([&] {
               J.attribute("type", eventTypeName(Event.getType()));
-              if (sqtt::Event::hasStringPayload(Event.getType()))
+              if (AMDGPU::SQTT::Event::hasStringPayload(Event.getType()))
                 J.attribute("payload", Event.getPayload());
               else
                 J.attribute("payload", Event.getIndex());
