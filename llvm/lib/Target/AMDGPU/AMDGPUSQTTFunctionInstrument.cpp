@@ -79,8 +79,9 @@ static void insertEvent(Function &F, sqtt::Event Event, Instruction *InsertPt,
   LLVMContext &C = F.getContext();
   IRBuilder<> Builder(InsertPt);
   Builder.SetCurrentDebugLocation(DL);
+  sqtt::EventRecord Record(Event);
   Builder.CreateIntrinsic(Intrinsic::amdgcn_sqtt_event,
-                          {MetadataAsValue::get(C, Event.toMetadata(C)),
+                          {MetadataAsValue::get(C, sqtt::toMetadata(Record, C)),
                            /*ID=*/Builder.getInt32(0),
                            /*Base=*/Builder.getInt32(0),
                            /*Enabled=*/Builder.getTrue()});

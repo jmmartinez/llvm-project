@@ -73,8 +73,6 @@ public:
   StringRef getPayload() const { return StringPayload; }
   uint32_t getIndex() const { return IntPayload; }
 
-  MDNode *toMetadata(LLVMContext &Ctx) const;
-  static Event fromMetadata(Metadata *MD);
   LLVM_ABI static bool hasStringPayload(EventType Type);
 };
 
@@ -86,11 +84,10 @@ public:
   ArrayRef<Event> events() const { return Events; }
   size_t size() const { return Events.size(); }
 
-  MDNode *toMetadata(LLVMContext &Ctx) const;
-  static EventRecord fromMetadata(Metadata *MD);
   static void simplfy(SmallVectorImpl<Event> &Events, uint32_t IncomingBase);
 };
 
+/// A record decoded from a binary, with the address of its s_ttracedata.
 class BinarySQTTRecord : public EventRecord {
   uint64_t TTraceDataAddress;
 
@@ -99,6 +96,10 @@ public:
       : EventRecord(Events), TTraceDataAddress(TTraceDataAddress) {}
   uint64_t getTTraceDataAddress() const { return TTraceDataAddress; }
 };
+
+/// Conversion to and from the metadata operand of llvm.amdgcn.sqtt.event.
+LLVM_ABI MDNode *toMetadata(const EventRecord &R, LLVMContext &Ctx);
+LLVM_ABI EventRecord eventRecordFromMetadata(Metadata *MD);
 
 LLVM_ABI Expected<std::vector<BinarySQTTRecord>>
 parseBinarySQTTRecords(const object::ObjectFile &O);

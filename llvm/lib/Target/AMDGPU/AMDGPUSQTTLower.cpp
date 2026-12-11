@@ -79,7 +79,7 @@ static SmallVector<sqtt::EventRecord> assignEventIDs(Module &M,
   for (IntrinsicInst *II : intrinsic_users(SQTTEventFun)) {
     Use &EventIdOperand = II->getArgOperandUse(1);
     EventIdOperand.set(ConstantInt::get(IdTy, Records.size()));
-    Records.push_back(sqtt::EventRecord::fromMetadata(getEventMetadata(*II)));
+    Records.push_back(sqtt::eventRecordFromMetadata(getEventMetadata(*II)));
 
     // Later transforms must not create copies of the event, which would
     // break the event ID uniqueness.
@@ -237,7 +237,7 @@ static void combineEvents(const AMDGPUTargetMachine &TM,
       Events.reserve(ToMerge.size());
       for (Instruction *I : ToMerge) {
         MDNode *MD = getEventMetadata(*I);
-        Events.emplace_back(sqtt::Event::fromMetadata(MD));
+        append_range(Events, sqtt::eventRecordFromMetadata(MD).events());
       }
 
       removeRedundantEvents(First, Events);
@@ -248,7 +248,8 @@ static void combineEvents(const AMDGPUTargetMachine &TM,
       }
 
       sqtt::EventRecord Record(Events);
-      First.setArgOperand(0, MetadataAsValue::get(C, Record.toMetadata(C)));
+      First.setArgOperand(0,
+                          MetadataAsValue::get(C, sqtt::toMetadata(Record, C)));
       for_each(drop_begin(ToMerge), std::mem_fn(&Instruction::eraseFromParent));
     };
 
@@ -293,7 +294,8 @@ static CallInst *insertSetEventTableBase(Instruction &InsertBefore,
                                          uint32_t Index, bool IsCULocal) {
   IRBuilder<> Builder(&InsertBefore);
   LLVMContext &C = Builder.getContext();
-  Metadata *EventMD = sqtt::Event::setEventTableBase(Index).toMetadata(C);
+  sqtt::EventRecord Record(sqtt::Event::setEventTableBase(Index));
+  Metadata *EventMD = sqtt::toMetadata(Record, C);
   // sqtt::SectionBase means non-CU-local, otherwise the table base is 0.
   Value *Base = Builder.getInt32(IsCULocal ? 0 : sqtt::SectionBase);
   Value *Args[] = {MetadataAsValue::get(C, EventMD),
