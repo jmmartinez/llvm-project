@@ -81,14 +81,6 @@ Event Event::fromMetadata(Metadata *MD) {
   return {Type, Payload};
 }
 
-std::optional<uint32_t> EventRecord::getSetEventTableBase() const {
-  for (const Event &Ev : reverse(events())) {
-    if (Ev.getType() == EventType::SetEventTableBase)
-      return Ev.getIndex();
-  }
-  return std::nullopt;
-}
-
 void EventRecord::simplfy(SmallVectorImpl<Event> &Events,
                           uint32_t IncomingBase) {
   if (Events.size() < 1)
