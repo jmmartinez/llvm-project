@@ -19,10 +19,10 @@ static MDNode *eventToMetadata(const Event &E, LLVMContext &Ctx) {
   Metadata *TypeMD = ConstantAsMetadata::get(
       ConstantInt::get(IntTy, static_cast<uint32_t>(E.getType())));
   Metadata *PayloadMD;
-  if (E.isSetEventTableBase())
-    PayloadMD = ConstantAsMetadata::get(ConstantInt::get(IntTy, E.getIndex()));
-  else
+  if (Event::hasStringPayload(E.getType()))
     PayloadMD = MDString::get(Ctx, E.getPayload());
+  else
+    PayloadMD = ConstantAsMetadata::get(ConstantInt::get(IntTy, E.getIndex()));
   return MDNode::get(Ctx, {TypeMD, PayloadMD});
 }
 
@@ -30,13 +30,13 @@ static Event eventFromMetadata(const MDNode *Node) {
   auto *TypeCI = mdconst::extract<ConstantInt>(Node->getOperand(0));
   EventType Type = static_cast<EventType>(TypeCI->getZExtValue());
 
-  if (Type == EventType::SetEventTableBase) {
-    auto *Index = mdconst::extract<ConstantInt>(Node->getOperand(1));
-    return {Type, static_cast<uint32_t>(Index->getZExtValue())};
+  if (Event::hasStringPayload(Type)) {
+    StringRef Payload = cast<MDString>(Node->getOperand(1))->getString();
+    return {Type, Payload};
   }
 
-  StringRef Payload = cast<MDString>(Node->getOperand(1))->getString();
-  return {Type, Payload};
+  auto *Index = mdconst::extract<ConstantInt>(Node->getOperand(1));
+  return {Type, static_cast<uint32_t>(Index->getZExtValue())};
 }
 
 static std::optional<std::string> verifyEventMetadata(const MDNode *Node) {
@@ -47,16 +47,15 @@ static std::optional<std::string> verifyEventMetadata(const MDNode *Node) {
   if (!TypeCI)
     return "SQTT event type must be an integer";
 
-  uint64_t TypeVal = TypeCI->getZExtValue();
-  if (TypeVal < static_cast<uint64_t>(EventType::Begin) ||
-      TypeVal >= static_cast<uint64_t>(EventType::End))
-    return ("unknown SQTT event type " + Twine(TypeVal)).str();
+  std::optional<EventType> Type = toEventType(TypeCI->getZExtValue());
+  if (!Type)
+    return ("unknown SQTT event type " + Twine(TypeCI->getZExtValue())).str();
 
-  if (TypeVal == static_cast<uint64_t>(EventType::SetEventTableBase)) {
-    if (!mdconst::dyn_extract<ConstantInt>(Node->getOperand(1)))
-      return "SQTT SetEventTableBase payload must be an integer";
-  } else if (!isa<MDString>(Node->getOperand(1))) {
-    return "SQTT event payload must be a string";
+  if (Event::hasStringPayload(*Type)) {
+    if (!isa<MDString>(Node->getOperand(1)))
+      return "SQTT event payload must be a string";
+  } else if (!mdconst::dyn_extract<ConstantInt>(Node->getOperand(1))) {
+    return "SQTT SetEventTableBase payload must be an integer";
   }
   return std::nullopt;
 }

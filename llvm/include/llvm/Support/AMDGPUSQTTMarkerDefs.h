@@ -23,6 +23,7 @@
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 
 namespace llvm {
 namespace sqtt {
@@ -36,6 +37,14 @@ enum class EventType {
   End,
   Begin = FunctionEntry,
 };
+
+/// The event type encoded by \p Raw, or nullopt if it is not a valid one.
+constexpr std::optional<EventType> toEventType(uint64_t Raw) {
+  if (Raw >= static_cast<uint64_t>(EventType::Begin) &&
+      Raw < static_cast<uint64_t>(EventType::End))
+    return static_cast<EventType>(Raw);
+  return std::nullopt;
+}
 
 inline constexpr StringLiteral EventsTableSection = "__sqtt_events";
 inline constexpr StringLiteral DataTableSectionPrefix = "__sqtt_data_v";
