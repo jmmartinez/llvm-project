@@ -17,7 +17,7 @@
 #include "llvm/ADT/ArrayRef.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/ADT/StringRef.h"
-#include "llvm/IR/AMDGPUSQTTEventType.h"
+#include "llvm/Support/AMDGPUSQTTMarkerDefs.h"
 #include "llvm/Support/Error.h"
 #include <cassert>
 #include <cstdint>
@@ -33,14 +33,6 @@ class ObjectFile;
 } // namespace object
 
 namespace sqtt {
-
-inline constexpr StringLiteral EventsTableSection = "__sqtt_events";
-inline constexpr StringLiteral DataTableSectionPrefix = "__sqtt_data_v";
-inline constexpr StringLiteral EventsTableCUStart = "sqtt_events_cu_base";
-
-constexpr uint32_t SectionBase = 0xffffffff;
-
-constexpr uint32_t FormatVersion = 1;
 
 class BinarySQTTRecord;
 

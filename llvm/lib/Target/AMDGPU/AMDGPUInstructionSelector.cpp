@@ -28,7 +28,7 @@
 #include "llvm/IR/IntrinsicsAMDGPU.h"
 #include "llvm/MC/MCAsmInfo.h"
 #include "llvm/MC/MCContext.h"
-#include "llvm/Target/AMDGPU/SQTTEvent.h"
+#include "llvm/Support/AMDGPUSQTTMarkerDefs.h"
 #include <optional>
 
 #define DEBUG_TYPE "amdgpu-isel"

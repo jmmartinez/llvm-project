@@ -19,7 +19,6 @@
 
 #include "VerifierInternal.h"
 #include "llvm/ADT/StringExtras.h"
-#include "llvm/IR/AMDGPUSQTTEventType.h"
 #include "llvm/IR/CallingConv.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/DerivedTypes.h"
@@ -28,6 +27,7 @@
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/IntrinsicsAMDGPU.h"
 #include "llvm/Support/AMDGPUAddrSpace.h"
+#include "llvm/Support/AMDGPUSQTTMarkerDefs.h"
 
 using namespace llvm;
 
