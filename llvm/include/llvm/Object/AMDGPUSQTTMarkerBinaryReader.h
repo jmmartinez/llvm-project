@@ -1,4 +1,4 @@
-//===- SQTTEvent.h - AMDGPU SQTT event metadata -----------------*- C++ -*-===//
+//===- AMDGPUSQTTMarkerBinaryReader.h - Read SQTT markers -------*- C++ -*-===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -7,12 +7,12 @@
 //===----------------------------------------------------------------------===//
 ///
 /// \file
-/// SQTT event metadata shared by the AMDGPU backend.
+/// Decode the SQTT marker tables of an AMDGPU object file or linked image.
 ///
 //===----------------------------------------------------------------------===//
 
-#ifndef LLVM_TARGET_AMDGPU_SQTTEVENT_H
-#define LLVM_TARGET_AMDGPU_SQTTEVENT_H
+#ifndef LLVM_OBJECT_AMDGPUSQTTMARKERBINARYREADER_H
+#define LLVM_OBJECT_AMDGPUSQTTMARKERBINARYREADER_H
 
 #include "llvm/ADT/ArrayRef.h"
 #include "llvm/Support/AMDGPUSQTTMarkerDefs.h"
