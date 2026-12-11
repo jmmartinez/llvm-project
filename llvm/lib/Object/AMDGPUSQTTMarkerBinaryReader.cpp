@@ -11,10 +11,9 @@
 ///
 //===----------------------------------------------------------------------===//
 
-#include "llvm/ADT/DenseMap.h"
-#include "llvm/ADT/STLForwardCompat.h"
-#include "llvm/ADT/Twine.h"
 #include "llvm/Object/AMDGPUSQTTMarkerBinaryReader.h"
+#include "llvm/ADT/DenseMap.h"
+#include "llvm/ADT/Twine.h"
 #include "llvm/Object/ObjectFile.h"
 #include "llvm/Object/RelocationResolver.h"
 #include "llvm/Support/Endian.h"
@@ -25,13 +24,6 @@
 
 using namespace llvm;
 using namespace llvm::sqtt;
-
-static std::optional<EventType> isValidEventType(uint16_t Type) {
-  if (Type >= to_underlying(EventType::Begin) &&
-      Type < to_underlying(EventType::End))
-    return static_cast<EventType>(Type);
-  return std::nullopt;
-}
 
 // Relocatable objects store pointer fields as R_AMDGPU_ABS64 addends. Those
 // relocations live in a separate section. A linked image already has the
@@ -232,7 +224,7 @@ sqtt::parseBinarySQTTRecords(const object::ObjectFile &O) {
       uint64_t EventDataAddress =
           EventDataPtr + RecordHeaderSize + I * EventSize;
       uint16_t EventType = DataInfo->readValue<uint16_t>(EventDataAddress);
-      std::optional<sqtt::EventType> EventTypeOpt = isValidEventType(EventType);
+      std::optional<sqtt::EventType> EventTypeOpt = toEventType(EventType);
       if (!EventTypeOpt)
         return makeError("Invalid SQTT event type " + Twine(EventType));
       uint64_t Payload = DataInfo->readPointer(EventDataAddress + 2);
