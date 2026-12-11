@@ -46,6 +46,7 @@
 #include "llvm/MC/MCStreamer.h"
 #include "llvm/MC/MCValue.h"
 #include "llvm/MC/TargetRegistry.h"
+#include "llvm/Support/AMDGPUSQTTMarkerDefs.h"
 #include "llvm/Support/AMDHSAKernelDescriptor.h"
 #include "llvm/Support/Compiler.h"
 #include "llvm/Target/TargetLoweringObjectFile.h"
@@ -793,6 +794,18 @@ bool AMDGPUAsmPrinter::doFinalization(Module &M) {
     validateMCResourceInfo(F);
 
   RI.reset();
+
+  // The SQTT event table (see AMDGPUSQTTLower) points to the label of each
+  // event. The label of an event that was removed after the record IDs were
+  // assigned is never emitted. Define it as 0, so that the record stays valid
+  // and its ID is just never traced.
+  for (const GlobalVariable &GV : M.globals()) {
+    if (!GV.getName().starts_with(AMDGPU::SQTT::EventLabelPrefix))
+      continue;
+    MCSymbol *Label = getSymbol(&GV);
+    if (!Label->isDefined() && !Label->isVariable())
+      OutStreamer->emitAssignment(Label, MCConstantExpr::create(0, OutContext));
+  }
 
   return AsmPrinter::doFinalization(M);
 }
