@@ -4,6 +4,7 @@ llvm_tablegen(IROptions.inc -gen-opt-parser-defs)
 add_public_tablegen_target(IROptionsTableGen)
 
 add_llvm_component_library(LLVMCore
+  AMDGPUSQTTMarkerMetadata.cpp
   AbstractCallSite.cpp
   AsmWriter.cpp
   Assumptions.cpp

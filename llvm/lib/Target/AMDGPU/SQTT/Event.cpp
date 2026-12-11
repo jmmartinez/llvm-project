@@ -1,9 +1,6 @@
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/STLForwardCompat.h"
 #include "llvm/ADT/Twine.h"
-#include "llvm/IR/Constants.h"
-#include "llvm/IR/Function.h"
-#include "llvm/IR/Metadata.h"
 #include "llvm/Object/ObjectFile.h"
 #include "llvm/Object/RelocationResolver.h"
 #include "llvm/Support/Endian.h"
@@ -15,61 +12,6 @@
 
 using namespace llvm;
 using namespace llvm::sqtt;
-
-static MDNode *eventToMetadata(const Event &E, LLVMContext &Ctx) {
-  auto *IntTy = Type::getInt32Ty(Ctx);
-  Metadata *TypeMD = ConstantAsMetadata::get(
-      ConstantInt::get(IntTy, static_cast<uint32_t>(E.getType())));
-  Metadata *PayloadMD;
-  if (E.isSetEventTableBase())
-    PayloadMD = ConstantAsMetadata::get(ConstantInt::get(IntTy, E.getIndex()));
-  else
-    PayloadMD = MDString::get(Ctx, E.getPayload());
-  return MDNode::get(Ctx, {TypeMD, PayloadMD});
-}
-
-static Event eventFromMetadata(Metadata *MD) {
-  auto *Node = cast<MDNode>(MD);
-
-  Metadata *TypeMD = Node->getOperand(0);
-  ConstantAsMetadata *TypeCA = cast<ConstantAsMetadata>(TypeMD);
-  ConstantInt *TypeCI = cast<ConstantInt>(TypeCA->getValue());
-  EventType Type = static_cast<EventType>(TypeCI->getZExtValue());
-
-  if (Type == EventType::SetEventTableBase) {
-    auto *Index = mdconst::extract<ConstantInt>(Node->getOperand(1));
-    return Event(EventType::SetEventTableBase,
-                 static_cast<uint32_t>(Index->getZExtValue()));
-  }
-
-  StringRef Payload = cast<MDString>(Node->getOperand(1))->getString();
-  return {Type, Payload};
-}
-
-EventRecord sqtt::eventRecordFromMetadata(Metadata *MD) {
-  auto *Node = cast<MDNode>(MD);
-  Metadata *Op0 = Node->getOperand(0);
-  if (isa<ConstantAsMetadata>(Op0)) {
-    return {{eventFromMetadata(MD)}};
-  }
-
-  SmallVector<Event, 4> Events;
-  for (unsigned I = 0; I != Node->getNumOperands(); ++I) {
-    Events.push_back(eventFromMetadata(Node->getOperand(I)));
-  }
-  return {Events};
-}
-
-MDNode *sqtt::toMetadata(const EventRecord &R, LLVMContext &Ctx) {
-  if (R.size() == 1)
-    return eventToMetadata(R.events().front(), Ctx);
-
-  SmallVector<Metadata *, 4> Ops;
-  for (const Event &Ev : R.events())
-    Ops.push_back(eventToMetadata(Ev, Ctx));
-
-  return MDNode::get(Ctx, Ops);
-}
 
 static std::optional<EventType> isValidEventType(uint16_t Type) {
   if (Type >= to_underlying(EventType::Begin) &&

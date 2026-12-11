@@ -19,12 +19,12 @@
 #include "clang/Basic/TargetBuiltins.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/CodeGen/MachineFunction.h"
+#include "llvm/IR/AMDGPUSQTTMarkerMetadata.h"
 #include "llvm/IR/IntrinsicsAMDGPU.h"
 #include "llvm/IR/IntrinsicsR600.h"
 #include "llvm/IR/IntrinsicsSPIRV.h"
 #include "llvm/IR/MemoryModelRelaxationAnnotations.h"
 #include "llvm/Support/AMDGPUAddrSpace.h"
-#include "llvm/Support/AMDGPUSQTTMarkerDefs.h"
 #include "llvm/Support/AtomicOrdering.h"
 #include "llvm/TargetParser/AtomicScope.h"
 
@@ -37,12 +37,10 @@ namespace {
 static Value *emitSQTTUserEvent(CodeGenFunction &CGF, sqtt::EventType Kind,
                                 StringRef Name) {
   LLVMContext &C = CGF.getLLVMContext();
-  Metadata *TypeMD = ConstantAsMetadata::get(
-      ConstantInt::get(CGF.Int32Ty, static_cast<uint32_t>(Kind)));
-  Metadata *PayloadMD = MDString::get(C, Name);
+  sqtt::EventRecord Record(sqtt::Event(Kind, Name));
   return CGF.Builder.CreateIntrinsic(
       Intrinsic::amdgcn_sqtt_event,
-      {MetadataAsValue::get(C, MDNode::get(C, {TypeMD, PayloadMD})),
+      {MetadataAsValue::get(C, sqtt::toMetadata(Record, C)),
        /*ID=*/CGF.Builder.getInt32(0),
        /*Base=*/CGF.Builder.getInt32(0),
        /*Enabled=*/CGF.Builder.getTrue()});
