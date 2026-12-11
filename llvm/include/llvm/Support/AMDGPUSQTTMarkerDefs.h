@@ -50,6 +50,7 @@ constexpr std::optional<EventType> toEventType(uint64_t Raw) {
 inline constexpr StringLiteral EventsTableSection = "__sqtt_events";
 inline constexpr StringLiteral DataTableSectionPrefix = "__sqtt_data_v";
 inline constexpr StringLiteral EventsTableCUStart = "sqtt_events_cu_base";
+inline constexpr StringLiteral EventLabelPrefix = ".Lsqtt_event.";
 
 constexpr uint32_t SectionBase = 0xffffffff;
 

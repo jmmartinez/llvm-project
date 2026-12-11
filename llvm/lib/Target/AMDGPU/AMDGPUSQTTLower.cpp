@@ -146,8 +146,8 @@ static void materializeEventTable(
     // the backend.
     GlobalVariable *Label = new GlobalVariable(
         M, Pointer, true, GlobalValue::AvailableExternallyLinkage,
-        PoisonValue::get(Pointer), ".Lsqtt_event." + Twine(Id), nullptr,
-        llvm::GlobalValue::NotThreadLocal, 0);
+        PoisonValue::get(Pointer), AMDGPU::SQTT::EventLabelPrefix + Twine(Id),
+        nullptr, llvm::GlobalValue::NotThreadLocal, 0);
 
     Constant *Count = ConstantInt::get(I16, Record.size());
 
