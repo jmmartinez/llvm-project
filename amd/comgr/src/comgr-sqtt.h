@@ -10,7 +10,7 @@
 #define COMGR_SQTT_H
 
 #include "amd_comgr.h"
-#include "llvm/Target/AMDGPU/SQTTEvent.h"
+#include "llvm/Object/AMDGPUSQTTMarkerBinaryReader.h"
 #include <cassert>
 #include <cstdint>
 #include <limits>

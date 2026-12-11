@@ -16,11 +16,11 @@
 #include "llvm/Config/Targets.h"
 #include "llvm/DebugInfo/DIContext.h"
 #include "llvm/DebugInfo/DWARF/DWARFContext.h"
+#include "llvm/Object/AMDGPUSQTTMarkerBinaryReader.h"
 #include "llvm/Object/ObjectFile.h"
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/raw_ostream.h"
-#include "llvm/Target/AMDGPU/SQTTEvent.h"
 
 #include <optional>
 

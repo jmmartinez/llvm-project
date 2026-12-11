@@ -1,11 +1,24 @@
+//===- AMDGPUSQTTMarkerBinaryReader.cpp - Read SQTT markers ---------------===//
+//
+// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
+// See https://llvm.org/LICENSE.txt for license information.
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+//
+//===----------------------------------------------------------------------===//
+///
+/// \file
+/// Decode the SQTT marker tables of an AMDGPU object file or linked image.
+///
+//===----------------------------------------------------------------------===//
+
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/STLForwardCompat.h"
 #include "llvm/ADT/Twine.h"
+#include "llvm/Object/AMDGPUSQTTMarkerBinaryReader.h"
 #include "llvm/Object/ObjectFile.h"
 #include "llvm/Object/RelocationResolver.h"
 #include "llvm/Support/Endian.h"
 #include "llvm/Support/Error.h"
-#include "llvm/Target/AMDGPU/SQTTEvent.h"
 #include "llvm/TargetParser/Triple.h"
 #include <limits>
 #include <optional>

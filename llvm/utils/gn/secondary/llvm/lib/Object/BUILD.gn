@@ -15,6 +15,7 @@ static_library("Object") {
   ]
 
   sources = [
+    "AMDGPUSQTTMarkerBinaryReader.cpp",
     "Archive.cpp",
     "ArchiveWriter.cpp",
     "BBAddrMap.cpp",

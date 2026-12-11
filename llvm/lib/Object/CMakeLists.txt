@@ -1,4 +1,5 @@
 add_llvm_component_library(LLVMObject
+  AMDGPUSQTTMarkerBinaryReader.cpp
   Archive.cpp
   ArchiveWriter.cpp
   BBAddrMap.cpp
