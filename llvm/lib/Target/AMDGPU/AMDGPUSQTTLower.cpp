@@ -196,6 +196,57 @@ materializeEventTable(Module &M,
   EventTable->setInitializer(Init);
 }
 
+static bool isStartAndEndEvents(const sqtt::Event &Start,
+                                const sqtt::Event &End) {
+  switch (Start.getType()) {
+  case sqtt::EventType::FunctionEntry:
+    return End.getType() == sqtt::EventType::FunctionExit &&
+           End.getPayload() == Start.getPayload();
+  case sqtt::EventType::UserEntry:
+    return End.getType() == sqtt::EventType::UserExit &&
+           End.getPayload() == Start.getPayload();
+  default:
+    return false;
+  }
+}
+
+// Drop the set table base events that do not change the table base in effect
+// (\p IncomingBase) and the entry events that are immediately followed by their
+// exit.
+static void simplifyEvents(SmallVectorImpl<sqtt::Event> &Events,
+                           uint32_t IncomingBase) {
+  if (Events.size() < 1)
+    return;
+
+  std::optional<uint32_t> OutIndex = std::nullopt;
+  auto LastSet =
+      find_if(reverse(Events), std::mem_fn(&sqtt::Event::isSetEventTableBase));
+  if (LastSet != Events.rend() && LastSet->getIndex() != IncomingBase) {
+    OutIndex = LastSet->getIndex();
+  }
+
+  // Keep a single set event table base event in the last position
+  Events.erase(
+      remove_if(Events, std::mem_fn(&sqtt::Event::isSetEventTableBase)),
+      Events.end());
+  if (OutIndex)
+    Events.push_back(
+        sqtt::Event(sqtt::EventType::SetEventTableBase, *OutIndex));
+
+  unsigned I = 0;
+  unsigned Size = Events.size();
+  while (I + 1 < Size) {
+    if (isStartAndEndEvents(Events[I], Events[I + 1])) {
+      Events.erase(Events.begin() + I, Events.begin() + I + 2);
+      Size -= 2;
+      if (I > 0)
+        --I;
+    } else {
+      ++I;
+    }
+  }
+}
+
 static void removeRedundantEvents(const IntrinsicInst &First,
                                   SmallVectorImpl<sqtt::Event> &Events) {
   // The table base of the first event is the offset in effect when the merged
@@ -203,7 +254,7 @@ static void removeRedundantEvents(const IntrinsicInst &First,
   uint32_t IncomingIndex =
       cast<ConstantInt>(First.getArgOperand(2))->getZExtValue();
 
-  sqtt::EventRecord::simplfy(Events, IncomingIndex);
+  simplifyEvents(Events, IncomingIndex);
 }
 
 static void combineEvents(const AMDGPUTargetMachine &TM,
@@ -294,7 +345,8 @@ static CallInst *insertSetEventTableBase(Instruction &InsertBefore,
                                          uint32_t Index, bool IsCULocal) {
   IRBuilder<> Builder(&InsertBefore);
   LLVMContext &C = Builder.getContext();
-  sqtt::EventRecord Record(sqtt::Event::setEventTableBase(Index));
+  sqtt::EventRecord Record(
+      sqtt::Event(sqtt::EventType::SetEventTableBase, Index));
   Metadata *EventMD = sqtt::toMetadata(Record, C);
   // sqtt::SectionBase means non-CU-local, otherwise the table base is 0.
   Value *Base = Builder.getInt32(IsCULocal ? 0 : sqtt::SectionBase);
