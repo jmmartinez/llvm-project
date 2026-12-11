@@ -36,7 +36,7 @@
 #include "llvm/CodeGen/MachineInstrBuilder.h"
 #include "llvm/IR/Module.h"
 #include "llvm/MC/MCContext.h"
-#include "llvm/Target/AMDGPU/SQTTEvent.h"
+#include "llvm/Support/AMDGPUSQTTMarkerDefs.h"
 
 using namespace llvm;
 
