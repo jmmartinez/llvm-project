@@ -16,42 +16,6 @@
 using namespace llvm;
 using namespace llvm::sqtt;
 
-namespace {
-
-static bool isStartAndEndEvents(const Event &Start, const Event &End) {
-  switch (Start.getType()) {
-  case EventType::FunctionEntry:
-    return End.getType() == EventType::FunctionExit &&
-           End.getPayload() == Start.getPayload();
-  case EventType::UserEntry:
-    return End.getType() == EventType::UserExit &&
-           End.getPayload() == Start.getPayload();
-  default:
-    return false;
-  }
-}
-} // namespace
-
-Event Event::functionEntry(const Function &F) {
-  return Event(EventType::FunctionEntry, F.getName());
-}
-
-Event Event::functionExit(const Function &F) {
-  return Event(EventType::FunctionExit, F.getName());
-}
-
-Event Event::userEntry(StringRef Payload) {
-  return Event(EventType::UserEntry, Payload);
-}
-
-Event Event::userExit(StringRef Payload) {
-  return Event(EventType::UserExit, Payload);
-}
-
-Event Event::setEventTableBase(uint32_t Index) {
-  return Event(EventType::SetEventTableBase, Index);
-}
-
 static MDNode *eventToMetadata(const Event &E, LLVMContext &Ctx) {
   auto *IntTy = Type::getInt32Ty(Ctx);
   Metadata *TypeMD = ConstantAsMetadata::get(
@@ -74,56 +38,12 @@ static Event eventFromMetadata(Metadata *MD) {
 
   if (Type == EventType::SetEventTableBase) {
     auto *Index = mdconst::extract<ConstantInt>(Node->getOperand(1));
-    return Event::setEventTableBase(
-        static_cast<uint32_t>(Index->getZExtValue()));
+    return Event(EventType::SetEventTableBase,
+                 static_cast<uint32_t>(Index->getZExtValue()));
   }
 
   StringRef Payload = cast<MDString>(Node->getOperand(1))->getString();
   return {Type, Payload};
-}
-
-void EventRecord::simplfy(SmallVectorImpl<Event> &Events,
-                          uint32_t IncomingBase) {
-  if (Events.size() < 1)
-    return;
-
-  std::optional<uint32_t> OutIndex = std::nullopt;
-  auto LastSet =
-      find_if(reverse(Events), std::mem_fn(&Event::isSetEventTableBase));
-  if (LastSet != Events.rend() && LastSet->getIndex() != IncomingBase) {
-    OutIndex = LastSet->getIndex();
-  }
-
-  // Keep a single set event table base event in the last position
-  Events.erase(remove_if(Events, std::mem_fn(&Event::isSetEventTableBase)),
-               Events.end());
-  if (OutIndex)
-    Events.push_back(Event::setEventTableBase(*OutIndex));
-
-  unsigned I = 0;
-  unsigned Size = Events.size();
-  while (I + 1 < Size) {
-    if (isStartAndEndEvents(Events[I], Events[I + 1])) {
-      Events.erase(Events.begin() + I, Events.begin() + I + 2);
-      Size -= 2;
-      if (I > 0)
-        --I;
-    } else {
-      ++I;
-    }
-  }
-}
-
-bool Event::hasStringPayload(EventType Type) {
-  switch (Type) {
-  case EventType::FunctionEntry:
-  case EventType::FunctionExit:
-  case EventType::UserEntry:
-  case EventType::UserExit:
-    return true;
-  default:
-    return false;
-  }
 }
 
 EventRecord sqtt::eventRecordFromMetadata(Metadata *MD) {

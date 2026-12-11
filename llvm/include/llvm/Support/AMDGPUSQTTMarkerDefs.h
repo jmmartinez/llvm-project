@@ -17,7 +17,11 @@
 #ifndef LLVM_SUPPORT_AMDGPUSQTTMARKERDEFS_H
 #define LLVM_SUPPORT_AMDGPUSQTTMARKERDEFS_H
 
+#include "llvm/ADT/ArrayRef.h"
+#include "llvm/ADT/SmallVector.h"
 #include "llvm/ADT/StringRef.h"
+#include <cassert>
+#include <cstddef>
 #include <cstdint>
 
 namespace llvm {
@@ -40,6 +44,54 @@ inline constexpr StringLiteral EventsTableCUStart = "sqtt_events_cu_base";
 constexpr uint32_t SectionBase = 0xffffffff;
 
 constexpr uint32_t FormatVersion = 1;
+
+/// One event of a record. The payload is a name for the entry and exit events
+/// and an index of the event table for SetEventTableBase.
+class Event {
+  EventType Type;
+  union {
+    StringRef StringPayload;
+    uint32_t IntPayload;
+  };
+
+public:
+  static constexpr bool hasStringPayload(EventType Type) {
+    switch (Type) {
+    case EventType::FunctionEntry:
+    case EventType::FunctionExit:
+    case EventType::UserEntry:
+    case EventType::UserExit:
+      return true;
+    default:
+      return false;
+    }
+  }
+
+  Event(EventType Type, StringRef Payload)
+      : Type(Type), StringPayload(Payload) {
+    assert(hasStringPayload(Type));
+  }
+  Event(EventType Type, uint32_t Payload) : Type(Type), IntPayload(Payload) {
+    assert(!hasStringPayload(Type));
+  }
+
+  EventType getType() const { return Type; }
+  bool isSetEventTableBase() const {
+    return Type == EventType::SetEventTableBase;
+  }
+  StringRef getPayload() const { return StringPayload; }
+  uint32_t getIndex() const { return IntPayload; }
+};
+
+/// The events emitted together by one s_ttracedata.
+class EventRecord {
+  SmallVector<Event, 4> Events;
+
+public:
+  EventRecord(ArrayRef<Event> Events) : Events(Events) {}
+  ArrayRef<Event> events() const { return Events; }
+  size_t size() const { return Events.size(); }
+};
 
 } // namespace sqtt
 } // namespace llvm

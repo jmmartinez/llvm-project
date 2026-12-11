@@ -16,15 +16,12 @@
 
 #include "llvm/ADT/ArrayRef.h"
 #include "llvm/ADT/SmallVector.h"
-#include "llvm/ADT/StringRef.h"
 #include "llvm/Support/AMDGPUSQTTMarkerDefs.h"
 #include "llvm/Support/Error.h"
-#include <cassert>
 #include <cstdint>
 #include <vector>
 
 namespace llvm {
-class Function;
 class LLVMContext;
 class Metadata;
 class MDNode;
@@ -35,49 +32,6 @@ class ObjectFile;
 namespace sqtt {
 
 class BinarySQTTRecord;
-
-class Event {
-  EventType Type;
-  union {
-    StringRef StringPayload;
-    uint32_t IntPayload;
-  };
-
-public:
-  Event(EventType Type, StringRef Payload)
-      : Type(Type), StringPayload(Payload) {
-    assert(hasStringPayload(Type));
-  }
-  Event(EventType Type, uint32_t Payload) : Type(Type), IntPayload(Payload) {
-    assert(!hasStringPayload(Type));
-  }
-
-  static Event functionEntry(const Function &F);
-  static Event functionExit(const Function &F);
-  static Event userEntry(StringRef Payload);
-  static Event userExit(StringRef Payload);
-  static Event setEventTableBase(uint32_t Index);
-
-  EventType getType() const { return Type; }
-  bool isSetEventTableBase() const {
-    return Type == EventType::SetEventTableBase;
-  }
-  StringRef getPayload() const { return StringPayload; }
-  uint32_t getIndex() const { return IntPayload; }
-
-  LLVM_ABI static bool hasStringPayload(EventType Type);
-};
-
-class EventRecord {
-  SmallVector<Event, 4> Events;
-
-public:
-  EventRecord(ArrayRef<Event> Events) : Events(Events) {}
-  ArrayRef<Event> events() const { return Events; }
-  size_t size() const { return Events.size(); }
-
-  static void simplfy(SmallVectorImpl<Event> &Events, uint32_t IncomingBase);
-};
 
 /// A record decoded from a binary, with the address of its s_ttracedata.
 class BinarySQTTRecord : public EventRecord {

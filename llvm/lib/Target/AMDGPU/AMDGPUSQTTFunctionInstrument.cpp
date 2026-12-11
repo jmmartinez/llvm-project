@@ -147,13 +147,13 @@ static bool run(Function &F, bool PostInlining, const TargetTransformInfo &TTI,
   // the entry block to guard the event, and the allocas left behind in the
   // split blocks would not be static.
   DebugLoc EntryDL = getEntryDebugLoc(F);
-  insertEvent(F, sqtt::Event::functionEntry(F),
+  insertEvent(F, sqtt::Event(sqtt::EventType::FunctionEntry, F.getName()),
               &*F.getEntryBlock().getFirstNonPHIOrAlloca(), EntryDL);
 
   for (BasicBlock *BB : OtherReturns) {
     Instruction *InsertPt = getExitInsertPt(*BB);
-    insertEvent(F, sqtt::Event::functionExit(F), InsertPt,
-                getExitDebugLoc(F, *BB->getTerminator()));
+    insertEvent(F, sqtt::Event(sqtt::EventType::FunctionExit, F.getName()),
+                InsertPt, getExitDebugLoc(F, *BB->getTerminator()));
   }
 
   if (DivergentReturns.empty())
@@ -167,8 +167,8 @@ static bool run(Function &F, bool PostInlining, const TargetTransformInfo &TTI,
     RetBlock = unifyReturnBlockSet(F, DT ? &DTU : nullptr, DivergentReturns,
                                    "UnifiedReturnBlock", TTI);
   }
-  insertEvent(F, sqtt::Event::functionExit(F), RetBlock->getTerminator(),
-              ExitDL);
+  insertEvent(F, sqtt::Event(sqtt::EventType::FunctionExit, F.getName()),
+              RetBlock->getTerminator(), ExitDL);
   return true;
 }
 
