@@ -34,9 +34,9 @@ class ObjectFile;
 
 namespace sqtt {
 
-const char EventsTableSection[] = "__sqtt_events";
-const char DataTableSectionPrefix[] = "__sqtt_data_v";
-const char EventsTableCUStart[] = "sqtt_events_cu_base";
+inline constexpr StringLiteral EventsTableSection = "__sqtt_events";
+inline constexpr StringLiteral DataTableSectionPrefix = "__sqtt_data_v";
+inline constexpr StringLiteral EventsTableCUStart = "sqtt_events_cu_base";
 
 constexpr uint32_t SectionBase = 0xffffffff;
 
