@@ -22,6 +22,7 @@ static_library("IR") {
     "//llvm/lib/TargetParser",
   ]
   sources = [
+    "AMDGPUSQTTMarkerMetadata.cpp",
     "AbstractCallSite.cpp",
     "AsmWriter.cpp",
     "Assumptions.cpp",

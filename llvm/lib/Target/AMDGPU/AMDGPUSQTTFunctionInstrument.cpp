@@ -35,6 +35,7 @@
 #include "llvm/Analysis/DomTreeUpdater.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/Analysis/UniformityAnalysis.h"
+#include "llvm/IR/AMDGPUSQTTMarkerMetadata.h"
 #include "llvm/IR/BasicBlock.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/Dominators.h"
@@ -45,7 +46,6 @@
 #include "llvm/IR/Metadata.h"
 #include "llvm/InitializePasses.h"
 #include "llvm/Option/LibraryOptions.h"
-#include "llvm/Target/AMDGPU/SQTTEvent.h"
 
 using namespace llvm;
 
