@@ -32,7 +32,6 @@
 #include "AMDGPUTargetMachine.h"
 #include "AMDGPUUnifyDivergentExitNodes.h"
 #include "Utils/AMDGPUBaseInfo.h"
-#include "llvm/Analysis/DomTreeUpdater.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/Analysis/UniformityAnalysis.h"
 #include "llvm/IR/AMDGPUSQTTMarkerMetadata.h"
@@ -168,9 +167,11 @@ static bool run(Function &F, bool PostInlining, const TargetTransformInfo &TTI,
       getExitDebugLoc(F, *DivergentReturns.front()->getTerminator());
   BasicBlock *RetBlock = DivergentReturns.front();
   if (DivergentReturns.size() > 1) {
-    DomTreeUpdater DTU(DT, DomTreeUpdater::UpdateStrategy::Eager);
-    RetBlock = unifyReturnBlockSet(F, DT ? &DTU : nullptr, DivergentReturns,
-                                   "UnifiedReturnBlock", TTI);
+    RetBlock =
+        unifyReturnBlockSet(F, DivergentReturns, "UnifiedReturnBlock", TTI);
+    // unifyReturnBlockSet does not update the dominator tree.
+    if (DT)
+      DT->recalculate(F);
   }
   insertEvent(
       F,
