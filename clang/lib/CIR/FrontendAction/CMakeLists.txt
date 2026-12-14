@@ -14,6 +14,7 @@ add_clang_library(clangCIRFrontendAction
   clangAST
   clangBasic
   clangFrontend
+  clangSema
   clangCIR
   clangCIRLoweringCommon
   clangCIRLoweringDirectToLLVM
