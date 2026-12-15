@@ -446,6 +446,7 @@ static Value *createCondition(IRBuilder<> &Builder, const GCNSubtarget &ST) {
       {ST.getWaveIdHwregEncoding(), CLOpts.sqtt_wave_mask},
       {ST.getCUIdHwregEncoding(), CLOpts.sqtt_cu_mask},
       {ST.getWGIdHwregEncoding(), CLOpts.sqtt_wg_mask},
+      {ST.getSAIdHwregEncoding(), CLOpts.sqtt_sa_mask},
   };
 
   Value *Bit = Builder.getInt32(1);

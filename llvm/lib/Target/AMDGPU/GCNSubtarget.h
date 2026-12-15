@@ -1127,6 +1127,18 @@ public:
     return HwregEncoding::encode(ID_HW_ID, /*Offset=*/16, /*Width=*/4);
   }
 
+  /// \returns the s_getreg hwreg encoding of the field that holds the index of
+  /// the shader array (within its shader engine) the wave is running on: SH_ID
+  /// before GFX10, SA_ID on GFX10+. The field is fixed for the lifetime of the
+  /// wave placement.
+  unsigned getSAIdHwregEncoding() const {
+    using namespace AMDGPU::Hwreg;
+    // GFX10+: HW_ID1.SA_ID is bit [16]. Before: HW_ID.SH_ID is bit [12].
+    if (hasGFX10Insts())
+      return HwregEncoding::encode(ID_HW_ID1, /*Offset=*/16, /*Width=*/1);
+    return HwregEncoding::encode(ID_HW_ID, /*Offset=*/12, /*Width=*/1);
+  }
+
   bool supportsBPermute() const {
     return getGeneration() >= AMDGPUSubtarget::VOLCANIC_ISLANDS;
   }

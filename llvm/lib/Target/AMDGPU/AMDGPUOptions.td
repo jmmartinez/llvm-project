@@ -192,6 +192,10 @@ defm : ValueField<"amdgpu-sqtt-wave-mask", "uint32_t", "UINT32_MAX",
 // compute unit execute the SQTT events.
 defm : ValueField<"amdgpu-sqtt-wg-mask", "uint32_t", "UINT32_MAX",
   "Bitmask of the work-group slots whose waves execute the SQTT events (bit N enables slot N). Bits above the number of slots are ignored">;
+// Bit N is set if the waves running on the shader array N of their shader
+// engine execute the SQTT events.
+defm : ValueField<"amdgpu-sqtt-sa-mask", "uint32_t", "UINT32_MAX",
+  "Bitmask of the shader arrays whose waves execute the SQTT events (bit N enables shader array N). Bits above the number of shader arrays are ignored">;
 
 // AMDGPUSetWavePriority.cpp
 defm : ValueField<"amdgpu-set-wave-priority-valu-insts-threshold", "unsigned", "100",
